@@ -10,8 +10,8 @@ The ledger of everything the Code does not answer. Governed by **CONTRACT.md §7
 Ids are `D-NNNN`, monotonic, never reused. `Status` ∈ `OPEN` · `RESOLVED` · `WITHDRAWN`.
 Entries are appended, newest last, and edited only to fill in **Resolution**.
 
-**Open blocking items: 1 · Open non-blocking items: 19**  
-*(2026-09-14: D-0033 resolved; D-0034 added.)*
+**Open blocking items: 1 · Open non-blocking items: 18**  
+*(2026-09-14: D-0033 resolved; D-0034 added. 2026-11-02: D-0004 resolved for the Applicant Portal.)*
 
 ---
 
@@ -88,13 +88,17 @@ Entries are appended, newest last, and edited only to fill in **Resolution**.
   something is missing rather than reading a bare 1000 ft.
 - **Needs:** the footnote text from the adopted Article 2 SD-Rural Highway spread, transcribed into
   the ruleset build.
-- **Resolution:** _(pending)_
+- **Resolution:** _(pending — sent to the Board 2026-11-02.)_ The footnote text is on the
+  adopted page, as BUILDINGS STANDARDS note 1: "Lots that abut Route 1 have the following
+  standards:" (a front setback measured from Route 1's center line, and a Level 4 Natural Screen).
+  The open question is whether the 1,000 ft minimum applies to every lot or only to lots that
+  abut Route 1.
 
 ---
 
 ## D-0004 — D6 Town Center · Side Setback · footnotes "(4)" and "(5)" have no text
 
-- **Status:** OPEN
+- **Status:** RESOLVED
 - **Raised:** 2026-08-20
 - **Ruleset:** `adopted`
 - **District:** `d6` (D6 - Town Center, source index 5)
@@ -107,7 +111,14 @@ Entries are appended, newest last, and edited only to fill in **Resolution**.
   anywhere in a 0–5 ft band when the Code may mean something narrower.
 - **Blocking:** **no** — emitted with `unresolved: true` and `footnote_refs: ["4","5"]`.
 - **Needs:** the footnote text from the adopted Article 2 D6 spread.
-- **Resolution:** _(pending)_
+- **Resolution:** **RESOLVED 2026-11-02, for the Applicant Portal.** The footnotes are on the
+  adopted page, as BUILDINGS STANDARDS notes 4 and 5 (the extract holds them in `panels[7]`):
+  (4) "One side of a new building is required to have a 0 ft side setback." (5) "The Planning
+  Board may increase the side setback to include vehicular and pedestrian access to the rear of the
+  lot, but shall not increase the side setback beyond 15 ft." Decided by Ben Frey (Planning Board
+  Chair): 0–5 ft fits; over 5 up to 15 ft is the Board's decision; over 15 ft is outside. Recorded
+  in `portal/api/portal_api/standards_overrides.json`. This ruleset's build still emits the field
+  as `unresolved`, because the extractor does not link footnote markers to the panel's notes.
 
 ---
 
@@ -1431,3 +1442,46 @@ marks, an artifact of extracting 2020 from a PDF and v1.0 from markdown, and are
 **Why it is not corrected.** It is now adopted text. Correcting it is a scrivener's-error question
 for the Board or counsel, the same class as D-0028 ("Conditions of Law"). The meaning is not in
 doubt; the wording is the Town's, and the app does not edit the Town's words.
+
+## D-0035 — The Code is gaining a permit-free use status (`br`, ○ "No Permit Required"), and the app cannot yet represent one
+
+- **Status:** OPEN — for the permit-review app plan; not blocking the CZC.
+- **Raised:** 2026-10-14, Right to Farm Plan A (`plans/2026-10-14-right-to-farm-plan-a-status-code.md`).
+- **Blocking:** only a ruleset rebuild from draft source once a district cell carries `br` (Right to
+  Farm Plan B). The binding ruleset is built from v1.0, which has no `br`.
+
+**The fact.** Right to Farm adds a fifth status to Article 2's legend: ○ *No Permit Required*,
+authority —. Its values were decided by the Planning Board chair on 2026-10-14 (decisions R1–R4).
+Uses so marked are permitted without any permit, subject to Article 7 Section 3.
+
+**Why the app refuses rather than renders.** The `br` legend row's `permit` is the string "No
+Permit" (the legend reader derives it from "No Permit Required"), so `app/citation.py` would treat
+a `br` cell as an ordinary one-permit cell: `cell_reviews` returns a "No Permit / —" review and
+`required_review_row` prints "A Farmstand use in the D1-Rural District requires a No Permit which
+must be issued by the —." That sentence is meaningless, and a Required Review(s) table carrying it
+would tell an applicant to obtain a permit that does not exist. (Corrected 2026-10-14: this entry
+first said the app would print the cell as "not allowed"; the fresh-context review of Plan A
+showed otherwise.) So `ruleset_build/build_use_matrix.py`
+refuses any `br` cell, naming this entry, and refuses `br` combined with another code for good
+(release-machinery spec D3).
+
+**What the app plan must decide.** The Required Review(s) row for a `br` cell (a row saying no permit
+is required, or no row); the sentence (e.g. "A Farmstand use in the D1-Rural District is permitted
+without a permit."); and what `app/reviews.py:required_reviews` returns for `permit` and
+`permitting_authority`.
+
+**2026-10-14 — the app suite once Right to Farm Plan B's district data lands.** Run against the
+working tree (the binding ruleset is still v1.0, so the app itself is unaffected). Failing, by
+design, and **not re-pinned** (release-machinery spec P17):
+
+- `test_use_matrix.py` — 15 tests error in the `matrix` fixture: `build_use_matrix` refuses the
+  working tree with "expected 63 uses after the §4.3.2 merge" (Right to Farm adds six AGRICULTURAL
+  rows, 63 → 69), and would refuse the `br` cells next.
+- `test_parse_definitions.py::test_definitions_count_is_272` — Article 9 changed (16 terms added,
+  four retired, two merged).
+- `test_parse_definitions.py::test_uses_map_spot_check_residence` — Article 7 §3 Right to Farm was
+  inserted, so RESIDENCE moved from Section 53 to 54.
+
+Owed to the app plan, which must (a) model `br`, (b) accept 69 uses, and (c) decide whether these
+tests read the binding ruleset's source (v1.0) or the working tree. (`test_status_br.py` was moved
+onto v1.0's data in the same change, so it still tests the `br` refusal itself.)
