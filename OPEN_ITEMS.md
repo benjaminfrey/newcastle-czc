@@ -22,6 +22,11 @@ instructions. Update it when an item opens or closes; move closed items to `HIST
   separately from Right to Farm. Then **Civic Buildings, Civic Spaces and Civic Amenities** on
   branch `civic-buildings-and-spaces` (created 2026-10-06 from `main`; no commits yet). Keep both
   branches.
+- **Article 3 formatting cleanup** (Ben, 2026-12-09): Article 3 opens 38 standards with a bold
+  run-in label ("**Sidewalk.** A sidewalk shall…"), which the 2020 Code never does. Fix it to the
+  Code's pattern (plain numbered standards; a lettered subsection only where there is more than
+  one standard, apart from PURPOSE, INTENT and APPLICABILITY) in a later amendment. §25 was fixed
+  in v1.3-draft.
 - **For counsel:** Article 9's Variance definition cites the Massachusetts Zoning Act (Maine's is
   30-A M.R.S. §4353); typos "Atricle" (Article 7), "extentions", "designnee" — fixing "designnee"
   also means updating the residue gate's expected sentence in the same commit.
