@@ -331,11 +331,6 @@ TABLE 5.2: ADDITIONAL STRUCTURES
 7. Where a shopfront does not extend across a building's entire facade, the area of the shopfront must be determined by the first floor height multiplied by the total width of the commercial unit.
 8. The area of a commercial unit is determined by the first floor height multiplied by horizontal distance between the interior walls of the unit, measured at the frontage.
 
-### d. NONCONFORMING SHOPFRONTS
-
-1. Routine repair and maintenance of nonconforming shopfronts is permitted.
-2. Nonconforming shopfronts may only expand along a frontage if primary entrance, door and window, and building type standards are met.
-
 ## 13. SLOPES & TERRACES
 
 ### a. PURPOSE
@@ -386,32 +381,7 @@ TABLE 5.2: ADDITIONAL STRUCTURES
     c. Mechanical mezzanines may be no greater than 75% the area of the main floor beneath them.
 3. From the exterior of the building, mezzanines should appear like part of the story they are associated with. A mezzanine may not appear like a complete building story from the outside.
 
-## 15. NONCONFORMING BUILDINGS
-
-### a. PURPOSE
-
-1. To allow for the flexible modification, adaption, reuse, and expansion of buildings that existed prior to and were made non-conforming by this Code.
-
-### b. APPLICABILITY
-
-1. Applies to all buildings, accessory buildings, and additional structures that existed prior to the adoption of this Code, and that do not meet all the standards of this Code.
-
-### c. GENERAL
-
-1. Routine repair and maintenance of nonconforming buildings is permitted.
-2. Nonconforming buildings may be altered to eliminate or reduce a nonconformity or to create a conforming building type that meets the standards of this Code.
-3. The width and length of the Main Building Mass of a nonconforming building may be expanded within the allowed setbacks of the district and to the extent permitted by the assigned building type.
-4. A nonconforming building may be increased in height to the extent permitted by the assigned building type, except when the floor to ceiling heights of the nonconforming building are greater than those allowed for the assigned building type.
-5. Nonconforming buildings may be expanded by adding components that meet the standards of this Code, except when the Main Building Mass exceeds the maximum square footage permitted by the assigned building type. In this case, the total square footage of the building may not exceed the sum of the square footage permitted for the Main Building Mass, rear wing, and side wing.
-6. When nonconforming buildings are expanded with permitted massing components, floor height standards may be waived to allow floor heights to match.
-7. When nonconforming buildings are expanded, windows, doors, and roof shape may take the form of the nonconforming building.
-8. A nonconforming building may not be moved in whole or part to another location unless the building conforms to the standards of the district to which the building is moved.
-9. When the Main Building Mass of a nonconforming building is destroyed and requires total replacement, the building must be rebuilt to meet the standards of this Code.
-10. When any portion of a nonconforming building is damaged and does not require a total reconstruction, it may be repaired and rebuilt to its previous condition.
-11. Where a nonconforming building, including the main building mass or components, encroach into setbacks, the building may be expanded vertically so long as the additions and modifications otherwise meet the standards of this Code.
-12. Abandoned buildings located within D5, D6, or any special district must meet the standards for primary entrances and shopfronts before any new permits or approvals may be issued.
-
-## 16. LARGE SCALE BUILDINGS
+## 15. LARGE SCALE BUILDINGS
 
 ### a. PURPOSE
 
@@ -430,7 +400,7 @@ TABLE 5.2: ADDITIONAL STRUCTURES
     c. Sides of a building visible from a public way shall be architecturally compatible with the side or sides of the building facing a Public Road.
     d. No more than 50% of the building's facade shall be comprised of a single surface material or color.
 
-## 17. SIZE CAP
+## 16. SIZE CAP
 
 ### a. PURPOSE
 
@@ -444,7 +414,7 @@ TABLE 5.2: ADDITIONAL STRUCTURES
 
 1. No single retail or service establishment, whether located in a single structure, a combination of structures, single tenant space, or an aggregate of structures, single tenant spaces or tenant spaces in an aggregate of structures, may exceed 35,000 sf of gross floor area. All adjacent retail or service establishments which share a common check stand, management, controlling ownership or storage areas will be considered a "single retail or service establishment" and their aggregate square footage of floor area will be used to determine compliance with the standards of this Code.
 
-## 18. BUILDING GROUPS
+## 17. BUILDING GROUPS
 
 ### a. GENERAL
 

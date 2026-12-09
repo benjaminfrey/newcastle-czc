@@ -23,7 +23,7 @@ footer-date: "Adopted: September 14, 2026"
 2. Applies to each new street, road, driveway, and entrance that connects to a public way, and to the alteration, enlargement, reconstruction, or discontinuance of an existing street, road, driveway, or entrance on or after the effective date of this Article.
 3. Applies to the classification of existing thoroughfares in accordance with Section 5 of this Article.
 4. If a permit or approval is required under this Article, no earth moving or construction may occur prior to obtaining that permit or approval.
-5. The adoption of this Article does not require any existing thoroughfare, driveway, or entrance to be reconstructed, widened, or otherwise brought into conformity with the standards of its assigned Type. An existing thoroughfare or driveway may continue under Section 14 (Nonconforming Thoroughfares) and Section 7; conformity with an assigned Type is required only upon new construction, substantial reconstruction, or the change in use that this Article makes its trigger (Sections 6, 7.F, and 14).
+5. The adoption of this Article does not require any existing thoroughfare, driveway, or entrance to be reconstructed, widened, or otherwise brought into conformity with the standards of its assigned Type. An existing Thoroughfare is governed by Article 8 Section 25.j, and an existing driveway may continue under Section 7; conformity with an assigned Type is required only upon new construction, substantial reconstruction, or the change in use that this Article makes its trigger (Sections 6 and 7.F, and Article 8 Section 25.j).
 
 ### c. AUTHORITY
 
@@ -83,7 +83,7 @@ footer-date: "Adopted: September 14, 2026"
 
 ### b. APPLICABILITY
 
-1. The design standards stated on the Type pages in Section 2, together with the rules of general application in this Section, apply to the design and construction of new thoroughfares under Section 6, and to the modification of existing thoroughfares under Section 14.
+1. The design standards stated on the Type pages in Section 2, together with the rules of general application in this Section, apply to the design and construction of new thoroughfares under Section 6, and to the modification of existing thoroughfares under Article 8 Section 25.j.
 2. Sight distance standards (Section 8) and construction specifications (Section 11) are referenced on each Type's page but stated in full in their respective Sections.
 
 ### c. GENERAL
@@ -137,7 +137,7 @@ footer-date: "Adopted: September 14, 2026"
     b. Where removal of a Significant Tree is unavoidable, it shall be replaced in kind within the same segment by one or more street trees whose combined caliper equals or exceeds the caliper of the tree removed, subject to the spacing and growing-condition standards of this Section; where on-segment replacement is infeasible, the replacement shall be provided on a nearby Street segment approved by the Code Enforcement Officer.
     c. Work within the Critical Root Zone of a Significant Tree shall be reviewed by a Certified Arborist, whose recommendations for root protection, pruning, and replacement the reviewing authority may adopt as conditions of approval.
 4. **Coordination with utilities.** This Article does not limit any right of a utility to install, maintain, or repair its facilities within the right-of-way under State law or an order of the Maine Public Utilities Commission. A utility performing work within the right-of-way of a Street is requested to give the Code Enforcement Officer advance notice of work expected to affect a Significant Tree, to coordinate that work to avoid disturbance within the Critical Root Zone where feasible, and to restore the planting strip and replace any street tree removed in accordance with paragraph 3.b.
-5. **General maintenance.** The general maintenance of a Street under Sections 6.B.2 and 14.C does not include the removal of a healthy Significant Tree; removal of such a tree is subject to paragraph 3.
+5. **General maintenance.** The general maintenance of a Street under Section 6.B.2 and Article 8 Section 25.j.1 does not include the removal of a healthy Significant Tree; removal of such a tree is subject to paragraph 3.
 6. This Subsection implements the Comprehensive Plan's call for a walkable, pedestrian-scaled Main Street and village center framed by a generous streetscape (*Claim Main Street*, pp. 73–74) and its policy for the protection of the Town's rural and built landscape and rural character (*Natural & Built Landscape*, p. 116).
 
 
@@ -171,7 +171,7 @@ footer-date: "Adopted: September 14, 2026"
 
 1. The acceptance of a Private Road or Public Easement as a Town Way is a Town Meeting matter and is processed under Article 8 §20 Land Conveyance.
 2. Discontinuance of a Town Way is processed under 23 MRSA §3026-A and Article 8 §27 Planning Board.
-3. Changes in Ownership Category do not by themselves change the Type of a thoroughfare. The Type is set under Section 5 or Section 6 and is reviewed only under Section 14.B (Reclassification).
+3. Changes in Ownership Category do not by themselves change the Type of a thoroughfare. The Type is set under Section 5 or Section 6 and is reviewed only under Section 5.E (Reclassification).
 
 ## 5. CLASSIFICATION OF EXISTING THOROUGHFARES
 
@@ -196,7 +196,7 @@ footer-date: "Adopted: September 14, 2026"
     c. Approximate traveled way width.
     d. Adjacent District(s).
     e. MaineDOT functional classification, where the segment is a state-aid road.
-    f. Notes on nonconformity, where the segment does not currently meet the standards of its assigned Type (Section 14).
+    f. Notes on nonconformity, where the segment does not currently meet the standards of its assigned Type (Article 8 Section 25.j).
     g. Present use, where the Town has recorded that a segment currently functions as a Driveway rather than as a Street or Road. This entry is descriptive: whether an access way is a Driveway is determined under Section 7.C.8, and not by this entry or by its absence.
 4. **Thoroughfare Type Map.** The Thoroughfare Type Map (Exhibit 3.2) illustrates the Type assigned to each segment. It is generated from the Inventory and is provided for convenience; where the Map and the Inventory differ, the Inventory governs.
 5. The initial Inventory is adopted concurrently with this Article. A change to a segment's assigned Type is processed under Section 5.E (Reclassification); recorded information under paragraph 3 may be updated by the Town without amendment of this Code.
@@ -209,7 +209,7 @@ footer-date: "Adopted: September 14, 2026"
 1. The Type assigned to an existing segment is determined by applying the following rubric, in the order listed:
     a. **Adjacent District test.** A segment whose abutting parcels are predominantly in a given District is provisionally classified as the Type targeted for that District in Section 2 (see also the District-Type cross-reference in Table 3.4).
     b. **Built-form test.** Where the abutting built form is at variance with the Adjacent District test — for example, a segment within D2 whose abutting parcels are uniformly rural in form — the Type is adjusted to match that built form.
-    c. **Right-of-way and cartway test.** Where the existing right-of-way and cartway widths preclude one Type but are consistent with another, the Type is set to the closest match permitted by physical constraints, and the segment is recorded as nonconforming under Section 14.
+    c. **Right-of-way and cartway test.** Where the existing right-of-way and cartway widths preclude one Type but are consistent with another, the Type is set to the closest match permitted by physical constraints, and the segment is recorded as nonconforming under Article 8 Section 25.j.
     d. **MaineDOT functional class test.** In Districts whose default Type under Table 3.4 is a Road Type — D1, SD-Conservation, SD-Highway Commercial, and SD-Rural Highway — a segment carrying a MaineDOT functional classification of Principal Arterial or Minor Arterial is presumed to be R4 (Highway Commercial) or R5 (Rural Highway) according to its abutting District, and a Collector classification is presumed to be R1 (Connector Road). In all other Districts the Adjacent District test (test a) governs regardless of functional classification: a State Highway or other MaineDOT-classified segment passing through a village or neighborhood District takes that District's targeted Type — so a Main Street that is a State Highway is classified S1 — and its cartway geometry is reconciled with State control through the Section 12 MaineDOT coordination protocol rather than by reclassifying the segment to a Road Type. A Local classification follows the Adjacent District test in every District.
     e. **Tie-breaker.** Where the above tests produce conflicting indications, the Planning Board determines the Type after a public hearing, considering the intended long-term development pattern of the abutting District(s).
 
@@ -373,7 +373,7 @@ footer-date: "Adopted: September 14, 2026"
 
 ### f. ACCESS WAY SERVING MORE THAN THE DRIVEWAY THRESHOLD
 
-1. **Application.** This Subsection applies when a Driveway is expanded or altered to serve more than two single-family dwellings or more than one two-family dwelling (Section 7.C.7), and when an existing access way that already serves more than that threshold is expanded or altered to increase the number of dwelling units it serves. The access way shall then be improved to its assigned Thoroughfare Type as set out below. Its assigned Type is the Type recorded for the segment in the Inventory (Section 5.C) or, for a newly created way, the Type assigned under Section 6.C. The adoption of this Article does not itself require this improvement; the obligation arises only when the threshold is crossed or, for a way already above the threshold, when the number of dwelling units served is increased (Section 1.B.5). An access way that already serves three or four dwelling units on the effective date of this Article is not required to be improved by reason of that existing condition, and may continue under Section 14.
+1. **Application.** This Subsection applies when a Driveway is expanded or altered to serve more than two single-family dwellings or more than one two-family dwelling (Section 7.C.7), and when an existing access way that already serves more than that threshold is expanded or altered to increase the number of dwelling units it serves. The access way shall then be improved to its assigned Thoroughfare Type as set out below. Its assigned Type is the Type recorded for the segment in the Inventory (Section 5.C) or, for a newly created way, the Type assigned under Section 6.C. The adoption of this Article does not itself require this improvement; the obligation arises only when the threshold is crossed or, for a way already above the threshold, when the number of dwelling units served is increased (Section 1.B.5). An access way that already serves three or four dwelling units on the effective date of this Article is not required to be improved by reason of that existing condition, and may continue under Article 8 Section 25.j.2.
 2. **Three or four dwelling units — safety-critical core.** Where the access way will serve three or four dwelling units, the applicant shall construct the safety-critical components of its assigned Type — the traveled-way width, drainage and culverts (Section 10), sight distance (Section 8), intersection geometry (Section 9), and the dead-end turnaround of Section 6.F.3 — at the Basic level of engineering and oversight under Table 3.5. The pedestrian and landscape components of the assigned Type — sidewalk, planting strip, street trees, and on-street parking — are not required at this level, and the full right-of-way width stated for the Type need not be dedicated, provided the safety-critical components fit within the existing way.
 3. **Five or more dwelling units, a Subdivision, or a Town Way — full Type.** Where the access way will serve five or more dwelling units, will serve a Subdivision, or is proposed for acceptance as a Town Way, the access way shall be constructed to the full standards of its assigned Type under Sections 3, 6, and 11, at the level of engineering and oversight set for that Type by Table 3.5.
 4. **Safety floor.** Regardless of the number of dwelling units, an access way that crosses a stream, brook, or other water body, or that lies within the Shoreland Zone, shall meet the culvert and crossing standards of Section 10 and the Newcastle Shoreland Zoning Ordinance, designed by a Maine-licensed civil engineer as required by Section 6.E.2.a; and the reviewing authority may require a higher level of improvement than this Subsection specifies where grades, soils, drainage, traffic, or public-safety conditions warrant, supported by a written finding (Section 6.E.2.c).
@@ -511,7 +511,7 @@ footer-date: "Adopted: September 14, 2026"
 
 ### b. APPLICABILITY
 
-1. Applies to the construction of new Thoroughfares under Section 6 and to the substantial reconstruction of existing Thoroughfares under Section 14.
+1. Applies to the construction of new Thoroughfares under Section 6 and to the substantial reconstruction of existing Thoroughfares under Article 8 Section 25.j.3.
 2. Construction of state-aid roads (R4 and R5) is governed by MaineDOT specifications per Section 12.
 
 ### c. GENERAL
@@ -592,7 +592,7 @@ footer-date: "Adopted: September 14, 2026"
     c. General maintenance permits where required.
 2. The Planning Board reviews and approves:
     a. Construction of new Thoroughfares under Section 6.
-    b. Substantial reconstruction of existing Thoroughfares under Section 14.
+    b. Substantial reconstruction of existing Thoroughfares under Article 8 Section 25.j.3.
     c. Reclassification petitions under Section 5.E.
 3. The Road Commissioner reviews and certifies all construction-phase work.
 4. The Code Enforcement Officer administers the Build-To Standards of Section 3.C and the contextual component requirements of Section 3.F on permits the Officer issues, and states any infeasibility finding under Section 3.F.4 in writing. The discretion to require fuller components and widths under Section 6.D is reserved to the Planning Board.
@@ -620,37 +620,3 @@ footer-date: "Adopted: September 14, 2026"
 
 1. The Permitting Authority may grant waivers from the dimensional standards stated for an assigned Type (Sections 2 and 3) as explicitly authorized in this Article and in accordance with Section 1.D Compliance, but may not grant waivers from the sight distance standards of Section 8.G or from the State Highway entrance permit requirement of Section 12.D.
 2. A departure from a Build-To Standard under Section 3.C.4 is processed as part of the application and is not a waiver under this Subsection. A waiver under this Subsection is required only to build below a stated minimum of the assigned Type, and no waiver may be granted from the safety-critical standards listed in Section 3.C.4.
-
-## 14. NONCONFORMING THOROUGHFARES
-
-### a. PURPOSE
-
-1. To provide for the continued operation of existing Thoroughfares that do not currently meet the standards of their assigned Type, and to specify the conditions under which conformity is required.
-
-### b. APPLICABILITY
-
-1. Applies to all Thoroughfares classified under Section 5 that do not currently meet one or more standards of their assigned Type as set forth on the Type's page in Section 2 or in Section 11 (Construction Standards).
-
-### c. CONTINUATION
-
-1. A nonconforming Thoroughfare may continue to operate in its existing condition.
-2. General maintenance — including patching, resealing, restriping, shoulder reshaping, and culvert replacement — is permitted without bringing the Thoroughfare into conformity.
-3. A small access way that serves three or four dwelling units on the effective date of this Article, and that therefore exceeds the Driveway threshold of Section 7.C without meeting the standards of its assigned Type, is a nonconforming Thoroughfare under this Section. It may continue in its existing condition indefinitely, and no improvement is required of it by reason of this Article. Improvement is required only upon substantial reconstruction under Subsection D, or upon an expansion or alteration that increases the number of dwelling units it serves (Section 7.F.1).
-
-### d. SUBSTANTIAL RECONSTRUCTION
-
-1. Substantial reconstruction of a nonconforming Thoroughfare requires conformity with the standards of the assigned Type, except as follows:
-    a. Where the existing right-of-way precludes a Type Standard from being met without taking additional land, the standard may be modified by the Permitting Authority to the extent necessary to fit within the existing right-of-way.
-    b. The Code Enforcement Officer or Planning Board may require the reservation of a 20 ft wide easement at the end of a dead-end road, in line with the road, to provide for continuation of pedestrian traffic or utilities.
-    c. The Permitting Authority may require the reservation of a 50 ft wide easement at the end of a dead-end road, in line with the road, to provide for continuation of the road.
-2. "Substantial reconstruction" means improvements to a previously constructed Thoroughfare, including but not limited to extensions to the length or width, the rip up and replacement of sub-surface road building materials for a length or section of the Thoroughfare that goes beyond activities associated with General Maintenance, the addition of sidewalks or wholesale rebuilding of pre-existing sidewalks, or a change from one permanent road surfacing material to another such as from dirt to asphalt, asphalt to concrete, or asphalt to dirt.
-
-### e. RECLASSIFICATION TO RESOLVE NONCONFORMITY
-
-1. Where a nonconforming Thoroughfare cannot reasonably be brought into conformity with its assigned Type, a reclassification petition may be filed under Section 5.E to assign a Type that more accurately reflects the segment's current and likely future built form.
-
-### f. ACCEPTANCE OF A NONCONFORMING PRIVATE ROAD AS A TOWN WAY
-
-1. A Private Road that does not meet the construction standards of Section 11 for its assigned Type may not be accepted as a Town Way until the road is reconstructed to meet those standards.
-2. The cost of such reconstruction shall not be borne by the Town.
-3. No road shall be accepted as a Town Way without a formal vote to accept it at Annual Town Meeting.

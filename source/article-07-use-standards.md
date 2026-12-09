@@ -47,19 +47,11 @@ footer-date: "Adopted: November 3, 2020"
 1. The Code Enforcement Officer must classify uses on the basis of the use category.
 2. If a use is not listed but is similar in nature and impact to a use that is listed, the Code Enforcement Officer must issue a written interpretation indicating which use category will be used.
 
-### f. NONCONFORMING USES
-
-1. Routine repair and maintenance of nonconforming uses is permitted.
-2. A nonconforming use may be expanded in square footage within a permitted building.
-3. When a nonconforming use has been changed, in whole or part, to a conforming use, the part that has come into conformance may not be changed back to the nonconforming use.
-4. Whenever the active and continuous operation of a nonconforming use is discontinued for 6 months or more, it constitutes an abandonment of the nonconforming use and the use may not be re-established.
-5. When a structure containing a nonconforming use is damaged or destroyed, the use may be reestablished.
-
-### g. CHANGE OF USE
+### f. CHANGE OF USE
 
 1. Any change of use within a building, structure, or unit requires a Change of Use certificate from the Permitting Authority.
 
-### h. NUISANCE STANDARDS
+### g. NUISANCE STANDARDS
 
 1. Uses described in this Code may reference "Nuisance Standards", in which case the following standards apply in addition to any standards separately placed on the proposed Use:
     a. The proposed use may not adversely affect the use and quiet enjoyment of abutting property as a result of noise, vibrations, fumes, odor, dust, glare or other cause.
@@ -97,11 +89,11 @@ footer-date: "Adopted: November 3, 2020"
 ### c. PERMISSION
 
 1. Home/Personal Agriculture is permitted without a permit in the districts where Table 7.1 permits its tier by right. Article 1 Section 2.b.8 does not apply to it. The general standards of this Code, including the separation distances of Table 7.2, still apply.
-2. Moving from one tier to another is not a change of use under Article 7 Section 1.g.
+2. Moving from one tier to another is not a change of use under Article 7 Section 1.f.
 3. Commercial Agriculture requires a Use Permit where the district use table requires one, and requires Planning Board review only as provided in Table 7.3.
 4. A tier that Table 7.1 permits by Special Permit in a district requires a Special Permit there under Table 7.3.
 5. For any agricultural activity or Agricultural Building within the limits of this Section, the Code Enforcement Officer may not refer the application to the Planning Board under the Buildings Standards of a district in Article 2 or under Article 8 Section 10.c.3 or Section 11.c.3. Only the activities in Table 7.3 require Planning Board review.
-6. The Nuisance Standards in Article 7 Section 1.h apply to all Agriculture, subject to Article 7 Section 3.h.3.
+6. The Nuisance Standards in Article 7 Section 1.g apply to all Agriculture, subject to Article 7 Section 3.h.3.
 
 ### d. TIERS
 
@@ -168,7 +160,7 @@ TABLE 7.3 PLANNING BOARD REVIEW
 1. Agricultural Buildings must meet the Agricultural Building column of the district's Permitted Buildings matrix in Article 2. Larger Agricultural Buildings require Planning Board approval under Table 7.3.
 2. SD-Conservation, SD-Campus, and SD-Marine have no Permitted Buildings matrix. In them, Agricultural Buildings follow the Agricultural Building column of D1, D2, and D5 respectively.
 3. D6 has no Agricultural Building column. In D6, Agricultural Buildings follow its Commercial Accessory column.
-4. This Section adds to the Connected Farm building group of Article 5 Section 18.b and does not limit it.
+4. This Section adds to the Connected Farm building group of Article 5 Section 17.b and does not limit it.
 5. Hoop Houses, High Tunnels, trellising, temporary animal shelters, and field-season equipment covers are seasonal or unenclosed structures, not buildings. They do not count toward the structure area of Table 5.2 and are not subject to the removal rule of Article 5 Section 10.c.2. Their total footprint on a lot is limited only as Table 7.3 provides. They must meet the district's Accessory Building Placement setbacks. Fencing follows Article 4 Section 8, not these setbacks.
 6. Small Stock housing and hives are permitted in every district, notwithstanding Table 5.2. Where Table 5.2 reads "Not Permitted" or "n/a", they are limited to 100 sq ft in total on a lot. Elsewhere they count toward the structure area of Table 5.2.
 
@@ -180,7 +172,7 @@ TABLE 7.3 PLANNING BOARD REVIEW
     b. It applies only to a farm or farm operation as 7 M.R.S. §152 describes them, not to all Home/Personal Agriculture.
     c. Whether a farm operation conforms to Best Management Practices is determined by the Commissioner under 7 M.R.S. §156, not by the Code Enforcement Officer.
     d. A person claiming this protection bears the burden of showing conformance. A written determination of the Commissioner under 7 M.R.S. §156 is that showing. When conformance is disputed, the Code Enforcement Officer must request a determination from the Commissioner, and enforcement on that question waits for it.
-3. An agricultural activity that meets the numeric standards of this Section is not, by reason of noise, odor, dust, or other ordinary effects of Agriculture, a violation of Article 7 Section 1.h or Article 4 Section 12.h, nor grounds for denial under Article 8 Section 18.e. This does not apply while the Planning Board decides a Special Permit under Table 7.3 for that activity.
+3. An agricultural activity that meets the numeric standards of this Section is not, by reason of noise, odor, dust, or other ordinary effects of Agriculture, a violation of Article 7 Section 1.g or Article 4 Section 12.g, nor grounds for denial under Article 8 Section 18.e. This does not apply while the Planning Board decides a Special Permit under Table 7.3 for that activity.
 
 ### i. EXISTING AGRICULTURE
 
@@ -190,7 +182,7 @@ TABLE 7.3 PLANNING BOARD REVIEW
 
 1. Where this Code exempts Agriculture from a standard or relaxes a standard for it, the exemption applies only to the agricultural activity and the part of the lot it occupies, its agricultural area, as Article 1 Section 2.b.6 allows. It never applies to a non-agricultural use on the same lot.
 2. The fence exemptions of Article 4 Section 8.c.6 and Section 8.c.7.b apply to fencing that encloses an agricultural area of any tier.
-3. The exemption of Article 4 Section 7.b.2, the allowances of Article 5 Section 2.c.2.b and Section 2.c.3.a, and the outdoor storage and work yard screening exemptions of Article 5 Section 18.c and Section 18.d apply only to an agricultural area used for production by Commercial Agriculture, for Medium Stock or Large Stock, or for at least ½ acre of cultivation.
+3. The exemption of Article 4 Section 7.b.2, the allowances of Article 5 Section 2.c.2.b and Section 2.c.3.a, and the outdoor storage and work yard screening exemptions of Article 5 Section 17.c and Section 17.d apply only to an agricultural area used for production by Commercial Agriculture, for Medium Stock or Large Stock, or for at least ½ acre of cultivation.
 4. An area used to store or sell products not produced on the lot is never an agricultural area.
 
 ## 4. ADULT ESTABLISHMENT
@@ -222,7 +214,7 @@ A commercial facility for spectator and participatory uses conducted outdoors or
 
 ### b. STANDARDS
 
-1. The proposed Use shall comply with the Nuisance Standards in Article 7 Section 1.H.
+1. The proposed Use shall comply with the Nuisance Standards in Article 7 Section 1.G.
 
 ## 7. ANIMAL CARE, INDOOR
 
@@ -232,7 +224,7 @@ A facility where animals not owned by the proprietor are sheltered and fed, and 
 
 ### b. STANDARDS
 
-1. The proposed Use shall comply with the Nuisance Standards in Article 7 Section 1.H.
+1. The proposed Use shall comply with the Nuisance Standards in Article 7 Section 1.G.
 
 ## 8. ANIMAL CARE, OUTDOOR
 
@@ -247,7 +239,7 @@ A facility where animals not owned by the proprietor are sheltered and fed. Incl
     b. must be located no less than 200 feet from any abutting residential use.
     c. must meet state and federal regulations regarding shelter against weather.
     d. must provide fencing of adequate height to prevent escape.
-2. The proposed Use shall comply with the Nuisance Standards in Article 7 Section 1.H.
+2. The proposed Use shall comply with the Nuisance Standards in Article 7 Section 1.G.
 
 ## 9. AQUACULTURE
 
@@ -268,7 +260,7 @@ A facility that has organized services, meetings, events, or programs to benefit
 ### b. STANDARDS
 
 1. Meeting facilities and places of worship may include functionally related internal facilities such as kitchens, multi-purpose rooms, and offices. Places of worship may establish schools, daycare centers, and on-site social programs such as health care clinics, and food banks.
-2. The proposed Use shall comply with the Nuisance Standards in Article 7 Section 1.H.
+2. The proposed Use shall comply with the Nuisance Standards in Article 7 Section 1.G.
 
 ## 11. BANKING & FINANCIAL SERVICES
 
@@ -315,7 +307,7 @@ A site where one or more lots are used, or are intended to be used, by campers w
 
 ### b. STANDARDS
 
-1. The proposed Use shall comply with the Nuisance Standards in Article 7 Section 1.H.
+1. The proposed Use shall comply with the Nuisance Standards in Article 7 Section 1.G.
 
 ## 15. CAR WASH
 
@@ -387,7 +379,7 @@ The storage and dispatch of ambulances, taxis, limousines, armored cars, tow tru
 ### b. STANDARDS
 
 1. The storage of vehicles must be within a fully-enclosed structure or behind a 25 ft deep Level 2 Natural Screen or a 50% opaque fence.
-2. The proposed Use shall comply with the Nuisance Standards in Article 7 Section 1.H.
+2. The proposed Use shall comply with the Nuisance Standards in Article 7 Section 1.G.
     a. Emergency Services are exempt from noise and glare requirements.
 
 ## 23. DISTRICT ENERGY SYSTEM
@@ -464,7 +456,7 @@ A facility engaged in the retail sales of personal or commercial vehicle fuels.
 
 ### b. STANDARDS
 
-1. The proposed Use shall comply with the Nuisance Standards in Article 7 Section 1.H.
+1. The proposed Use shall comply with the Nuisance Standards in Article 7 Section 1.G.
 
 ## 31. HEALTH CARE PROVIDER
 
@@ -519,7 +511,7 @@ A manufacturing use involving small-scale production or assembly with no noxious
 
 ### b. STANDARDS
 
-1. The proposed Use shall comply with the Nuisance Standards in Article 7 Section 1.H.
+1. The proposed Use shall comply with the Nuisance Standards in Article 7 Section 1.G.
 2. Parking lots are not permitted within the frontage zone and must not be visible from any road, excluding alleys.
 
 ## 37. INDUSTRIAL, GENERAL
@@ -530,7 +522,7 @@ Uses that are associated with retail sales, outdoor storage, or light manufactur
 
 ### b. STANDARDS
 
-1. The proposed Use shall comply with the Nuisance Standards in Article 7 Section 1.H.
+1. The proposed Use shall comply with the Nuisance Standards in Article 7 Section 1.G.
 2. A Level 3 Screen, 25 ft deep, is required along all side and rear lot lines that abut residential uses.
 
 ## 38. INDUSTRIAL, HEAVY
@@ -566,7 +558,7 @@ Any activity provided for pleasure, quiet enjoyment, recreation, relaxation, div
 
 ### b. STANDARDS
 
-1. The proposed Use shall comply with the Nuisance Standards in Article 7 Section 1.H.
+1. The proposed Use shall comply with the Nuisance Standards in Article 7 Section 1.G.
 
 ## 41. MARINA, DRY STORAGE
 
@@ -657,7 +649,7 @@ A facility operated for an organization, which is open to people upon invitation
 
 ### b. STANDARDS
 
-1. The proposed Use shall comply with the Nuisance Standards in Article 7 Section 1.H.
+1. The proposed Use shall comply with the Nuisance Standards in Article 7 Section 1.G.
 
 ## 52. RECYCLING FACILITY
 
@@ -669,7 +661,7 @@ A facility that accepts materials, such as dry paper, glass, cans, or plastics, 
 
 1. Outdoor storage or operations of the recycling facility may not be located within the frontage zone and must be located behind a 50 ft deep Level 3 Natural Screen, or a 6 ft to 8 ft tall opaque fence. Outdoor storage or operations of any kind are prohibited outside the screened area.
 2. Recycling drop-off facilities, manned or unmanned, must be located behind the frontage zone.
-3. The proposed Use shall comply with the Nuisance Standards in Article 7 Section 1.H.
+3. The proposed Use shall comply with the Nuisance Standards in Article 7 Section 1.G.
 
 ## 53. RESEARCH LABORATORY
 
@@ -679,7 +671,7 @@ A facility for research and development that does not involve the use of human t
 
 ### b. STANDARDS
 
-1. The proposed Use shall comply with the Nuisance Standards in Article 7 Section 1.H.
+1. The proposed Use shall comply with the Nuisance Standards in Article 7 Section 1.G.
 
 ## 54. RESIDENCE
 
@@ -817,7 +809,7 @@ The rental of a dwelling unit, or a portion of a dwelling unit, on an overnight 
     a. Glass cladding.
     b. Louvered or paneled shutters covering the panel in a "closed" position.
     c. A trellis, grille, grate, or fretwork.
-4. The proposed Use shall comply with the Nuisance Standards in Article 7 Section 1.H.
+4. The proposed Use shall comply with the Nuisance Standards in Article 7 Section 1.G.
 
 ## 66. VEHICLE RENTAL OR SALES
 
@@ -841,4 +833,4 @@ A business that repairs, installs, or maintains automobiles, small trucks or van
 2. No partially dismantled, wrecked, or unregistered vehicle may be stored outdoors for more than 30 days.
 3. Temporary storage of vehicles may not be located within the frontage zone and must be located behind a 25 ft Level 2 Natural Screen or a 6ft to 8 ft tall opaque fence.
 4. Outdoor storage or operations of any kind are prohibited in the frontage zone.
-5. The proposed Use shall comply with the Nuisance Standards in Article 7 Section 1.H.
+5. The proposed Use shall comply with the Nuisance Standards in Article 7 Section 1.G.

@@ -94,14 +94,6 @@ footer-date: "Adopted: November 3, 2020"
 1. All required plant materials must be maintained in a healthy growing condition over their lifetime and replaced as necessary.
 2. All permeable surfacing materials should be maintained and tested periodically to ensure they are still functioning as intended.
 
-### j. NONCONFORMING VEHICULAR PARKING
-
-1. Routine repair and maintenance of nonconforming parking lots is permitted, including grading, sealing, and repaving.
-2. Substantial reconstruction may be permitted by waiver.
-3. Nonconforming parking lots may be altered to eliminate or reduce a nonconformity or to create conforming parking lots that meet the standards of this Code.
-4. If new parking lot area is added on a site that also contains nonconforming parking lots, the new parking lot area cannot increase the nonconformity.
-5. New or modified entrance drives to access nonconforming parking lots must meet the standards of this Code.
-
 ## 4. BICYCLE PARKING
 
 ### a. PURPOSE
@@ -260,13 +252,6 @@ TABLE 4.1 SCREENING FORMULA
 1. Projects should be designed in a way to reduce the need for retaining walls.
 2. Retaining walls over 6 feet in height are prohibited, except in D1 or by special permit.
 
-### e. NONCONFORMING FENCES & WALLS
-
-1. Routine repair and maintenance of nonconforming fences and walls is permitted.
-2. Nonconforming fences and walls may be altered to eliminate or reduce a nonconformity or to create conforming fences and walls that meet the standards of this Code.
-3. When a nonconforming fence or wall is replaced in its entirety for any reason, the fence or wall may be rebuilt in the nonconforming location but must otherwise be rebuilt to meet the standards of this Code.
-4. When any portion of a nonconforming fence or wall is damaged and does not require a total reconstruction, it may be repaired and rebuilt to its previous condition.
-
 ## 9. MECHANICAL EQUIPMENT
 
 ### a. PURPOSE
@@ -346,7 +331,7 @@ TABLE 4.1 SCREENING FORMULA
 3. Holiday lighting.
 4. Outdoor lighting used for emergency equipment and work conducted in the interest of law enforcement or for public health, safety, or welfare.
 5. Ground mounted pedestrian lighting.
-6. Agricultural task lighting used only while agricultural work is underway. Permanent fixtures must still meet Article 4 Section 12.c.5 and Section 12.g.
+6. Agricultural task lighting used only while agricultural work is underway. Permanent fixtures must still meet Article 4 Section 12.c.5 and Section 12.f.
 
 ### c. GENERAL
 
@@ -387,27 +372,19 @@ TABLE 4.2 SITE LUMENS
 1. Light levels measured at the front lot line exceeding 1.0 foot candles are prohibited except in D6.
 2. Light levels measured at any side or rear lot line of any property abutting any D3 and D4 districts exceeding 1.0 foot candles are prohibited.
 
-### e. NONCONFORMING LIGHTING
-
-1. Routine repair and maintenance of nonconforming lighting is permitted so long as any changes to bulbs and lighting intensity are brought into compliance with this Code.
-2. Nonconforming lighting may be altered to eliminate or reduce a nonconformity or to create conforming lighting that meets the standards of this Code.
-3. When nonconforming light fixtures are destroyed and require total replacement, new light fixtures must meet the standards of this Code.
-4. If a nonconforming light fixture is damaged and does not require a replacement of the fixture, it may be repaired to its previous condition.
-5. Any nonconforming lighting associated with an abandoned building or business located within D5, D6, or any special district must meet the lighting standards before any new permits or approvals may be issued.
-
-### f. FIXTURE HEIGHT
+### e. FIXTURE HEIGHT
 
 1. Lighting intended to illuminate areas for pedestrian travel and/or seating must be mounted between 12 and 15 feet in height.
 2. Lighting intended to illuminate areas for vehicular travel and parking are not permitted to be taller than 30 feet in height.
 3. Light fixtures located within 50 feet of the side or rear lot line abutting any residential neighborhood are not permitted above 15 feet in height.
 
-### g. SHIELDING
+### f. SHIELDING
 
 1. All outdoor lighting fixtures must be placed and directed to prevent light trespass or glare onto abutting roads or properties in a manner that may distract or interfere with the vision of drivers or create a nuisance for abutting residential uses.
 2. All outdoor light fixtures must be full cutoff or fully shielded to prevent light at or above horizontal 90° (above nadir) and limited to a value not exceeding 10% of lamp lumens at or above 80°, as defined by the Illuminating Engineering Society of North America (IESNA, or IES).
 3. All outdoor light fixtures must be fitted so that no portion of the light source or drop lens is visible below the fixture when viewed directly from the side.
 
-### h. PROHIBITED LIGHTING
+### g. PROHIBITED LIGHTING
 
 1. The following is prohibited:
     a. Lighting that unnecessarily illuminates and substantially interferes with the use or quiet enjoyment of any other property.
@@ -417,7 +394,7 @@ TABLE 4.2 SITE LUMENS
     e. Searchlights and other high-intensity narrow-beam fixtures.
     f. Strobe lights and rotating lights.
 
-### i. SPECIFIC LIGHTING REQUIREMENTS
+### h. SPECIFIC LIGHTING REQUIREMENTS
 
 1. Vehicular Canopies
     a. Lighting for any canopy area over fuel sales, drive-through lanes, automated teller machines, or similar structures must use recessed luminaire fixtures and be designed and located so as to prevent glare onto abutting properties.

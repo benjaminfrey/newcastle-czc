@@ -376,3 +376,163 @@ def test_every_glance_cell_points_to_an_item_that_exists():
             assert ptrs, f"{r[0]} / {col}: no pointer in {cell!r}"
             for letter, item, sub in ptrs:
                 assert _item_exists(letter, item, sub or None), f"{r[0]} / {col}: {letter}.{item}"
+
+
+# --- Task 4: the old homes are gone, numbering is consecutive, references resolve
+
+import subprocess
+
+ARTICLE_FILES = {n: next(SRC.glob(f"article-0{n}-*.md")).name for n in range(1, 10)}
+
+
+def _paragraphs(text: str) -> list[str]:
+    return [p for p in re.split(r"\n\s*\n", text) if p.strip()]
+
+
+def _allowed_mention(n: int, para: str) -> bool:
+    flat = _flat(para)
+    if "Article 8 Section 25" in flat or "Shoreland" in flat or "shoreland" in flat:
+        return True
+    if n == 7 and ("A dwelling built after animal housing" in flat
+                   or "without becoming a nonconforming use" in flat):
+        return True                                   # Article 7 §3.e.8 and §3.i (N24)
+    if n == 8 and "Changes to a nonconforming lot, use, structure, site improvement" in flat:
+        return True                                   # Article 8 §§10.b.5, 11.b.5 triggers
+    return False
+
+
+def test_no_nonconformity_rules_outside_section_25():
+    bad = []
+    for n in range(1, 9):
+        text = _article(n)
+        if n == 8:
+            text = text.replace(_s25(), "")
+        for h in re.findall(r"^#{2,3} .*NONCONFORM.*$", text, flags=re.M | re.I):
+            bad.append(f"Article {n}: heading {h!r}")
+        for para in _paragraphs(text):
+            if re.search(r"nonconform", para, flags=re.I) and not _allowed_mention(n, para):
+                bad.append(f"Article {n}: {_flat(para)[:90]!r}")
+    assert not bad, "\n".join(bad)
+
+
+def test_retired_terms_are_unused():
+    for f in SRC.glob("article-0*.md"):
+        body = f.read_text(encoding="utf-8")
+        for t in ("Abandoned", "abandoned building", "Significant Street Tree",
+                  "Nonconforming Conditions"):
+            assert t not in body, f"{f.name} still uses {t!r}"
+
+
+TOUCHED = {2: [2], 4: [3, 8, 12], 5: [12], 6: [1, 2, 5, 6], 7: [1]}
+
+
+def test_sections_are_consecutive():
+    for n in range(2, 9):
+        nums = [int(x) for x in re.findall(r"^## (\d+)\. ", _article(n), flags=re.M)]
+        assert nums == list(range(1, len(nums) + 1)), f"Article {n}: {nums}"
+    for n, secs in TOUCHED.items():
+        for s in secs:
+            letters = re.findall(r"^### ([a-z])\. ", _section(n, s), flags=re.M)
+            assert letters == [chr(97 + i) for i in range(len(letters))], (n, s, letters)
+    assert re.search(r"^## 17\. BUILDING GROUPS$", _article(5), flags=re.M)
+    assert re.search(r"^### g\. NUISANCE STANDARDS$", _section(7, 1), flags=re.M)
+
+
+REF = re.compile(r"Article (\d),? Section (\d+)(?:\.([A-Za-z]))?(?:\.(\d+))?(?:\.([a-z]))?\b")
+ART3_INTERNAL = re.compile(r"(?<!Article 3 )(?<!Article \d, )\bSection (\d+)(?:\.([A-Za-z]))?(?:\.(\d+))?\b")
+CHAIN = re.compile(r"Article (\d),? Section [0-9.A-Za-z]+((?:,? (?:and |or )?Sections? [0-9.A-Za-z]+)+)")
+PRE_EXISTING: set[str] = set()   # broken in v1.2-draft already; reported, not fixed here
+
+
+def _resolves(n: int, sec: str, letter: str | None, item: str | None) -> bool:
+    text = _article(n)
+    m = re.search(rf"^## {sec}\. .*?(?=^## \d+\. |\Z)", text, flags=re.M | re.S)
+    if not m:
+        return False
+    if not letter:
+        return True
+    sub = re.search(rf"^### {letter.lower()}\. .*?(?=^### [a-z]\. |^## |\Z)", m.group(0),
+                    flags=re.M | re.S)
+    if not sub:
+        return False
+    return item is None or re.search(rf"^{item}\. ", sub.group(0), flags=re.M) is not None
+
+
+def _reference_failures() -> list[str]:
+    fails = []
+    sources = [*(SRC / ARTICLE_FILES[n] for n in range(1, 10)), SRC / "article-02-data.json",
+               *SRC.glob("*.typ")]
+    for f in sources:
+        body = f.read_text(encoding="utf-8")
+        for m in REF.finditer(body):
+            n, sec, letter, item = int(m.group(1)), m.group(2), m.group(3), m.group(4)
+            if not 2 <= n <= 8:
+                continue
+            if not _resolves(n, sec, letter, item) and m.group(0) not in PRE_EXISTING:
+                fails.append(f"{f.name}: {m.group(0)}")
+        for m in CHAIN.finditer(body):        # "Article 5 Section 17.c and Section 17.d"
+            n = int(m.group(1))
+            if not 2 <= n <= 8:
+                continue
+            for c in re.finditer(r"Sections? (\d+)(?:\.([A-Za-z]))?(?:\.(\d+))?", m.group(2)):
+                ref = f"Article {n} {c.group(0)}"
+                if not _resolves(n, c.group(1), c.group(2), c.group(3)) and ref not in PRE_EXISTING:
+                    fails.append(f"{f.name}: {ref} (continuing {m.group(0)[:30]!r})")
+    art3 = _article(3)
+    for m in ART3_INTERNAL.finditer(art3):
+        before = art3[max(0, m.start() - 12):m.start()]
+        if "Article" in before:
+            continue
+        ref = f"Article 3 {m.group(0)}"
+        if not _resolves(3, m.group(1), m.group(2), m.group(3)) and ref not in PRE_EXISTING:
+            fails.append(f"article-03 (internal): {m.group(0)}")
+    return fails
+
+
+def test_references_into_moved_sections_resolve():
+    fails = _reference_failures()
+    assert not fails, "\n".join(fails)
+
+
+REPLACED_V12 = {   # spec §8: the provisions §25 replaces, as headings in v1.2-draft
+    "article-01-general.md": [r"^5\. This Code must apply to each new use[^\n]*$"],
+    "article-02-prefatory.md": [r"^### d\. NONCONFORMING LOTS\n.*?(?=^### )"],
+    "article-03-streets-roads-driveways.md": [r"^## 14\. NONCONFORMING THOROUGHFARES\n.*?(?=^## |\Z)",
+                                              r"^5\. The adoption of this Article does not require[^\n]*$"],
+    "article-04-site-standards.md": [r"^### j\. NONCONFORMING VEHICULAR PARKING\n.*?(?=^### |^## )",
+                                     r"^### e\. NONCONFORMING FENCES & WALLS\n.*?(?=^### |^## )",
+                                     r"^### e\. NONCONFORMING LIGHTING\n.*?(?=^### |^## )"],
+    "article-05-building-standards.md": [r"^### d\. NONCONFORMING SHOPFRONTS\n.*?(?=^### |^## )",
+                                         r"^## 15\. NONCONFORMING BUILDINGS\n.*?(?=^## )"],
+    "article-06-design-standards.md": [r"^2\. Renovations or reconstruction, including general maintenance[^\n]*$",
+                                       r"^3\. Non-conforming structures or components shall be grandfathered[^\n]*$",
+                                       r"^### f\. NONCONFORMING COMPONENTS\n.*?(?=^### |^## )",
+                                       r"^### d\. NONCONFORMING ROOFS\n.*?(?=^### |^## )",
+                                       r"^### d\. NONCONFORMING WINDOWS & DOORS\n.*?(?=^### |^## )"],
+    "article-07-use-standards.md": [r"^### f\. NONCONFORMING USES\n.*?(?=^### )"],
+    "article-08-administration.md": [r"^## 25\. NONCONFORMITY\n.*?(?=^## 26\. )"],
+}
+
+
+def _printed_words(text: str) -> int:
+    """Words a reader sees: a raw-Typst table counts as its .md table (its cell
+    text), not as Typst source and comments."""
+    def table(m):
+        return typst_tables.to_markdown(m.group(0)) or ""
+    text = re.sub(r"```\{=typst\}.*?```", table, text, flags=re.S)
+    return len(re.findall(r"[A-Za-z0-9%§][^\s|*]*", text))
+
+
+def test_section_25_is_shorter_than_what_it_replaces():
+    """Spec anti-goal: no section longer than the provisions it replaces.
+    Article 9 is left out of both sides."""
+    old_words = 0
+    for name, pats in REPLACED_V12.items():
+        text = subprocess.run(["git", "-C", str(REPO), "show", f"v1.2-draft:source/{name}"],
+                              capture_output=True, text=True, check=True).stdout
+        for p in pats:
+            m = re.search(p, text, flags=re.M | re.S)
+            assert m, f"{name}: {p}"
+            old_words += _printed_words(m.group(0))
+    new_words = _printed_words(_s25())
+    assert new_words < old_words, (new_words, old_words)
