@@ -246,3 +246,33 @@ def test_a_heading_after_a_note_or_a_struck_line_still_renders_as_a_heading():
         new_t = (REPO / "source" / name).read_text(encoding="utf-8")
         marked = rt.redline_source(old_t, new_t)[0]
         assert not _heading_glued_to_text(marked), (name, _heading_glued_to_text(marked)[:3])
+
+
+def _note_glued_to_text(marked: str) -> list[str]:
+    lines, out, fence = marked.split("\n"), [], False
+    for k, ln in enumerate(lines):
+        if ln.startswith("```"):
+            fence = not fence
+            continue
+        if fence or not re.match(r"^\*\[.*\]\*\s*$", ln):
+            continue
+        if (k + 1 < len(lines) and lines[k + 1].strip()) or (k and lines[k - 1].strip()):
+            out.append(f"{ln[:50]!r} next to {lines[k + 1][:40] if k + 1 < len(lines) else ''!r}")
+    return out
+
+
+def test_a_redline_note_is_its_own_paragraph():
+    """v1.3-draft §25.e: a 'Heading removed' note on the line directly above
+    item 1 ran the note and both items into one paragraph (Ben). Every note
+    in a marked article must stand between blank lines."""
+    spec = __import__("importlib.util").util.spec_from_file_location("rt", REDLINE)
+    rt = __import__("importlib.util").util.module_from_spec(spec)
+    spec.loader.exec_module(rt)
+    import subprocess
+    for name in ("article-08-administration.md", "article-04-site-standards.md",
+                 "article-07-use-standards.md"):
+        old_t = subprocess.run(["git", "show", f"v1.2-draft:source/{name}"], cwd=REPO,
+                               capture_output=True, text=True, check=True).stdout
+        new_t = (REPO / "source" / name).read_text(encoding="utf-8")
+        marked = rt.redline_source(old_t, new_t)[0]
+        assert not _note_glued_to_text(marked), (name, _note_glued_to_text(marked)[:3])

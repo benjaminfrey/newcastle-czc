@@ -757,19 +757,26 @@ def emit_equal_src(old_ln: str, new_ln: str, reg: dict, ctx: dict, i: int, j: in
 
 
 _ATX = re.compile(r'#{1,6} ')
+_NOTE_LINE = re.compile(r'^\*\[.*\]\*\s*$')
 
 
 def _blank_before_headings(text: str) -> str:
-    """Pandoc reads a heading only after a blank line. A note or a struck line
-    emitted directly above a heading (a removed heading next to a new one) made
-    '### c. ...' print as text, hashes and all (v1.3-draft). Outside fenced
-    blocks, give every such heading its blank line; nothing else changes."""
-    out, fence = [], False
+    """Pandoc reads a heading only after a blank line, and runs a line on into
+    the paragraph or list item above it. A note or a struck line emitted
+    directly above a heading made '### c. ...' print as text (v1.3-draft), and
+    a note directly above a list ran the note and the items into one paragraph
+    (v1.3-draft, Article 8 Section 25.e). Outside fenced blocks, every heading
+    gets a blank line before it and every redline note a blank line on each
+    side; nothing else changes."""
+    out, fence, after_note = [], False, False
     for ln in text.split('\n'):
         if ln.startswith('```'):
             fence = not fence
-        elif not fence and _ATX.match(ln) and out and out[-1].strip():
-            out.append('')
+        elif not fence:
+            note = bool(_NOTE_LINE.match(ln))
+            if ln.strip() and out and out[-1].strip() and (note or after_note or _ATX.match(ln)):
+                out.append('')
+            after_note = note
         out.append(ln)
     return '\n'.join(out)
 
