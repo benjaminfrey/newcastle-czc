@@ -111,8 +111,8 @@ instructions; open items are listed in `OPEN_ITEMS.md`.
 
 ## Status log as of 2026-10-12
 
-- **✅ v1.3-draft CUT (2026-12-09) — Nonconformity** (branch `nonconformity`, built at `cb91be5`,
-  not yet merged to `main`; spec `specs/2026-12-08-nonconformity-design.md`, decisions N1–N31;
+- **✅ v1.3-draft CUT (2026-12-09) — Nonconformity** (PR #30, merge `a185911`; tag `v1.3-draft`
+  on `c74fc69`; spec `specs/2026-12-08-nonconformity-design.md`, decisions N1–N40;
   plan `plans/2026-12-09-nonconformity.md`). Every non-shoreland nonconformity rule moves into the
   new Article 8 §25 (nesting figure, three relationship rules, full-page Table 8.2, Table 8.3
   reduced-setback worksheet); nine Article 9 definitions added, Significant Tree and Vacant

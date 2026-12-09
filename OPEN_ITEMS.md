@@ -11,9 +11,9 @@ instructions. Update it when an item opens or closes; move closed items to `HIST
   counsel's questions in spec §7; the DACF notice (7 M.R.S. §155 — 90 days before the meeting or
   hearing that considers adoption); the permit app refuses `br` cells and 69 uses (D-0035).
 - **Next major amendments, in this order** (Ben, 2026-10-26; order swapped 2026-12-09):
-  **Nonconformity** on branch `nonconformity` — cut as **v1.3-draft** on 2026-12-09 (spec
-  `specs/2026-12-08-nonconformity-design.md`, N1–N31; not yet merged, tagged or pushed; whole-branch review done
-  and its fixes in). Still open: counsel's questions (spec §9: cite-check, 30-A
+  **Nonconformity** — cut as **v1.3-draft** and merged on 2026-12-09 (PR #30, merge `a185911`;
+  tag `v1.3-draft` on `c74fc69`; spec `specs/2026-12-08-nonconformity-design.md`, N1–N40;
+  whole-branch review done and its fixes in). Still open: counsel's questions (spec §9: cite-check, 30-A
   §4353(4-C) for by-right reduced setbacks, 12 M.R.S. §§4807-A–D, the current §4364-B, owner
   negligence as involuntary loss, the Art 8 §19.d.4.f shoreland bar); and **Town Meeting
   separability** — v1.3-draft renumbers sections Right to Farm cites (Nuisance §1.h→1.g, lighting
