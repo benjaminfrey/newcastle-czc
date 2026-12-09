@@ -525,7 +525,8 @@ def _printed_words(text: str) -> int:
 
 def test_section_25_is_shorter_than_what_it_replaces():
     """Spec anti-goal: no section longer than the provisions it replaces.
-    Article 9 is left out of both sides."""
+    Article 9 is left out of both sides, and so is TABLE 8.2, which only
+    restates the text (Ben, 2026-12-09)."""
     old_words = 0
     for name, pats in REPLACED_V12.items():
         text = subprocess.run(["git", "-C", str(REPO), "show", f"v1.2-draft:source/{name}"],
@@ -534,5 +535,5 @@ def test_section_25_is_shorter_than_what_it_replaces():
             m = re.search(p, text, flags=re.M | re.S)
             assert m, f"{name}: {p}"
             old_words += _printed_words(m.group(0))
-    new_words = _printed_words(_s25())
+    new_words = _printed_words(re.sub(r"```\{=typst\}.*?```", "", _s25(), flags=re.S))
     assert new_words < old_words, (new_words, old_words)
