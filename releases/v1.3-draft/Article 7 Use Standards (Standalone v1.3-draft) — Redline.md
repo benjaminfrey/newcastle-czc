@@ -80,6 +80,7 @@ This Article changed in substance: its wording and its headings.
 5. ~~When a structure containing a nonconforming use is damaged or destroyed, the use may be reestablished.~~
 
 *[Heading removed: “g. CHANGE OF USE”]*
+
 ### f. CHANGE OF USE
 
 *[Heading changed — it read: “f. NONCONFORMING USES”]*

@@ -77,6 +77,7 @@ These pages of the printed Code are generated from data or reproduced as exhibit
 2. ~~A lot that is nonconforming due to insufficient lot width or insufficient lot area may be developed as long as any applicable setback standards are met.~~
 
 *[Heading removed: “e. VIRTUAL LOTS”]*
+
 ### d. VIRTUAL LOTS
 
 *[Heading changed — it read: “d. NONCONFORMING LOTS”]*

@@ -26,11 +26,11 @@ No Permitted Buildings matrix: SD CONSERVATION, SD CAMPUS, SD MARINE.
 
 ### SD HIGHWAY COMMERCIAL
 
-- Building standards › BUILDINGS STANDARDS › item 1 › sub-item › item 1: “For alteration or expansion of pre-existing Single Unit Residential buildings see Article 5 Section 3 Nonconforming Buildings.” → “For alteration or expansion of pre-existing Single Unit Residential buildings see Article 8 Section 25.g.”
+- Building standards › BUILDINGS STANDARDS › item 1 › sub-item › item 1: “For alteration or expansion of pre-existing Single Unit Residential buildings see Article 5 Section 3 Nonconforming Buildings.” → “For alteration or expansion of pre-existing Single Unit Residential buildings see Article 8 Section 25.i.”
 
 ### SD FABRICATION
 
-- Building standards › BUILDINGS STANDARDS › item 1 › sub-item › item 1: “For alteration or expansion of pre-existing Single Unit Residential buildings see Article 5 Section 3 Nonconforming Buildings.” → “For alteration or expansion of pre-existing Single Unit Residential buildings see Article 8 Section 25.g.”
+- Building standards › BUILDINGS STANDARDS › item 1 › sub-item › item 1: “For alteration or expansion of pre-existing Single Unit Residential buildings see Article 5 Section 3 Nonconforming Buildings.” → “For alteration or expansion of pre-existing Single Unit Residential buildings see Article 8 Section 25.i.”
 
 ## 6. Total
 

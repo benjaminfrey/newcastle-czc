@@ -39,7 +39,8 @@ serving the lot stands beside them. Three rules hold throughout:
 
 **Table 8.2** is a full-page chart showing what each type may do: continue, expand, recover from a
 loss, or be rebuilt. Each box names who decides and points to the item that governs. The general
-rules come next, then one short part for each type: lots, buildings, uses, site features, and
+rules come next, then the rules for an involuntary loss, for voluntary demolition, and for
+administration, then one short part for each type: lots, buildings, uses, site features, and
 thoroughfares.
 
 ## What changes in substance

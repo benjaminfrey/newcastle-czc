@@ -1706,7 +1706,7 @@ The Highway Commercial Special District accommodates the areas of Route 1 that h
 **BUILDINGS STANDARDS**
 
 - Pre-existing Single Unit Residential and Residential Accessory buildings shall be allowed to continue until they are granted a change of use.
-  - For alteration or expansion of pre-existing Single Unit Residential buildings see Article 8 Section 25.g.
+  - For alteration or expansion of pre-existing Single Unit Residential buildings see Article 8 Section 25.i.
   - Lots with pre-existing Single Unit Residential buildings shall be allowed to construct new Residential Accessory buildings.
 - Construction of new Single Unit Residential buildings is not permitted.
 - No more than 70% of the total Gross Floor Area of a Mixed- Use Building shall be a Residential use.
@@ -2428,7 +2428,7 @@ The Fabrication Special District allows a mix of industrial, office, retail, liv
 **BUILDINGS STANDARDS**
 
 - Pre-existing Single Unit Residential and Residential Accessory buildings shall be allowed to continue until they are granted a change of use.
-  - For alteration or expansion of pre-existing Single Unit Residential buildings see Article 8 Section 25.g.
+  - For alteration or expansion of pre-existing Single Unit Residential buildings see Article 8 Section 25.i.
   - Lots with pre-existing Single Unit Residential buildings shall be allowed to construct new Residential Accessory buildings.
 - Construction of new Single Unit Residential buildings is not permitted.
 - No more than 45% of the total Gross Floor Area of a Mixed- Use Building shall be a Residential use.

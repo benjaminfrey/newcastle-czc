@@ -426,6 +426,7 @@ TABLE 4.2 SITE LUMENS
 5. ~~Any nonconforming lighting associated with an abandoned building or business located within D5, D6, or any special district must meet the lighting standards before any new permits or approvals may be issued.~~
 
 *[Heading removed: “f. FIXTURE HEIGHT”]*
+
 ### e. FIXTURE HEIGHT
 
 *[Heading added]*
@@ -435,6 +436,7 @@ TABLE 4.2 SITE LUMENS
 3. Light fixtures located within 50 feet of the side or rear lot line abutting any residential neighborhood are not permitted above 15 feet in height.
 
 *[Heading removed: “g. SHIELDING”]*
+
 ### f. SHIELDING
 
 *[Heading added]*
@@ -457,6 +459,7 @@ TABLE 4.2 SITE LUMENS
     f. Strobe lights and rotating lights.
 
 *[Heading removed: “i. SPECIFIC LIGHTING REQUIREMENTS”]*
+
 ### h. SPECIFIC LIGHTING REQUIREMENTS
 
 *[Heading changed — it read: “h. PROHIBITED LIGHTING”]*
