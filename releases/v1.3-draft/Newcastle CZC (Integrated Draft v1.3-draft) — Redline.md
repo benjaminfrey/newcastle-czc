@@ -4246,6 +4246,7 @@ TABLE 8.1 NOTICES & PUBLIC HEARINGS
 
 *[Heading removed: “d. PROOF OF NONCONFORMING CONDITIONS”]*
 
+
 *[New table or figure, shown in full: “TABLE 8.2 NONCONFORMITY AT A GLANCE”]*
 
 TABLE 8.2 NONCONFORMITY AT A GLANCE
@@ -4280,6 +4281,7 @@ TABLE 8.2 NONCONFORMITY AT A GLANCE
 *[Heading added]*
 
 *[Heading removed: “f. RESTORATION OF NONCONFORMING CONDITIONS”]*
+
 1. ⊕ **After an Involuntary Loss, a nonconforming structure, use, site feature, or Thoroughfare may be restored as it was, in the same location, footprint, height, and form, under a Zoning Permit obtained within 12 months of the loss.**
 2. ⊕ **The Code Enforcement Officer may grant one extension of up to 12 months of the period in item 1, for Good Cause, requested in writing before the period expires. That period applies to obtaining the permit, not to completing the work. When it ends without a permit, the right ends.**
 

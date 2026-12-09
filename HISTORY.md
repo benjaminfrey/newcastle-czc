@@ -123,8 +123,8 @@ instructions; open items are listed in `OPEN_ITEMS.md`.
   §18 override, arborist scope, Ben's rulings on the SD-HC/SD-Fabrication house rules and the
   more-than-half line for site features, Art 3 §1.b.5, d.5), then again after Ben's interview on the
   deferred items (spec N32–N40), and a third time for §25's formatting (no run-in labels; d/e/f
-  split; subsections re-lettered to l) and a redline fix (12 headings had printed as text); full
-  suite 832 passed. Separate Town
+  split; subsections re-lettered to l) and two redline fixes (12 headings had printed as text; a note had
+  run §25.e's two items into one paragraph); full suite 833 passed. Separate Town
   Meeting article from Right to Farm.
 - **✅ v1.2-draft CUT (2026-10-14) — Right to Farm** (PR #11, merge `e709b1d`; spec
   `specs/2026-10-07-right-to-farm-design.md`, decisions R1–R35, Plans A and B in `plans/`). New
