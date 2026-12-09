@@ -603,3 +603,19 @@ def test_voluntary_demolition_of_a_site_feature_is_more_than_half():
     assert "in its entirety" not in d
     assert "more than half of its length for a fence or wall" in d
     assert "more than half of its surface area" in d
+
+
+def test_article_3_scope_note_allows_the_special_permit_route():
+    """Review minor (Ben, fix): Art 3 §1.b.5 said conformity is required on
+    substantial reconstruction with no word of §25.j.3's Special Permit."""
+    a3 = _article(3)
+    item = re.search(r"^5\. The adoption of this Article does not require[^\n]*", a3, flags=re.M).group(0)
+    assert "unless a Special Permit is obtained first under Article 8 Section 25.j.3" in item
+
+
+def test_the_ceo_extension_is_only_for_the_restoration_period():
+    """Review minor (Ben, fix): d.5 spoke of 'the periods in this Section',
+    which could be read to give the CEO the h.2 use extension."""
+    d5 = re.search(r"\*\*Extension\.\*\*.*?(?= 6\. )", _sub("d")).group(0)
+    assert "periods in this Section" not in d5
+    assert "the period in item 4" in d5

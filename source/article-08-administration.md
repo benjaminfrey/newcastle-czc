@@ -945,7 +945,7 @@ TABLE 8.1 NOTICES & PUBLIC HEARINGS
 2. **Toward conformity.** It may be altered to reduce or end a nonconformity, and may not then return to it.
 3. **Change and expansion.** It may be expanded or altered in any way that meets this Code, and as Subsections f through j allow, if the change is not an Increase in Nonconformity.
 4. **Involuntary Loss.** After an Involuntary Loss, a nonconforming structure, use, site feature, or Thoroughfare may be restored as it was, in the same location, footprint, height, and form, under a Zoning Permit obtained within 12 months of the loss.
-5. **Extension.** The Code Enforcement Officer may grant one extension of up to 12 months for Good Cause, requested in writing before the period expires. The periods in this Section apply to obtaining the permit, not to completing the work. When a period ends without a permit, the right ends.
+5. **Extension.** The Code Enforcement Officer may grant one extension of up to 12 months of the period in item 4, for Good Cause, requested in writing before the period expires. That period applies to obtaining the permit, not to completing the work. When it ends without a permit, the right ends.
 6. **Voluntary Demolition.** A replacement for anything removed by Voluntary Demolition must meet this Code, unless a Special Permit under Article 8 Section 18, obtained before demolition, lets it keep the existing nonconforming placement and dimensions.
     a. Any review under Article 8 Section 22 is completed first.
     b. The right belongs to the condition, not the building: a different or smaller building may use the existing placement.
