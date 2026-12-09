@@ -111,6 +111,16 @@ instructions; open items are listed in `OPEN_ITEMS.md`.
 
 ## Status log as of 2026-10-12
 
+- **✅ v1.3-draft CUT (2026-12-09) — Nonconformity** (branch `nonconformity`, built at `cb91be5`,
+  not yet merged to `main`; spec `specs/2026-12-08-nonconformity-design.md`, decisions N1–N31;
+  plan `plans/2026-12-09-nonconformity.md`). Every non-shoreland nonconformity rule moves into the
+  new Article 8 §25 (nesting figure, three relationship rules, full-page Table 8.2, Table 8.3
+  reduced-setback worksheet); nine Article 9 definitions added, Significant Tree and Vacant
+  Building replace Significant Street Tree and Abandoned. Old homes deleted from Articles 2–7;
+  renumbered Art 2 §2.e–f→d–e, Art 4 §12.f–i→e–h, Art 5 §§16–18→15–17, Art 6 §2.g→f, Art 7
+  §1.g–h→f–g (Right to Farm's citations updated). Substantive: Articles 1–9. 118 pp integrated
+  Code; full suite 806 passed + the 3 Article 3 page pins updated (28→27). Separate Town Meeting
+  article from Right to Farm.
 - **✅ v1.2-draft CUT (2026-10-14) — Right to Farm** (PR #11, merge `e709b1d`; spec
   `specs/2026-10-07-right-to-farm-design.md`, decisions R1–R35, Plans A and B in `plans/`). New
   Article 7 §3 (Article 7 §§3–66 → §§4–67); the fifth use status ○ No Permit Required (`br`);

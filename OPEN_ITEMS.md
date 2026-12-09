@@ -11,10 +11,15 @@ instructions. Update it when an item opens or closes; move closed items to `HIST
   counsel's questions in spec §7; the DACF notice (7 M.R.S. §155 — 90 days before the meeting or
   hearing that considers adoption); the permit app refuses `br` cells and 69 uses (D-0035).
 - **Next major amendments, in this order** (Ben, 2026-10-26; order swapped 2026-12-09):
-  **Nonconformity** on branch `nonconformity` — in design (the review memo, `3a728e3`; spec
-  `specs/2026-12-08-nonconformity-design.md`); it goes to Town Meeting separately from Right to
-  Farm. Right to Farm spec §8 leaves the Article 8 §25 / Article 9 nonconformity-definition
-  disagreement to that branch. Then **Civic Buildings, Civic Spaces and Civic Amenities** on
+  **Nonconformity** on branch `nonconformity` — cut as **v1.3-draft** on 2026-12-09 (spec
+  `specs/2026-12-08-nonconformity-design.md`, N1–N31; not yet merged, tagged or pushed). Still
+  open: the whole-branch review before the PR; counsel's questions (spec §9: cite-check, 30-A
+  §4353(4-C) for by-right reduced setbacks, 12 M.R.S. §§4807-A–D, the current §4364-B, owner
+  negligence as involuntary loss, the Art 8 §19.d.4.f shoreland bar); and **Town Meeting
+  separability** — v1.3-draft renumbers sections Right to Farm cites (Nuisance §1.h→1.g, lighting
+  §12.h→12.g, Building Groups §18→17), so the wording and voting order of the two warrant
+  articles must be settled with counsel before either is frozen. It goes to Town Meeting
+  separately from Right to Farm. Then **Civic Buildings, Civic Spaces and Civic Amenities** on
   branch `civic-buildings-and-spaces` (created 2026-10-06 from `main`; no commits yet). Keep both
   branches.
 - **For counsel:** Article 9's Variance definition cites the Massachusetts Zoning Act (Maine's is
