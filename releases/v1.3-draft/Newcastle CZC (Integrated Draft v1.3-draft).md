@@ -2695,7 +2695,7 @@ footer-date: "Adopted: September 14, 2026"
 2. Applies to each new street, road, driveway, and entrance that connects to a public way, and to the alteration, enlargement, reconstruction, or discontinuance of an existing street, road, driveway, or entrance on or after the effective date of this Article.
 3. Applies to the classification of existing thoroughfares in accordance with Section 5 of this Article.
 4. If a permit or approval is required under this Article, no earth moving or construction may occur prior to obtaining that permit or approval.
-5. The adoption of this Article does not require any existing thoroughfare, driveway, or entrance to be reconstructed, widened, or otherwise brought into conformity with the standards of its assigned Type. An existing Thoroughfare is governed by Article 8 Section 25.j, and an existing driveway may continue under Section 7; conformity with an assigned Type is required only upon new construction, substantial reconstruction, or the change in use that this Article makes its trigger (Sections 6 and 7.F, and Article 8 Section 25.j).
+5. The adoption of this Article does not require any existing thoroughfare, driveway, or entrance to be reconstructed, widened, or otherwise brought into conformity with the standards of its assigned Type. An existing Thoroughfare is governed by Article 8 Section 25.j, and an existing driveway may continue under Section 7; conformity with an assigned Type is required only upon new construction, substantial reconstruction (unless a Special Permit is obtained first under Article 8 Section 25.j.3), or the change in use that this Article makes its trigger (Sections 6 and 7.F, and Article 8 Section 25.j).
 
 ### c. AUTHORITY
 
@@ -6533,7 +6533,7 @@ TABLE 8.1 NOTICES & PUBLIC HEARINGS
 
 ### b. APPLICABILITY
 
-1. This Section governs every Nonconforming Condition outside the shoreland zone. No other Section of this Code contains rules for nonconformity, except as items 3 and 4 provide.
+1. This Section governs every Nonconforming Condition outside the shoreland zone. No other Section of this Code contains rules for nonconformity, except as items 3 and 4 provide and except the district standards for pre-existing Single Unit Residential buildings in SD-Highway Commercial and SD-Fabrication (Article 2).
 2. Within the shoreland zone the Shoreland Zoning Ordinance governs, and nothing in this Section permits what it prohibits.
 3. Nothing in this Section permits a demolition that Article 8 Section 22 does not allow.
 4. Article 7 Section 3.e.8 and Article 7 Section 3.i govern existing agriculture.
@@ -6556,11 +6556,11 @@ TABLE 8.2 NONCONFORMITY AT A GLANCE
 | CEO: by right, Code Enforcement Officer. PB: Planning Board. Code: must meet this Code. | Repair & maintain | Change toward conformity | Expand | Involuntary loss | Voluntary demolition | Stops or unused |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | **Lot** | Continues; no merger. CEO · f.1 | Add land, adjust lines. CEO · f.2 | Setbacks reduced by Table 8.3. CEO · f.4 | — | — | Stays a buildable lot. CEO · f.1 |
-| **Building (dimensions)** | By right. CEO · d.1 | By right; cannot go back. CEO · d.2 | No closer than the existing building. CEO · d.3, g.2 | Restore as it was within 12 months. CEO · d.4, d.5 | Keep the placement only by Special Permit first. PB · d.6, d.7 | Vacant Building rules in D5, D6, SD. Code · g.4 |
+| **Building (dimensions)** | By right. CEO · d.1 | By right; cannot go back. CEO · d.2 | No closer than the existing building. CEO · d.3, g.2 | Restore as it was within 12 months. CEO · d.4, d.5 | Keep the placement only by Special Permit first. PB · d.6, d.7 | Continues. CEO · d.1 |
 | **Building (form)** | Deemed conforming. CEO · g.1 | By right. CEO · d.2 | Within the assigned building type. CEO · g.2 | Restore as it was. CEO · d.4 | New building meets the form standards. Code · d.6.c | Vacant Building rules in D5, D6, SD. Code · g.4 |
 | **Use** | Continues. CEO · d.1 | A part made conforming stays so. CEO · d.2 | Within a permitted building. CEO · h.1 | Returns with the building. CEO · c.3, h.4 | Must resume within 12 months. CEO · h.2 | Ends after 12 months; extension, PB · h.2; homes, three years · h.3 |
 | **Site features** | By right; new bulbs meet the Code. CEO · d.1, i.3 | By right. CEO · d.2 | No increase. CEO · d.3 | Restore as it was; a fixture meets the Code. CEO · d.4, d.8 | Keep only by Special Permit first. PB · d.6 | Vacant Building lighting. Code · g.4 |
-| **Thoroughfares** | General maintenance. CEO · j.1 | By right, or reclassify. CEO · d.2, j.5 | Substantial reconstruction meets the Type. Code · j.3 | Restore as it was. CEO · d.4 | Meets the Type unless Special Permit first. PB · j.3 | Continues. CEO · j.1 |
+| **Thoroughfares** | General maintenance. CEO · j.1 | Improvement meets the Type; or reclassify by petition. Code · j.3, j.5 | Substantial reconstruction meets the Type. Code · j.3 | Restore as it was. CEO · d.4 | Meets the Type unless Special Permit first. PB · j.3 | Continues. CEO · j.1 |
 
 ### d. GENERAL RULES
 
@@ -6568,12 +6568,12 @@ TABLE 8.2 NONCONFORMITY AT A GLANCE
 2. **Toward conformity.** It may be altered to reduce or end a nonconformity, and may not then return to it.
 3. **Change and expansion.** It may be expanded or altered in any way that meets this Code, and as Subsections f through j allow, if the change is not an Increase in Nonconformity.
 4. **Involuntary Loss.** After an Involuntary Loss, a nonconforming structure, use, site feature, or Thoroughfare may be restored as it was, in the same location, footprint, height, and form, under a Zoning Permit obtained within 12 months of the loss.
-5. **Extension.** The Code Enforcement Officer may grant one extension of up to 12 months for Good Cause, requested in writing before the period expires. The periods in this Section apply to obtaining the permit, not to completing the work. When a period ends without a permit, the right ends.
+5. **Extension.** The Code Enforcement Officer may grant one extension of up to 12 months of the period in item 4, for Good Cause, requested in writing before the period expires. That period applies to obtaining the permit, not to completing the work. When it ends without a permit, the right ends.
 6. **Voluntary Demolition.** A replacement for anything removed by Voluntary Demolition must meet this Code, unless a Special Permit under Article 8 Section 18, obtained before demolition, lets it keep the existing nonconforming placement and dimensions.
     a. Any review under Article 8 Section 22 is completed first.
     b. The right belongs to the condition, not the building: a different or smaller building may use the existing placement.
     c. A replacement building must meet the form standards of this Code.
-7. **The Special Permit standard.** The Planning Board must grant a Special Permit under item 6, but must require the most conforming placement that disturbs no protected feature; where none exists, the existing placement stands. The review is of placement only, and conditions may only bring the replacement closer to conformity. The protected features are:
+7. **The Special Permit standard.** Notwithstanding Article 8 Section 18.b.3 and Section 18.e, the Planning Board must grant a Special Permit under item 6, but must require the most conforming placement that disturbs no protected feature; where none exists, the existing placement stands. The review is of placement only, and conditions may only bring the replacement closer to conformity. The protected features are:
     a. the Critical Root Zone of a Significant Tree;
     b. slopes of 20% or more;
     c. wetlands, the shoreland zone, and Resource Protection areas;
@@ -6647,7 +6647,7 @@ TABLE 8.3 REDUCED SETBACKS ON A NONCONFORMING LOT
 
 1. **Continuation.** A Thoroughfare that does not meet its assigned Type under Article 3 Section 5 may continue as it is. General maintenance, such as patching, resealing, restriping, shoulder reshaping, and culvert replacement, is repair under Subsection d.1.
 2. **Small access ways.** An access way that served three or four dwelling units when Article 3 took effect, over the Driveway threshold of Article 3 Section 7.C, may continue as it is until substantially reconstructed or until the dwelling units it serves increase (Article 3 Section 7.F.1).
-3. **Substantial reconstruction** is Voluntary Demolition of a Thoroughfare. It must meet the assigned Type unless a Special Permit is obtained first under Subsection d.6, except that:
+3. **Substantial reconstruction** is Voluntary Demolition of a Thoroughfare, including improvement toward conformity. It must meet the assigned Type unless a Special Permit is obtained first under Subsection d.6. Restoring a Thoroughfare after an Involuntary Loss under Subsection d.4 is not substantial reconstruction. In addition:
     a. where the existing right-of-way prevents a Type standard from being met without more land, the Permitting Authority may modify that standard only as far as needed to fit the right-of-way;
     b. the Code Enforcement Officer or Planning Board may require a 20 ft wide easement at the end of a dead-end road, in line with it, for pedestrians or utilities; and
     c. the Permitting Authority may require a 50 ft wide easement there for the road's continuation.
@@ -7495,7 +7495,7 @@ The paved section of a right-of-way dedicated exclusively to pedestrian activity
 Any permanent or temporary name, identification, description, emblem, logo, structure, or device, that is illuminated or non-illuminated; visible or intended to be visible from any public place; and directs attention to a person, product, place, activity, institution, business, organization, activity, or service including any letter, numeral, character, figure, emblem, painting, illustration, banner, pennant, placard, or temporary sign designed to advertise, identify, solicit, or convey information. Signs include devices designed to attract the eye by intermittent or repeated motion and any permanently installed or situated merchandise, including any banner, pennant, placard, or temporary sign, with the exception of window displays.
 
 **Significant Tree:**
-A tree at least 6 inches in caliper that possesses a healthy and full canopy and has incurred no damage that would undermine its long-term vitality. The extent of a tree's canopy is the area enclosed by the vertical projection of the outermost edge of the canopy onto the ground (the canopy dripline). Caliper is measured as provided in the definition of Caliper. Work within the Critical Root Zone of a Significant Tree is reviewed by a Certified Arborist. A Significant Tree any portion of whose Critical Root Zone or canopy lies within the right-of-way of a Street is preserved under Article 3 Section 3.G, and the Critical Root Zone of any Significant Tree is a protected feature under Article 8 Section 25.
+A tree at least 6 inches in caliper that possesses a healthy and full canopy and has incurred no damage that would undermine its long-term vitality. The extent of a tree's canopy is the area enclosed by the vertical projection of the outermost edge of the canopy onto the ground (the canopy dripline). Caliper is measured as provided in the definition of Caliper. Where Article 3 Section 3.G applies, work within its Critical Root Zone is reviewed by a Certified Arborist. A Significant Tree any portion of whose Critical Root Zone or canopy lies within the right-of-way of a Street is preserved under Article 3 Section 3.G, and the Critical Root Zone of any Significant Tree is a protected feature under Article 8 Section 25.
 
 **Single Unit Commercial Building**
 A building occupied soley by a commercial use and no other.
@@ -7622,7 +7622,7 @@ A flat surface perpendicular to the ground or horizontal plane.
 A Street Type providing mixed-use frontages in village centers, with sidewalks both sides, optional on-street parking, and a design speed appropriate to pedestrian-prioritized neighborhood streets. Defined in Article 3 Section 2 (Type S2).
 
 **Voluntary Demolition:**
-The removal or replacement, chosen by the owner, of more than half of the building's exterior walls, measured by length; or of a structure other than a building, or a site feature, in its entirety. Work below that threshold is repair or alteration.
+The removal or replacement, chosen by the owner, of more than half of the building's exterior walls, measured by length; or, for a structure other than a building or a site feature, more than half of its length for a fence or wall, and otherwise more than half of its surface area. Work below that threshold is repair or alteration.
 
 **Waiver:**
 A predetermined type of deviation, within specific limitations, from the block, lot, and/or road standards of a specific district in this Code.

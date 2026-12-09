@@ -901,7 +901,7 @@ TABLE 8.1 NOTICES & PUBLIC HEARINGS
 
 ### b. APPLICABILITY
 
-1. This Section governs every Nonconforming Condition outside the shoreland zone. No other Section of this Code contains rules for nonconformity, except as items 3 and 4 provide.
+1. This Section governs every Nonconforming Condition outside the shoreland zone. No other Section of this Code contains rules for nonconformity, except as items 3 and 4 provide and except the district standards for pre-existing Single Unit Residential buildings in SD-Highway Commercial and SD-Fabrication (Article 2).
 2. Within the shoreland zone the Shoreland Zoning Ordinance governs, and nothing in this Section permits what it prohibits.
 3. Nothing in this Section permits a demolition that Article 8 Section 22 does not allow.
 4. Article 7 Section 3.e.8 and Article 7 Section 3.i govern existing agriculture.
@@ -924,11 +924,11 @@ TABLE 8.2 NONCONFORMITY AT A GLANCE
 | CEO: by right, Code Enforcement Officer. PB: Planning Board. Code: must meet this Code. | Repair & maintain | Change toward conformity | Expand | Involuntary loss | Voluntary demolition | Stops or unused |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | **Lot** | Continues; no merger. CEO · f.1 | Add land, adjust lines. CEO · f.2 | Setbacks reduced by Table 8.3. CEO · f.4 | — | — | Stays a buildable lot. CEO · f.1 |
-| **Building (dimensions)** | By right. CEO · d.1 | By right; cannot go back. CEO · d.2 | No closer than the existing building. CEO · d.3, g.2 | Restore as it was within 12 months. CEO · d.4, d.5 | Keep the placement only by Special Permit first. PB · d.6, d.7 | Vacant Building rules in D5, D6, SD. Code · g.4 |
+| **Building (dimensions)** | By right. CEO · d.1 | By right; cannot go back. CEO · d.2 | No closer than the existing building. CEO · d.3, g.2 | Restore as it was within 12 months. CEO · d.4, d.5 | Keep the placement only by Special Permit first. PB · d.6, d.7 | Continues. CEO · d.1 |
 | **Building (form)** | Deemed conforming. CEO · g.1 | By right. CEO · d.2 | Within the assigned building type. CEO · g.2 | Restore as it was. CEO · d.4 | New building meets the form standards. Code · d.6.c | Vacant Building rules in D5, D6, SD. Code · g.4 |
 | **Use** | Continues. CEO · d.1 | A part made conforming stays so. CEO · d.2 | Within a permitted building. CEO · h.1 | Returns with the building. CEO · c.3, h.4 | Must resume within 12 months. CEO · h.2 | Ends after 12 months; extension, PB · h.2; homes, three years · h.3 |
 | **Site features** | By right; new bulbs meet the Code. CEO · d.1, i.3 | By right. CEO · d.2 | No increase. CEO · d.3 | Restore as it was; a fixture meets the Code. CEO · d.4, d.8 | Keep only by Special Permit first. PB · d.6 | Vacant Building lighting. Code · g.4 |
-| **Thoroughfares** | General maintenance. CEO · j.1 | By right, or reclassify. CEO · d.2, j.5 | Substantial reconstruction meets the Type. Code · j.3 | Restore as it was. CEO · d.4 | Meets the Type unless Special Permit first. PB · j.3 | Continues. CEO · j.1 |
+| **Thoroughfares** | General maintenance. CEO · j.1 | Improvement meets the Type; or reclassify by petition. Code · j.3, j.5 | Substantial reconstruction meets the Type. Code · j.3 | Restore as it was. CEO · d.4 | Meets the Type unless Special Permit first. PB · j.3 | Continues. CEO · j.1 |
 
 ### d. GENERAL RULES
 
@@ -936,12 +936,12 @@ TABLE 8.2 NONCONFORMITY AT A GLANCE
 2. **Toward conformity.** It may be altered to reduce or end a nonconformity, and may not then return to it.
 3. **Change and expansion.** It may be expanded or altered in any way that meets this Code, and as Subsections f through j allow, if the change is not an Increase in Nonconformity.
 4. **Involuntary Loss.** After an Involuntary Loss, a nonconforming structure, use, site feature, or Thoroughfare may be restored as it was, in the same location, footprint, height, and form, under a Zoning Permit obtained within 12 months of the loss.
-5. **Extension.** The Code Enforcement Officer may grant one extension of up to 12 months for Good Cause, requested in writing before the period expires. The periods in this Section apply to obtaining the permit, not to completing the work. When a period ends without a permit, the right ends.
+5. **Extension.** The Code Enforcement Officer may grant one extension of up to 12 months of the period in item 4, for Good Cause, requested in writing before the period expires. That period applies to obtaining the permit, not to completing the work. When it ends without a permit, the right ends.
 6. **Voluntary Demolition.** A replacement for anything removed by Voluntary Demolition must meet this Code, unless a Special Permit under Article 8 Section 18, obtained before demolition, lets it keep the existing nonconforming placement and dimensions.
     a. Any review under Article 8 Section 22 is completed first.
     b. The right belongs to the condition, not the building: a different or smaller building may use the existing placement.
     c. A replacement building must meet the form standards of this Code.
-7. **The Special Permit standard.** The Planning Board must grant a Special Permit under item 6, but must require the most conforming placement that disturbs no protected feature; where none exists, the existing placement stands. The review is of placement only, and conditions may only bring the replacement closer to conformity. The protected features are:
+7. **The Special Permit standard.** Notwithstanding Article 8 Section 18.b.3 and Section 18.e, the Planning Board must grant a Special Permit under item 6, but must require the most conforming placement that disturbs no protected feature; where none exists, the existing placement stands. The review is of placement only, and conditions may only bring the replacement closer to conformity. The protected features are:
     a. the Critical Root Zone of a Significant Tree;
     b. slopes of 20% or more;
     c. wetlands, the shoreland zone, and Resource Protection areas;
@@ -1015,7 +1015,7 @@ TABLE 8.3 REDUCED SETBACKS ON A NONCONFORMING LOT
 
 1. **Continuation.** A Thoroughfare that does not meet its assigned Type under Article 3 Section 5 may continue as it is. General maintenance, such as patching, resealing, restriping, shoulder reshaping, and culvert replacement, is repair under Subsection d.1.
 2. **Small access ways.** An access way that served three or four dwelling units when Article 3 took effect, over the Driveway threshold of Article 3 Section 7.C, may continue as it is until substantially reconstructed or until the dwelling units it serves increase (Article 3 Section 7.F.1).
-3. **Substantial reconstruction** is Voluntary Demolition of a Thoroughfare. It must meet the assigned Type unless a Special Permit is obtained first under Subsection d.6, except that:
+3. **Substantial reconstruction** is Voluntary Demolition of a Thoroughfare, including improvement toward conformity. It must meet the assigned Type unless a Special Permit is obtained first under Subsection d.6. Restoring a Thoroughfare after an Involuntary Loss under Subsection d.4 is not substantial reconstruction. In addition:
     a. where the existing right-of-way prevents a Type standard from being met without more land, the Permitting Authority may modify that standard only as far as needed to fit the right-of-way;
     b. the Code Enforcement Officer or Planning Board may require a 20 ft wide easement at the end of a dead-end road, in line with it, for pedestrians or utilities; and
     c. the Permitting Authority may require a 50 ft wide easement there for the road's continuation.

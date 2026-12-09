@@ -26,7 +26,7 @@ article-name: "Thoroughfares"
 2. Applies to each new street, road, driveway, and entrance that connects to a public way, and to the alteration, enlargement, reconstruction, or discontinuance of an existing street, road, driveway, or entrance on or after the effective date of this Article.
 3. Applies to the classification of existing thoroughfares in accordance with Section 5 of this Article.
 4. If a permit or approval is required under this Article, no earth moving or construction may occur prior to obtaining that permit or approval.
-5. The adoption of this Article does not require any existing thoroughfare, driveway, or entrance to be reconstructed, widened, or otherwise brought into conformity with the standards of its assigned Type. An existing Thoroughfare is governed by Article 8 Section 25.j, and an existing driveway may continue under Section 7; conformity with an assigned Type is required only upon new construction, substantial reconstruction, or the change in use that this Article makes its trigger (Sections 6 and 7.F, and Article 8 Section 25.j).
+5. The adoption of this Article does not require any existing thoroughfare, driveway, or entrance to be reconstructed, widened, or otherwise brought into conformity with the standards of its assigned Type. An existing Thoroughfare is governed by Article 8 Section 25.j, and an existing driveway may continue under Section 7; conformity with an assigned Type is required only upon new construction, substantial reconstruction (unless a Special Permit is obtained first under Article 8 Section 25.j.3), or the change in use that this Article makes its trigger (Sections 6 and 7.F, and Article 8 Section 25.j).
 
 ### c. AUTHORITY
 

@@ -119,8 +119,10 @@ instructions; open items are listed in `OPEN_ITEMS.md`.
   Building replace Significant Street Tree and Abandoned. Old homes deleted from Articles 2–7;
   renumbered Art 2 §2.e–f→d–e, Art 4 §12.f–i→e–h, Art 5 §§16–18→15–17, Art 6 §2.g→f, Art 7
   §1.g–h→f–g (Right to Farm's citations updated). Substantive: Articles 1–9. 118 pp integrated
-  Code; full suite 806 passed + the 3 Article 3 page pins updated (28→27). Separate Town Meeting
-  article from Right to Farm.
+  Code. Re-cut the same day after the whole-branch review (road restoration, two chart cells, the
+  §18 override, arborist scope, Ben's rulings on the SD-HC/SD-Fabrication house rules and the
+  more-than-half line for site features, Art 3 §1.b.5, d.5); full suite 818 passed. Separate Town
+  Meeting article from Right to Farm.
 - **✅ v1.2-draft CUT (2026-10-14) — Right to Farm** (PR #11, merge `e709b1d`; spec
   `specs/2026-10-07-right-to-farm-design.md`, decisions R1–R35, Plans A and B in `plans/`). New
   Article 7 §3 (Article 7 §§3–66 → §§4–67); the fifth use status ○ No Permit Required (`br`);

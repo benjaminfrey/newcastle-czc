@@ -12,13 +12,15 @@ does not meet today's Code. The 2020 Code made many of Newcastle's older buildin
 nonconforming. Until now, the rules for them were spread across eight of the Code's nine Articles.
 They repeated one another, and on the most common event, a house lost to fire, they gave four
 different answers. This amendment puts every nonconformity rule outside the shoreland zone in one
-place, **Article 8 Section 25**, and fixes the substance as it goes.
+place, **Article 8 Section 25**, and fixes the substance as it goes. One pair of rules stays where
+it was: the SD-Highway Commercial and SD-Fabrication district pages still provide for existing
+single-family houses, and Section 25 names them.
 
 ## Articles in this release
 
 Every Article ships with its own extract and redline. Article 8 holds the new section, and Article 9
-holds its definitions. Articles 1 through 7 lose their own nonconformity rules and now point to
-Article 8 Section 25.
+holds its definitions. Articles 1 through 7 lose their own nonconformity rules; Articles 1, 2, 3 and
+6 now point to Article 8 Section 25 where the old rules stood.
 
 ---
 
@@ -57,20 +59,22 @@ thoroughfares.
   but never exceed them. The Board **must** grant the permit. It must also require the most
   conforming placement that disturbs none of these:
   - a significant tree;
-  - a steep slope;
-  - a wetland;
+  - a slope of 20% or more;
+  - a wetland, the shoreland zone, or a Resource Protection area;
   - a protected historic structure;
   - the septic system, the well, or the driveway.
 
   The Board's only discretion is to move the new building closer to conformity.
 
-The same two rules now apply to fences, parking, roads and every other element. The one exception
-is a replaced light fixture, which must always meet the Code.
+The same two rules now apply to fences, parking, roads and every other element. For a fence or
+wall, voluntary demolition means taking down more than half its length; for a parking lot or other
+site feature, more than half its surface. Restoring a road after a washout or other loss is not
+reconstruction. The one exception is a replaced light fixture, which must always meet the Code.
 
 ### No discretionary waivers
 
-The old Code let the Planning Board waive several standards for nonconforming buildings, such as
-floor heights. Those waivers are gone. What they allowed is now either allowed by right, under a
+The old Code allowed waivers of several standards for nonconforming buildings, such as floor
+heights. Those waivers are gone. What they allowed is now either allowed by right, under a
 stated rule, or not allowed.
 
 ### Older buildings keep their character
@@ -107,8 +111,8 @@ unit is allowed on a nonconforming lot as State law requires.
 
 ### Uses: a clear clock, and protection for homes
 
-"Abandonment," which turned on what the owner intended, becomes **discontinuance**. A nonconforming
-use stopped for **12 months in a row** may not start again; that was 6 months before. The Planning
+The rule now speaks of **discontinuance** rather than abandonment. A nonconforming use stopped for
+**12 months in a row** may not start again; that was 6 months before. The Planning
 Board may extend the period once, by up to a year, for good cause.
 
 **Homes are protected.** A house may return to its lawful number of units if it was lived in, or
@@ -162,8 +166,8 @@ Every reference to these sections has been updated, including Right to Farm's.
 
 ## Corrections
 
-- Two district pages pointed to "Article 5 Section 3 Nonconforming Buildings," which does not
-  exist. They now point to Article 8 Section 25.
+- Two district pages pointed to "Article 5 Section 3 Nonconforming Buildings." That section is
+  Building Assembly. They now point to Article 8 Section 25.
 - Article 3 pointed to Section 14.B for reclassifying a road. The petition is in Section 5.E, and it
   now points there.
 

@@ -723,7 +723,7 @@ The paved section of a right-of-way dedicated exclusively to pedestrian activity
 Any permanent or temporary name, identification, description, emblem, logo, structure, or device, that is illuminated or non-illuminated; visible or intended to be visible from any public place; and directs attention to a person, product, place, activity, institution, business, organization, activity, or service including any letter, numeral, character, figure, emblem, painting, illustration, banner, pennant, placard, or temporary sign designed to advertise, identify, solicit, or convey information. Signs include devices designed to attract the eye by intermittent or repeated motion and any permanently installed or situated merchandise, including any banner, pennant, placard, or temporary sign, with the exception of window displays.
 
 **Significant Tree:**
-A tree at least 6 inches in caliper that possesses a healthy and full canopy and has incurred no damage that would undermine its long-term vitality. The extent of a tree's canopy is the area enclosed by the vertical projection of the outermost edge of the canopy onto the ground (the canopy dripline). Caliper is measured as provided in the definition of Caliper. Work within the Critical Root Zone of a Significant Tree is reviewed by a Certified Arborist. A Significant Tree any portion of whose Critical Root Zone or canopy lies within the right-of-way of a Street is preserved under Article 3 Section 3.G, and the Critical Root Zone of any Significant Tree is a protected feature under Article 8 Section 25.
+A tree at least 6 inches in caliper that possesses a healthy and full canopy and has incurred no damage that would undermine its long-term vitality. The extent of a tree's canopy is the area enclosed by the vertical projection of the outermost edge of the canopy onto the ground (the canopy dripline). Caliper is measured as provided in the definition of Caliper. Where Article 3 Section 3.G applies, work within its Critical Root Zone is reviewed by a Certified Arborist. A Significant Tree any portion of whose Critical Root Zone or canopy lies within the right-of-way of a Street is preserved under Article 3 Section 3.G, and the Critical Root Zone of any Significant Tree is a protected feature under Article 8 Section 25.
 
 **Single Unit Commercial Building**
 A building occupied soley by a commercial use and no other.
@@ -850,7 +850,7 @@ A flat surface perpendicular to the ground or horizontal plane.
 A Street Type providing mixed-use frontages in village centers, with sidewalks both sides, optional on-street parking, and a design speed appropriate to pedestrian-prioritized neighborhood streets. Defined in Article 3 Section 2 (Type S2).
 
 **Voluntary Demolition:**
-The removal or replacement, chosen by the owner, of more than half of the building's exterior walls, measured by length; or of a structure other than a building, or a site feature, in its entirety. Work below that threshold is repair or alteration.
+The removal or replacement, chosen by the owner, of more than half of the building's exterior walls, measured by length; or, for a structure other than a building or a site feature, more than half of its length for a fence or wall, and otherwise more than half of its surface area. Work below that threshold is repair or alteration.
 
 **Waiver:**
 A predetermined type of deviation, within specific limitations, from the block, lot, and/or road standards of a specific district in this Code.
