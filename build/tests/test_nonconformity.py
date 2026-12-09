@@ -619,3 +619,80 @@ def test_the_ceo_extension_is_only_for_the_restoration_period():
     d5 = re.search(r"\*\*Extension\.\*\*.*?(?= 6\. )", _sub("d")).group(0)
     assert "periods in this Section" not in d5
     assert "the period in item 4" in d5
+
+
+# --- Ben's interview on the deferred review items (2026-12-09) --------------
+
+def test_a_permitted_rebuild_pauses_the_use_clock():
+    """Q1: a use's 12-month clock does not run while a d.6 Special Permit is
+    valid, as after a fire, and the chart says so."""
+    h4 = re.search(r"\*\*After a loss[^*]*\*\*.*?(?=$| ### )", _sub("h")).group(0)
+    assert "while a Special Permit under Subsection d.6 remains valid" in h4
+    cell = _glance_row("Use")[4]
+    assert "h.4" in cell and "12 months" not in cell
+
+
+def test_voluntary_demolition_counts_over_twenty_years():
+    """Q2: removal adds up across projects over any 20-year period."""
+    assert "counted together over any 20-year period" in _def("Voluntary Demolition")
+
+
+def test_a_component_is_measured_like_a_site_feature():
+    """Q3: more than half of a porch, deck or other component is Voluntary
+    Demolition of it; its replacement meets the form standards."""
+    assert "a component of a building" in _def("Voluntary Demolition")
+    assert "A replacement building or component must meet the form standards" in _flat(_sub("d"))
+
+
+def test_a_forwarded_application_gets_no_added_discretion():
+    """Q4: §10.c.3 / §11.c.3 forwarding keeps the hearing, not discretion."""
+    e = _flat(_sub("e"))
+    assert re.search(r"Forwarded applications\.\*\* Where the Code Enforcement Officer forwards an application under this Section .*Article 8 Section 10\.c\.3 or Section 11\.c\.3", e)
+    assert "must approve what this Section allows" in e
+    a8 = _article(8)
+    assert a8.count("forward the application to the Planning Board for review and approval at a public hearing, subject to Article 8 Section 25.e.5") == 2
+
+
+def test_the_right_of_way_exception_is_a_required_ratchet():
+    """Q5: the narrow right-of-way rule is 'must approve the most conforming
+    design', not 'may modify'."""
+    j = _flat(_sub("j"))
+    assert "may modify that standard" not in j
+    assert "must approve the most conforming design that fits within the existing right-of-way" in j
+
+
+def test_spec_n25_matches_more_than_half():
+    """Q6: exactly half is alteration; the spec's 'at or above it' is corrected."""
+    spec = Path(REPO, "specs/2026-12-08-nonconformity-design.md").read_text(encoding="utf-8")
+    n25 = re.search(r"^\| N25 \|.*$", spec, flags=re.M).group(0)
+    assert "at or above it" not in n25
+
+
+def test_moving_covers_part_of_a_building():
+    """Q7: 'in whole or in part' is restored."""
+    assert "may be moved, in whole or in part, only to a location where it conforms" in _flat(_sub("g"))
+
+
+def test_which_parts_of_the_tables_govern():
+    """Q8: Table 8.2 and Table 8.3's example column are illustrations, not
+    governing table metrics; Table 8.3's steps govern."""
+    b = _flat(_sub("b"))
+    assert "notwithstanding Article 1 Section 2.c.2" in b
+    assert "the example column of Table 8.3" in b
+    assert "The steps of Table 8.3 govern." in b
+
+
+def test_article_7_building_groups_typo_is_fixed():
+    """Q9: 'Atricle 4 Section 17' becomes Article 5 Section 17."""
+    a7 = _article(7)
+    assert "Atricle" not in a7
+    assert "Building Groups are defined in Article 5 Section 17 Building Groups." in a7
+
+
+def test_table_8_3_states_the_rules_the_helper_computes():
+    """Review minor: tie reduced_setback()'s rounding, floors and cap to the
+    Code's own words in Table 8.3, so the helper tests exercise the text."""
+    table = _flat(_sub("f")).split("TABLE 8.3", 1)[1]
+    assert "rounded up to the next half foot" in table
+    assert "Floor: 5 ft primary; 4 ft accessory or Additional Structure" in table
+    assert "never more than 4" in table

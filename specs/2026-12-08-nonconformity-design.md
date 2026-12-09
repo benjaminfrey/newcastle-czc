@@ -119,13 +119,27 @@ Ben's aims, in his words where possible:
 
 | # | Decision |
 |---|---|
-| N25 | **Where voluntary demolition begins:** removal or replacement of **more than half the building's exterior walls, measured by length**. Below that line the work is repair or alteration (N7, N8 apply); at or above it, N5 applies and approval must come **before** work starts. |
+| N25 | **Where voluntary demolition begins:** removal or replacement of **more than half the building's exterior walls, measured by length**. At or below that line (exactly half included) the work is repair or alteration (N7, N8 apply); above it, N5 applies and approval must come **before** work starts. |
 | N26 | **The two loss rules apply uniformly** to every element — buildings, uses, site features and Thoroughfares — with **one exception: a replaced lighting fixture must meet this Code**, whatever the cause of the loss. Today's element-specific rules (a fence rebuilt "for any reason" by right; destroyed fixtures and components to Code; a substantially reconstructed Thoroughfare to its Type) are replaced by the two rules: an involuntary loss is restored as it was (N3); a voluntary rebuild keeps its nonconformity only with Board approval first (N5). |
 | N27 | **Ratchet reach (N15):** the Board must require the **most conforming placement** that disturbs no protected feature; the ratchet governs **placement only** (height and coverage are already capped by N7). **Serviceability is a protected feature**, measured: the location of an existing or required subsurface wastewater disposal system; a well and its state-required separation distances; and a driveway or entrance meeting Article 3. |
 | N28 | **The N5 approval is a Special Permit under Article 8 §18** — its notice, hearing, conditions and validity period apply. Where Article 8 §22 applies, the §22 review is completed first. |
 | N29 | **Releases separately from Right to Farm.** Nonconformity is its own draft and its own Town Meeting article. The plan keeps it separable: it is built on `main` as it stands after v1.2-draft, it updates Right to Farm's citations as ordinary cross-reference changes, and it does not change the redline or release tools in a way that would alter a frozen Right to Farm edition. |
 | N30 | **Residential carve-out (N11):** the 12-month discontinuance rule does not bar resuming a nonconforming residential use of a building designed for residential use, at no more than its lawful number of dwelling units, if the building was **lived in or maintained** at some time in the **preceding three years**. **Maintained** means all three held throughout the vacancy: (1) **weathertight** — roof, exterior walls, windows and doors intact and closed to the weather; (2) **not condemned** — no unsafe-building or uninhabitable order in effect; (3) **systems kept or winterized** — heating, plumbing and electrical kept in service or professionally winterized, returnable to service without replacement. Proved by the N19 evidence; decided by the CEO; recorded in the register (N18). (Ben's test case: a D4 three-unit house empty three years during an estate, heat on and roof sound, returns as three units.) |
 | N31 | **What the N14 reduction covers** — it follows the Code's existing links: **Additional Structures** (sheds, gazebos and the like — Art 5 §9.e already gives them accessory building setbacks) take the reduced **accessory** setback, floor 4 ft; **attached decks and porches** (Article 6 components) take the reduced setback of the building they attach to, floor 5 ft for a primary building, and gain nothing beyond it; D6's component encroachment (Art 6 §1.e) is unchanged. **No more than three Additional Structures** on a lot may stand within the unreduced setback. Small stock housing and hives (Art 7 §3.g.6) and seasonal or unenclosed agricultural structures (Art 7 §3.g.5) are governed by Article 7 as Right to Farm left them: §25 neither reduces their setbacks nor counts them toward the three (N24). |
+
+**Decisions after the whole-branch review (Ben, 2026-12-09):**
+
+| # | Decision |
+|---|---|
+| N32 | The SD-Highway Commercial and SD-Fabrication rules for pre-existing Single Unit Residential buildings stay on the district pages; §25.b.1 names them as the exception. |
+| N33 | Voluntary demolition of a structure other than a building, a component of a building, or a site feature is **more than half** of it — by length for a fence or wall, otherwise by surface area (replacing "in its entirety"). |
+| N34 | Removal and replacement count together over any **20-year** period (no demolition in slices). |
+| N35 | A use's 12-month discontinuance clock does not run while a voluntary-demolition Special Permit (N5/N28) remains valid; it restarts when the replacement can be occupied — as after an involuntary loss (N12). |
+| N36 | A §25 application the CEO forwards to the Planning Board (Art 8 §10.c.3, §11.c.3) gets the same objective rules: the Board must approve what §25 allows, conditions only toward conformity. |
+| N37 | Substantial reconstruction in a too-narrow right-of-way: the Permitting Authority **must** approve the most conforming design that fits; changes only toward the Type. |
+| N38 | Moving a nonconforming building "in whole or in part" (the old wording restored). |
+| N39 | Table 8.2 and the example column of Table 8.3 are illustrations (Art 1 §2.c.1), notwithstanding §2.c.2; Table 8.3's steps govern. |
+| N40 | Exactly half is alteration (N25 corrected); the Article 7 "Atricle 4 Section 17" typo is fixed here as Article 5 Section 17. |
 
 ## 6. Scenarios that shaped it (for the Board and for testing)
 
