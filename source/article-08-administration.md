@@ -900,7 +900,7 @@ TABLE 8.1 NOTICES & PUBLIC HEARINGS
 
 ### b. APPLICABILITY
 
-1. This Section governs every Nonconforming Condition outside the shoreland zone. No other Section of this Code contains rules for nonconformity, except as items 3 and 4 provide.
+1. This Section governs every Nonconforming Condition outside the shoreland zone. No other Section of this Code contains rules for nonconformity, except as items 3 and 4 provide and except the district standards for pre-existing Single Unit Residential buildings in SD-Highway Commercial and SD-Fabrication (Article 2).
 2. Within the shoreland zone the Shoreland Zoning Ordinance governs, and nothing in this Section permits what it prohibits.
 3. Nothing in this Section permits a demolition that Article 8 Section 22 does not allow.
 4. Article 7 Section 3.e.8 and Article 7 Section 3.i govern existing agriculture.

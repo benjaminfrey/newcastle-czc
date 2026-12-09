@@ -583,3 +583,23 @@ def test_the_arborist_rule_in_significant_tree_is_scoped_to_article_3():
     d = _def("Significant Tree")
     assert "Work within the Critical Root Zone of a Significant Tree is reviewed" not in d
     assert "Where Article 3 Section 3.G applies, work within its Critical Root Zone is reviewed by a Certified Arborist." in d
+
+
+def test_applicability_names_the_district_page_exception():
+    """Ben, 2026-12-09 (review finding 4): the SD-Highway Commercial and
+    SD-Fabrication rules for pre-existing Single Unit Residential buildings stay
+    on the district pages, and b.1 names them so its 'one place' claim is true."""
+    b = _flat(_sub("b"))
+    assert "SD-Highway Commercial and SD-Fabrication" in b
+    data = Path(REPO, "source/article-02-data.json").read_text(encoding="utf-8")
+    assert data.count("allowed to continue until they are granted a change of use") == 2
+
+
+def test_voluntary_demolition_of_a_site_feature_is_more_than_half():
+    """Ben, 2026-12-09 (review finding 6): site features and structures other
+    than buildings follow the buildings' more-than-half line, not 'in its
+    entirety' (which let 95% of a parking lot be rebuilt by right)."""
+    d = _def("Voluntary Demolition")
+    assert "in its entirety" not in d
+    assert "more than half of its length for a fence or wall" in d
+    assert "more than half of its surface area" in d
