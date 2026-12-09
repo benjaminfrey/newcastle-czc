@@ -26,16 +26,16 @@ holds its definitions. Articles 1 through 7 lose their own nonconformity rules; 
 
 ## How the new section is arranged
 
-Section 25 opens with how the types of nonconformity fit together. A lot contains a building, and a
-building contains its use and its site features: parking, fences, walls and lighting. The road
-serving the lot stands beside them. Three rules hold throughout:
+Section 25 opens with the hierarchy of nonconformities. A lot contains a building, and a building
+contains its use and its site features: parking, fences, walls and lighting. The road serving the
+lot stands beside them. Two rules follow from that order:
 
-- **Outer before inner.** A building never has more rights than its lot, and a use never has more
-  than its building.
-- **One loss, one answer.** When a building is lost, its use and site features come back with it, on
-  the building's timetable.
-- **Never more nonconforming.** No permit, approval or rule in the section may make anything more
-  nonconforming than it lawfully was.
+- A building never has more rights than its lot, and a use never has more than its building.
+- When a building is lost, its use and site features come back with it, on the building's
+  timetable.
+
+The general rules then begin with the one that governs everything else: no permit, approval or rule
+in the section may make anything more nonconforming than it lawfully was.
 
 **Table 8.2** is a full-page chart showing what each type may do: continue, expand, recover from a
 loss, or be rebuilt. Each box names who decides and points to the item that governs. The general
