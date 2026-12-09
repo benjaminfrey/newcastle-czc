@@ -2,6 +2,7 @@
 build-full-czc.sh seat native-Typst units at them. A redline that marks one
 corrupts the document's layout rather than its prose."""
 import os
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -218,3 +219,30 @@ def test_an_edited_marker_is_emitted_bare_and_the_tally_agrees(tmp_path):
     assert "\n<!-- TYPE-PAGES v2 -->\n" in marked
     assert "~~" not in marked and "#text" not in marked
     assert "0 line(s) removed, 0 line(s) added" in err, err
+
+
+def _heading_glued_to_text(marked: str) -> list[str]:
+    lines = marked.split("\n")
+    return [f"{lines[k - 1][:60]!r} -> {ln[:60]!r}" for k, ln in enumerate(lines)
+            if k and re.match(r"#{1,6} ", ln) and lines[k - 1].strip()]
+
+
+def test_a_heading_after_a_note_or_a_struck_line_still_renders_as_a_heading():
+    """v1.3-draft: a 'Heading removed' note (or a struck list item) emitted on
+    the line directly above a heading made pandoc read '### c. …' as paragraph
+    text, printed with its hashes (Ben's screenshot). Every heading in a marked
+    article must follow a blank line."""
+    spec = __import__("importlib.util").util.spec_from_file_location("rt", REDLINE)
+    rt = __import__("importlib.util").util.module_from_spec(spec)
+    spec.loader.exec_module(rt)
+    old = "## 1. A\n\n### a. ONE\n\n1. Old item.\n\n### b. TWO\n\n1. Kept.\n\n### c. THREE\n\n1. Gone.\n"
+    new = "## 1. A\n\n### a. NEW NAME\n\n1. New item.\n\n### b. TWO\n\n1. Kept.\n"
+    marked = rt.redline_source(old, new)[0]
+    assert not _heading_glued_to_text(marked), _heading_glued_to_text(marked)
+    import subprocess
+    for name in ("article-08-administration.md", "article-04-site-standards.md"):
+        old_t = subprocess.run(["git", "show", f"v1.2-draft:source/{name}"], cwd=REPO,
+                               capture_output=True, text=True, check=True).stdout
+        new_t = (REPO / "source" / name).read_text(encoding="utf-8")
+        marked = rt.redline_source(old_t, new_t)[0]
+        assert not _heading_glued_to_text(marked), (name, _heading_glued_to_text(marked)[:3])

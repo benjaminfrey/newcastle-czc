@@ -756,6 +756,24 @@ def emit_equal_src(old_ln: str, new_ln: str, reg: dict, ctx: dict, i: int, j: in
     return '\n\n'.join(out)
 
 
+_ATX = re.compile(r'#{1,6} ')
+
+
+def _blank_before_headings(text: str) -> str:
+    """Pandoc reads a heading only after a blank line. A note or a struck line
+    emitted directly above a heading (a removed heading next to a new one) made
+    '### c. ...' print as text, hashes and all (v1.3-draft). Outside fenced
+    blocks, give every such heading its blank line; nothing else changes."""
+    out, fence = [], False
+    for ln in text.split('\n'):
+        if ln.startswith('```'):
+            fence = not fence
+        elif not fence and _ATX.match(ln) and out and out[-1].strip():
+            out.append('')
+        out.append(ln)
+    return '\n'.join(out)
+
+
 def redline_source(old_text: str, new_text: str):
     """Mark prose in one article ``.md`` (OLD vs NEW) while preserving NEW
     front-matter and structure. Returns ``(marked_markdown, n_del, n_ins)``."""
@@ -806,7 +824,7 @@ def redline_source(old_text: str, new_text: str):
             else:
                 out.extend(emit_deleted_src(ln, reg, ctx, i1 + k) for k, ln in enumerate(ol))
                 out.extend(emit_inserted_src(ln, reg, ctx, j1 + k) for k, ln in enumerate(nl))
-    body_marked = '\n'.join(out)
+    body_marked = _blank_before_headings('\n'.join(out))
     old_title, new_title = _article_title(old_fm), _article_title(new_fm)
     if old_title is not None and new_title is not None and old_title != new_title:
         # the title is frontmatter, so no heading note can carry it: say it first
