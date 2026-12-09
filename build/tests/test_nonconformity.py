@@ -537,3 +537,49 @@ def test_section_25_is_shorter_than_what_it_replaces():
             old_words += _printed_words(m.group(0))
     new_words = _printed_words(re.sub(r"```\{=typst\}.*?```", "", _s25(), flags=re.S))
     assert new_words < old_words, (new_words, old_words)
+
+
+# --- Final whole-branch review fixes (2026-12-09) ---------------------------
+
+def _glance_row(label: str) -> list[str]:
+    for line in _glance_block().splitlines():
+        if line.strip().startswith(f"[*{label}*]"):
+            return re.findall(r"\[([^\[\]]*)\]", line)[1:]
+    raise AssertionError(f"no chart row {label!r}")
+
+
+def test_a_thoroughfare_lost_involuntarily_is_restored_not_reconstructed():
+    """Review finding 1: j.3 made every sub-base replacement Voluntary
+    Demolition, so a washed-out road could not be restored as the chart and
+    spec §7.2 / N26 say."""
+    j = _flat(_sub("j"))
+    assert re.search(r"Restoring a Thoroughfare after an Involuntary Loss under Subsection d\.4 is not substantial reconstruction", j)
+
+
+def test_thoroughfare_toward_conformity_cell_matches_the_text():
+    """Review finding 2: reclassification is not a CEO decision, and improving
+    a road toward its Type is substantial reconstruction (j.3)."""
+    cell = _glance_row("Thoroughfares")[1]
+    assert "CEO" not in cell and "j.3" in cell and "j.5" in cell
+
+
+def test_a_vacant_building_keeps_its_dimensional_nonconformity_in_the_chart():
+    """Review finding 3: the Building (dimensions) / Stops cell sent readers to
+    the Vacant Building form rules."""
+    cell = _glance_row("Building (dimensions)")[5]
+    assert "g.4" not in cell and "d.1" in cell
+
+
+def test_the_special_permit_standard_overrides_section_18_discretion():
+    """Review finding 5: 'must grant' needs to say it prevails over §18's
+    discretion and harmony considerations."""
+    d7 = re.search(r"\*\*The Special Permit standard\.\*\*.*?protected features are", _sub("d")).group(0)
+    assert "Notwithstanding Article 8 Section 18.b.3 and Section 18.e" in d7
+
+
+def test_the_arborist_rule_in_significant_tree_is_scoped_to_article_3():
+    """Review finding 7: a bare sentence in the definition read as a Code-wide
+    arborist requirement for any work near a 6-inch tree."""
+    d = _def("Significant Tree")
+    assert "Work within the Critical Root Zone of a Significant Tree is reviewed" not in d
+    assert "Where Article 3 Section 3.G applies, work within its Critical Root Zone is reviewed by a Certified Arborist." in d
