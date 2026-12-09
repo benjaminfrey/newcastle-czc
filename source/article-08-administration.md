@@ -906,7 +906,7 @@ TABLE 8.1 NOTICES & PUBLIC HEARINGS
 4. Article 7 Section 3.e.8 and Article 7 Section 3.i govern existing agriculture.
 5. Table 8.2, the figure in Subsection c, and the example column of Table 8.3 summarize this Section. They are illustrations under Article 1 Section 2.c.1, notwithstanding Article 1 Section 2.c.2; their letters and numbers point to this Section's items, and the text and the district standards govern. The steps of Table 8.3 govern.
 
-### c. RELATIONSHIP OF THE TYPES
+### c. HIERARCHY OF NONCONFORMITIES
 
 1. The types of nonconformity nest inside one another:
     - **Lot**: width, frontage, and area (Subsection h).
@@ -916,7 +916,6 @@ TABLE 8.1 NOTICES & PUBLIC HEARINGS
     - **Thoroughfare**: the way serving the lot (Subsection l).
 2. The rights of an inner type never exceed those of the type that contains it.
 3. After an Involuntary Loss of a building, its use and site features return with it under Subsection e.1, and the use's discontinuance period (Subsection j.2) restarts when the restored building can be occupied.
-4. No permit, approval, or rule in this Section may make anything more nonconforming than it lawfully was, measured by linear extent (Article 9, Increase in Nonconformity).
 
 ```{=typst}
 // TABLE 8.2 printed full width on a page of its own: the measured
@@ -930,10 +929,10 @@ TABLE 8.1 NOTICES & PUBLIC HEARINGS
     align: left,
     table.header([CEO: by right, Code Enforcement Officer. PB: Planning Board. Code: must meet this Code.], [Repair & maintain], [Change toward conformity], [Expand], [Involuntary loss], [Voluntary demolition], [Stops or unused]),
     [*Lot*], [Continues; no merger. CEO · h.1], [Add land, adjust lines. CEO · h.2], [Setbacks reduced by Table 8.3. CEO · h.4], [—], [—], [Stays a buildable lot. CEO · h.1],
-    [*Building (dimensions)*], [By right. CEO · d.1], [By right; cannot go back. CEO · d.2], [No closer than the existing building. CEO · d.3, i.2], [Restore as it was within 12 months. CEO · e.1, e.2], [Keep the placement only by Special Permit first. PB · f.1, f.2], [Continues. CEO · d.1],
-    [*Building (form)*], [Deemed conforming. CEO · i.1], [By right. CEO · d.2], [Within the assigned building type. CEO · i.2], [Restore as it was. CEO · e.1], [New building meets the form standards. Code · f.1.c], [Vacant Building rules in D5, D6, SD. Code · i.4],
-    [*Use*], [Continues. CEO · d.1], [A part made conforming stays so. CEO · d.2], [Within a permitted building. CEO · j.1], [Returns with the building. CEO · c.3, j.4], [Clock paused while the Special Permit is valid. CEO · j.4], [Ends after 12 months; extension, PB · j.2; homes, three years · j.3],
-    [*Site features*], [By right; new bulbs meet the Code. CEO · d.1, k.3], [By right. CEO · d.2], [No increase. CEO · d.3], [Restore as it was; a fixture meets the Code. CEO · e.1, d.4], [Keep only by Special Permit first. PB · f.1], [Vacant Building lighting. Code · i.4],
+    [*Building (dimensions)*], [By right. CEO · d.2], [By right; cannot go back. CEO · d.3], [No closer than the existing building. CEO · d.4, i.2], [Restore as it was within 12 months. CEO · e.1, e.2], [Keep the placement only by Special Permit first. PB · f.1, f.2], [Continues. CEO · d.2],
+    [*Building (form)*], [Deemed conforming. CEO · i.1], [By right. CEO · d.3], [Within the assigned building type. CEO · i.2], [Restore as it was. CEO · e.1], [New building meets the form standards. Code · f.1.c], [Vacant Building rules in D5, D6, SD. Code · i.4],
+    [*Use*], [Continues. CEO · d.2], [A part made conforming stays so. CEO · d.3], [Within a permitted building. CEO · j.1], [Returns with the building. CEO · c.3, j.4], [Clock paused while the Special Permit is valid. CEO · j.4], [Ends after 12 months; extension, PB · j.2; homes, three years · j.3],
+    [*Site features*], [By right; new bulbs meet the Code. CEO · d.2, k.3], [By right. CEO · d.3], [No increase. CEO · d.4], [Restore as it was; a fixture meets the Code. CEO · e.1, d.5], [Keep only by Special Permit first. PB · f.1], [Vacant Building lighting. Code · i.4],
     [*Thoroughfares*], [General maintenance. CEO · l.1], [Improvement meets the Type; or reclassify by petition. Code · l.3, l.5], [Substantial reconstruction meets the Type. Code · l.3], [Restore as it was. CEO · e.1], [Meets the Type unless Special Permit first. PB · l.3], [Continues. CEO · l.1],
   )
 ]]
@@ -941,10 +940,11 @@ TABLE 8.1 NOTICES & PUBLIC HEARINGS
 
 ### d. GENERAL
 
-1. A Nonconforming Condition may continue, and may be repaired and maintained.
-2. A Nonconforming Condition may be altered to reduce or end a nonconformity, and may not then return to it.
-3. A Nonconforming Condition may be expanded or altered in any way that meets this Code, and as Subsections h through l allow, if the change is not an Increase in Nonconformity.
-4. A replaced lighting fixture must meet this Code, whatever the cause of the loss.
+1. No permit, approval, or rule in this Section may make anything more nonconforming than it lawfully was, measured by linear extent (Article 9, Increase in Nonconformity).
+2. A Nonconforming Condition may continue, and may be repaired and maintained.
+3. A Nonconforming Condition may be altered to reduce or end a nonconformity, and may not then return to it.
+4. A Nonconforming Condition may be expanded or altered in any way that meets this Code, and as Subsections h through l allow, if the change is not an Increase in Nonconformity.
+5. A replaced lighting fixture must meet this Code, whatever the cause of the loss.
 
 ### e. INVOLUNTARY LOSS
 
@@ -1029,7 +1029,7 @@ TABLE 8.3 REDUCED SETBACKS ON A NONCONFORMING LOT
 
 ### l. THOROUGHFARES
 
-1. A Thoroughfare that does not meet its assigned Type under Article 3 Section 5 may continue as it is. General maintenance, such as patching, resealing, restriping, shoulder reshaping, and culvert replacement, is repair under Subsection d.1.
+1. A Thoroughfare that does not meet its assigned Type under Article 3 Section 5 may continue as it is. General maintenance, such as patching, resealing, restriping, shoulder reshaping, and culvert replacement, is repair under Subsection d.2.
 2. An access way that served three or four dwelling units when Article 3 took effect, over the Driveway threshold of Article 3 Section 7.C, may continue as it is until substantially reconstructed or until the dwelling units it serves increase (Article 3 Section 7.F.1).
 3. Substantial reconstruction is Voluntary Demolition of a Thoroughfare, including improvement toward conformity. It must meet the assigned Type unless a Special Permit is obtained first under Subsection f.1. Restoring a Thoroughfare after an Involuntary Loss under Subsection e.1 is not substantial reconstruction. In addition:
     a. where the existing right-of-way prevents a Type standard from being met without more land, the Permitting Authority must approve the most conforming design that fits within the existing right-of-way, and may require changes only to bring it closer to the Type;

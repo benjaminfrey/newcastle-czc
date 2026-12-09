@@ -124,7 +124,7 @@ def test_caliper_over_12_inches():                                             #
 
 # --- Task 2: Article 8 Section 25, head and general rules ----------------------
 
-S25_HEADINGS = ["### a. PURPOSE", "### b. APPLICABILITY", "### c. RELATIONSHIP OF THE TYPES",
+S25_HEADINGS = ["### a. PURPOSE", "### b. APPLICABILITY", "### c. HIERARCHY OF NONCONFORMITIES",
                 "### d. GENERAL", "### e. INVOLUNTARY LOSS", "### f. VOLUNTARY DEMOLITION",
                 "### g. ADMINISTRATION"]
 
@@ -169,7 +169,7 @@ def test_scope_defers_to_shoreland_section_22_and_right_to_farm():            # 
 
 def test_the_three_relationship_rules_are_stated():                           # N23, N7
     c = _sub("c").lower()
-    for s in ("never exceed", "after an involuntary loss of a building, its use and site features return with it", "more nonconforming than it lawfully was"):
+    for s in ("never exceed", "after an involuntary loss of a building, its use and site features return with it"):
         assert s in c, s
     assert "TABLE 8.2 NONCONFORMITY AT A GLANCE" in _s25()
 
@@ -574,7 +574,7 @@ def test_a_vacant_building_keeps_its_dimensional_nonconformity_in_the_chart():
     """Review finding 3: the Building (dimensions) / Stops cell sent readers to
     the Vacant Building form rules."""
     cell = _glance_row("Building (dimensions)")[5]
-    assert "i.4" not in cell and "d.1" in cell
+    assert "i.4" not in cell and "d.2" in cell
 
 
 def test_the_special_permit_standard_overrides_section_18_discretion():
@@ -707,7 +707,7 @@ def test_table_8_3_states_the_rules_the_helper_computes():
 
 # --- Formatting to the 2020 Code's pattern (Ben, 2026-12-09) ----------------
 
-S25_SUBSECTIONS = ["a. PURPOSE", "b. APPLICABILITY", "c. RELATIONSHIP OF THE TYPES",
+S25_SUBSECTIONS = ["a. PURPOSE", "b. APPLICABILITY", "c. HIERARCHY OF NONCONFORMITIES",
                    "d. GENERAL", "e. INVOLUNTARY LOSS", "f. VOLUNTARY DEMOLITION",
                    "g. ADMINISTRATION", "h. LOTS", "i. BUILDINGS", "j. USES",
                    "k. SITE FEATURES", "l. THOROUGHFARES"]
@@ -728,3 +728,10 @@ def test_references_into_section_25_use_the_new_letters():
     data = Path(REPO, "source/article-02-data.json").read_text(encoding="utf-8")
     assert data.count("see Article 8 Section 25.i.") == 2
     assert _article(8).count("subject to Article 8 Section 25.g.5") == 2
+
+
+def test_never_more_nonconforming_is_the_first_general_standard():
+    """Ben, 2026-12-09: c. is about the hierarchy; the ceiling applies to
+    everything, so it opens d. GENERAL."""
+    assert "more nonconforming than it lawfully was" not in _sub("c")
+    assert re.search(r"### d\. GENERAL 1\. No permit, approval, or rule in this Section may make anything more nonconforming than it lawfully was", _sub("d"))
