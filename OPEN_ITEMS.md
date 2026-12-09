@@ -10,12 +10,23 @@ instructions. Update it when an item opens or closes; move closed items to `HIST
   R1–R35 in `plans/2026-10-14-right-to-farm-decisions.md`. Still open as of the v1.2-draft cut:
   counsel's questions in spec §7; the DACF notice (7 M.R.S. §155 — 90 days before the meeting or
   hearing that considers adoption); the permit app refuses `br` cells and 69 uses (D-0035).
-- **Next major amendments, in this order** (Ben, 2026-10-26): more work on Right to Farm (above),
-  then **Civic Buildings, Civic Spaces and Civic Amenities** on branch `civic-buildings-and-spaces`
-  (created 2026-10-06 from `main`; no commits yet), then **Nonconformity** on branch
-  `nonconformity` (one commit so far, `3a728e3`, the nonconformity review memo — the Code, Maine
-  law and proposed language). Right to Farm spec §8 leaves the Article 8 §25 / Article 9
-  nonconformity-definition disagreement to that branch. Keep both branches.
+- **Next major amendments, in this order** (Ben, 2026-10-26; order swapped 2026-12-09):
+  **Nonconformity** on branch `nonconformity` — cut as **v1.3-draft** on 2026-12-09 (spec
+  `specs/2026-12-08-nonconformity-design.md`, N1–N31; not yet merged, tagged or pushed; whole-branch review done
+  and its fixes in). Still open: counsel's questions (spec §9: cite-check, 30-A
+  §4353(4-C) for by-right reduced setbacks, 12 M.R.S. §§4807-A–D, the current §4364-B, owner
+  negligence as involuntary loss, the Art 8 §19.d.4.f shoreland bar); and **Town Meeting
+  separability** — v1.3-draft renumbers sections Right to Farm cites (Nuisance §1.h→1.g, lighting
+  §12.h→12.g, Building Groups §18→17), so the wording and voting order of the two warrant
+  articles must be settled with counsel before either is frozen. It goes to Town Meeting
+  separately from Right to Farm. Then **Civic Buildings, Civic Spaces and Civic Amenities** on
+  branch `civic-buildings-and-spaces` (created 2026-10-06 from `main`; no commits yet). Keep both
+  branches.
+- **Article 3 formatting cleanup** (Ben, 2026-12-09): Article 3 opens 38 standards with a bold
+  run-in label ("**Sidewalk.** A sidewalk shall…"), which the 2020 Code never does. Fix it to the
+  Code's pattern (plain numbered standards; a lettered subsection only where there is more than
+  one standard, apart from PURPOSE, INTENT and APPLICABILITY) in a later amendment. §25 was fixed
+  in v1.3-draft.
 - **For counsel:** Article 9's Variance definition cites the Massachusetts Zoning Act (Maine's is
   30-A M.R.S. §4353); typos "Atricle" (Article 7), "extentions", "designnee" — fixing "designnee"
   also means updating the residue gate's expected sentence in the same commit.
@@ -30,6 +41,10 @@ instructions. Update it when an item opens or closes; move closed items to `HIST
   authority" rename vs our "Permitting Authority", the stale "Road" definition.
 - **Permit-review app** (`build/permit-review/`) — paused; W5 blocked on decision D-0025 (may
   application content go to a third-party API?). Read `build/permit-review/BUILD-STATE.md` first.
+  Nonconformity (v1.3-draft, branch `nonconformity`) moves two rules the app cites by number:
+  `ruleset_build/build_clocks.py` cites Article 3 `§14` / `§14.d.1` (now Article 8 §25.l.3), and
+  `ruleset_build/verify_citations.py` cites `Article 2, Section 2.D` (now Article 8 §25.h). Both
+  break when a ruleset is built from v1.3-draft or later; left for the app's own session.
 - **Applicant Portal** (`portal/`; roadmap `plans/2026-10-14-applicant-portal-roadmap.md`) — M1–M3
   merged; the chair ruled on the screener's nine questions on 2026-10-18 and approved every screener
   entry on 2026-10-20 (`memos/2026-10-15-screener-rules-for-approval.md`). Milestone 4 (the three

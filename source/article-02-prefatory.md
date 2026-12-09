@@ -43,19 +43,14 @@ footer-date: "Adopted: November 3, 2020"
     a. The front lot line must be located along the primary road, or water body.
     b. For newly created corner lots or through lots that abut two roads, the primary frontage shall be along the Thoroughfare of the highest Type per Article 3 Section 2 hierarchy (Streets take precedence over Roads; within each family, Types with lower codes — e.g., S1 over S2 — take precedence).
 
-### d. NONCONFORMING LOTS
-
-1. Nonconforming lots may not be further subdivided.
-2. A lot that is nonconforming due to insufficient lot width or insufficient lot area may be developed as long as any applicable setback standards are met.
-
-### e. VIRTUAL LOTS
+### d. VIRTUAL LOTS
 
 1. Lots of record may be divided by virtual lot lines to create virtual lots.
     a. Virtual lots shall conform to all applicable District, Lot, Site, Building, and Administration standards for the lot of record.
     b. Virtual lot lines cannot be used to create a non-conformity.
     c. Virtual lots shall conform to all applicable Subdivision regulations.
 
-### f. FRONTAGE
+### e. FRONTAGE
 
 1. Lots must meet the building setback, windows and doors, parking placement, and all other standards of the code related to frontages.
 2. Every lot and building lot has a primary frontage along a road, easement, right of way, civic space, or water body.

@@ -31,7 +31,7 @@ footer-date: "Adopted: November 3, 2020"
 2. All departments, boards, and authorities of the Town of Newcastle must comply with the procedural requirements of this Code.
 3. Real property used or occupied by the Town of Newcastle is exempt from the standards of this Code.
 4. Real property used or occupied by the State of Maine is exempt from the standards of this Code.
-5. This Code must apply to each new use, structure, activity, or to an alteration, enlargement, or discontinued use of a nonconforming use, structure, or activity on or after effective date of this Code.
+5. This Code must apply to each new use, structure, or activity, and to each alteration or enlargement of an existing one, on or after the effective date of this Code. Nonconforming lots, structures, uses, and site features are governed by Article 8 Section 25.
 6. If a permit or approval is required under this Code, no earth moving or construction may occur prior to obtaining that permit or approval.
 7. No activity, use, or structure contemplated by this Code may be undertaken unless in conformity with this Code.
 

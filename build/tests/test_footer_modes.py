@@ -131,7 +131,7 @@ def test_standalone_adopted_mode_refuses_a_draft_version():
 def test_standalone_draft_footer_is_unchanged(tmp_path):
     t, pages = build_standalone("3", "v0.94-draft", "August 24, 2026", tmp_path)
     assert "Draft v0.94-draft" in t
-    assert pages == 28
+    assert pages == 27  # 28 until Nonconformity moved Art 3 §14 to Art 8 §25 (v1.3-draft)
 
 
 def test_standalone_meeting_footer_is_town_meeting_edition(tmp_path):
@@ -140,7 +140,7 @@ def test_standalone_meeting_footer_is_town_meeting_edition(tmp_path):
         ADOPTION_MODE="meeting", ADOPTION_EVENT_DATE="March 15, 2027")
     assert "Town Meeting Edition v94.0" in t
     assert "Draft v" not in t
-    assert pages == 28
+    assert pages == 27  # 28 until Nonconformity moved Art 3 §14 to Art 8 §25 (v1.3-draft)
 
 
 def test_standalone_adopted_footer_carries_the_adoption_date(tmp_path):
@@ -149,4 +149,4 @@ def test_standalone_adopted_footer_carries_the_adoption_date(tmp_path):
         ADOPTION_MODE="adopted", ADOPTION_EVENT_DATE="March 15, 2027")
     assert "Adopted: March 15, 2027" in t
     assert "Draft v" not in t
-    assert pages == 28
+    assert pages == 27  # 28 until Nonconformity moved Art 3 §14 to Art 8 §25 (v1.3-draft)

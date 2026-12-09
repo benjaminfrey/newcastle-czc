@@ -1,0 +1,122 @@
+{
+  "old": "v1.2-draft",
+  "new": "v1.3-draft",
+  "articles": {
+    "1": {
+      "prose": 2,
+      "heading": 0,
+      "table": 0,
+      "data": 0,
+      "suppressed": 0,
+      "new": false,
+      "verdict": "SUBSTANTIVE",
+      "needs_call": [],
+      "data_detail": {}
+    },
+    "2": {
+      "prose": 2,
+      "heading": 5,
+      "table": 0,
+      "data": 2,
+      "suppressed": 0,
+      "new": false,
+      "verdict": "SUBSTANTIVE",
+      "needs_call": [],
+      "data_detail": {
+        "article-02-data.json": {
+          "changed": [
+            {
+              "path": "SD / HIGHWAY COMMERCIAL › right › BUILDINGS STANDARDS › body › [0] › sub › [0]",
+              "old": "For alteration or expansion of pre-existing Single Unit Residential buildings see Article 5 Section 3 Nonconforming Buildings.",
+              "new": "For alteration or expansion of pre-existing Single Unit Residential buildings see Article 8 Section 25.i."
+            },
+            {
+              "path": "SD / FABRICATION › right › BUILDINGS STANDARDS › body › [0] › sub › [0]",
+              "old": "For alteration or expansion of pre-existing Single Unit Residential buildings see Article 5 Section 3 Nonconforming Buildings.",
+              "new": "For alteration or expansion of pre-existing Single Unit Residential buildings see Article 8 Section 25.i."
+            }
+          ],
+          "added": [],
+          "removed": []
+        }
+      }
+    },
+    "3": {
+      "prose": 42,
+      "heading": 7,
+      "table": 0,
+      "data": 0,
+      "suppressed": 0,
+      "new": false,
+      "verdict": "SUBSTANTIVE",
+      "needs_call": [],
+      "data_detail": {}
+    },
+    "4": {
+      "prose": 16,
+      "heading": 11,
+      "table": 0,
+      "data": 0,
+      "suppressed": 0,
+      "new": false,
+      "verdict": "SUBSTANTIVE",
+      "needs_call": [],
+      "data_detail": {}
+    },
+    "5": {
+      "prose": 16,
+      "heading": 5,
+      "table": 0,
+      "data": 0,
+      "suppressed": 3,
+      "new": false,
+      "verdict": "SUBSTANTIVE",
+      "needs_call": [],
+      "data_detail": {}
+    },
+    "6": {
+      "prose": 15,
+      "heading": 5,
+      "table": 0,
+      "data": 0,
+      "suppressed": 0,
+      "new": false,
+      "verdict": "SUBSTANTIVE",
+      "needs_call": [],
+      "data_detail": {}
+    },
+    "7": {
+      "prose": 47,
+      "heading": 5,
+      "table": 0,
+      "data": 0,
+      "suppressed": 2,
+      "new": false,
+      "verdict": "SUBSTANTIVE",
+      "needs_call": [],
+      "data_detail": {}
+    },
+    "8": {
+      "prose": 106,
+      "heading": 14,
+      "table": 1,
+      "data": 0,
+      "suppressed": 0,
+      "new": false,
+      "verdict": "SUBSTANTIVE",
+      "needs_call": [],
+      "data_detail": {}
+    },
+    "9": {
+      "prose": 36,
+      "heading": 0,
+      "table": 0,
+      "data": 0,
+      "suppressed": 0,
+      "new": false,
+      "verdict": "SUBSTANTIVE",
+      "needs_call": [],
+      "data_detail": {}
+    }
+  }
+}

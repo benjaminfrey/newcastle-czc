@@ -137,9 +137,11 @@ def test_part_two_subsections_exist():
         assert h in sec3, h
 
 
-def test_nuisance_citations_point_at_1h():
-    assert "Section 1.G" not in _art7()
-    assert len(re.findall(r"Nuisance Standards in Article 7 Section 1\.H", _art7())) >= 15
+def test_nuisance_citations_point_at_1g():
+    """Nuisance Standards moved from Section 1.h to 1.g when Nonconforming Uses
+    left Article 7 for Article 8 Section 25 (Nonconformity plan, Task 4)."""
+    assert "Section 1.H" not in _art7()
+    assert len(re.findall(r"Nuisance Standards in Article 7 Section 1\.G", _art7())) >= 15
 
 
 VARIANT_PHRASES = ["agricultural activities", "agricultural uses", "commercial agricultural uses",

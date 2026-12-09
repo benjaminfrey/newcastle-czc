@@ -82,3 +82,16 @@ def test_a_pipe_in_a_cell_is_escaped():
     sight = next(b for b in _blocks() if "TABLE 3.2" in b)
     md = tt.to_markdown(sight.replace("[20]", "[20 | 25]", 1))
     assert "| 20 \\| 25 | 155 |" in md
+
+
+def test_a_full_page_float_wrapper_converts_like_the_plain_block():
+    """Article 8's TABLE 8.2 is printed full width on its own page by wrapping
+    the measured shape in a parent-scoped float (Nonconformity plan, Task 3).
+    The wrapper changes the PDF only: the .md table is the same."""
+    sight = next(b for b in _blocks() if "TABLE 3.2" in b)
+    wrapped = sight.replace("#block(breakable: false)[",
+                            '#place(top, float: true, scope: "parent")[#block(breakable: false, height: 100%)[', 1)
+    wrapped = wrapped[:wrapped.rindex("]")] + "]]" + wrapped[wrapped.rindex("]") + 1:]
+    assert wrapped != sight
+    assert tt.to_markdown(wrapped) == tt.to_markdown(sight)
+    assert tt.to_markdown(wrapped.replace("]]\n```", "]\n```")) is None     # unbalanced

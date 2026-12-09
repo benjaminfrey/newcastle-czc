@@ -6,9 +6,6 @@ footer-date: "Adopted: November 3, 2020"
 
 # Article 9 Definitions
 
-**Abandoned:**
-When a building, commercial unit, or property becomes vacant and unoccupied for a period of one year or more is deemed abandoned.
-
 **Absolute Height:**
 Height is measured from the surface of the ground to the highest point on a building, component, sign, or other structure.
 
@@ -127,7 +124,7 @@ See Main Building Mass.
 A classification or kind of structure characterized and differentiated by its massing, composition, use, features, and placement on a lot.
 
 **Caliper:**
-A measurement of the diameter of a tree trunk. For trees less than 4 inches in diameter, caliper is measured 6 inches from the ground. For trees between 4 inches and 12 inches in diameter, caliper is measured 12 inches from the ground.
+A measurement of the diameter of a tree trunk. For trees less than 4 inches in diameter, caliper is measured 6 inches from the ground. For trees between 4 inches and 12 inches in diameter, caliper is measured 12 inches from the ground. For trees more than 12 inches in diameter, caliper is measured 4.5 feet above the ground.
 
 **Carport:**
 A roofed structure covered on 2 or more sides with fabric, vinyl, plastic, or other similar sheeting material that provides protection from the elements for vehicles or other items.
@@ -136,7 +133,7 @@ A roofed structure covered on 2 or more sides with fabric, vinyl, plastic, or ot
 The portion of a Thoroughfare's right-of-way that is paved, graveled, or otherwise improved for vehicular travel, including travel lanes, on-street parking lanes (where present), and shoulders (where present). The cartway does not include sidewalks, planting strips, or the frontage zone.
 
 **Certified Arborist:**
-An individual holding a current Certified Arborist credential from the International Society of Arboriculture, or an equivalent professional credential accepted by the Code Enforcement Officer. Used in Article 3 Section 3.G.
+An individual holding a current Certified Arborist credential from the International Society of Arboriculture, or an equivalent professional credential accepted by the Code Enforcement Officer. Used in Article 3 Section 3.G and Article 8 Section 25.
 
 **Change of Use:**
 The act of changing the categorization of activity within a building, structure, or portion thereof from one primary use to another.
@@ -187,7 +184,7 @@ Any bracket, especially one of brick or stone, that typically protrudes only sli
 A building lot that has frontage on 2 private or public roads, where the roads intersect.
 
 **Critical Root Zone:**
-The area of soil around a tree within which the roots essential to the tree's health and stability are concentrated. Unless a Certified Arborist determines otherwise for a particular tree, the Critical Root Zone is the area within a radius, measured from the center of the trunk, of one foot for each inch of the tree's trunk diameter measured at breast height (4.5 feet above ground). Used in Article 3 Section 3.G and Article 4 Section 3.H.
+The area of soil around a tree within which the roots essential to the tree's health and stability are concentrated. Unless a Certified Arborist determines otherwise for a particular tree, the Critical Root Zone is the area within a radius, measured from the center of the trunk, of one foot for each inch of the tree's trunk diameter measured at breast height (4.5 feet above ground). Used in Article 3 Section 3.G, Article 4 Section 3.H, and Article 8 Section 25.
 
 **Curb:**
 The edge of the vehicular pavement that may be raised or flush to a swale. It usually directs the flow of water to the drainage system.
@@ -197,6 +194,9 @@ The distance between the edge and center point of a curved section of curbing at
 
 **Curb Return Radius:**
 The radius of the curve at the corner of two intersecting Thoroughfares, measured along the outside face of the curb or, where no curb is present, along the edge of the cartway. Calibrated by Type pair under Article 3 Section 9.
+
+**Date of Nonconformity:**
+The effective date of this Code, or of the amendment to this Code, that first caused the lot, structure, use, or condition not to conform.
 
 **Depth:**
 The perpendicular, horizontal distance from the primary facade of a building into the lot.
@@ -336,6 +336,9 @@ Lifting, sliding, or swinging doors that open into an interior space used for ve
 **General Accessory Building:**
 An accessory building that may be occupied by a residential use or a non-residential use.
 
+**Good Cause:**
+For an extension of a period under Article 8 Section 25, a delay that is beyond the owner's reasonable control and that the owner is actively working to resolve, such as an unsettled insurance claim, pending litigation, a permit or approval pending from another agency, the unavailability of contractors or materials, weather, or the serious illness or death of the owner or a member of the owner's household. The request must be made in writing before the period expires. Financial difficulty alone is not good cause.
+
 **Grade:**
 The natural finished ground level of land ground level, or the elevation, at any given point.
 
@@ -372,6 +375,9 @@ A frame of hoops covered with removable plastic film or fabric, used to shelter 
 **Improvements:**
 Any alteration of land, a lot, a building or a structure.
 
+**Increase in Nonconformity:**
+Any change that causes further deviation from the standard that makes a lot, structure, use, or condition nonconforming. A change that meets the standard, or that causes no further increase in the linear extent of the nonconformity, does not increase it. A structure may be expanded laterally if the expansion extends no further into the area of nonconformity than the closest portion of the existing structure, including an expansion that fills in an irregularly shaped structure.
+
 **Industrial:**
 The processing or manufacturing of materials, and activities associated with this work. All industrial uses, definitions, and standards may be found in Article 7 Use Standards.
 
@@ -389,6 +395,9 @@ See Integral.
 
 **Interior Lot:**
 A building lot that has a frontage along a single private or public road, easement, or right-of-way.
+
+**Involuntary Loss:**
+Damage to or destruction of a structure, use, or site feature that the owner did not choose, such as by an act of God, fire, accident, vandalism, or collapse.
 
 **Lamp:**
 The source of illumination in a lighting fixture.
@@ -493,11 +502,20 @@ Includes wood, metal, brick, stone, or composites from any of the aforementioned
 **Natural Resources:**
 The processing or manufacturing of materials, and activities associated with this work. All natural resources uses, definitions, and standards may be found in Article 7 Use Standards.
 
-**Nonconformity:**
-An existing use, structure, lot, site characteristics or sign that, at the time of its legal establishment, was in compliance with the zoning regulations, but after the adoption date of this Code has been made wholly or partially nonconforming.
-
 **Non-dwelling Unit:**
 A single, internally connected space that comprises a building or a part of a building that can be occupied by any one of the use categories included in Article 7 Use Standards, except for those under the category of Residential.
+
+**Nonconforming Condition:**
+Any nonconforming lot, structure, or use, and any component, roof, window, door, shopfront, parking area, fence, wall, lighting fixture, or Thoroughfare that does not conform to this Code and was in lawful existence on its Date of Nonconformity.
+
+**Nonconforming Lot:**
+A lot of record that does not meet the area, frontage, or width requirements of the district in which it is located, but which is allowed solely because it was lawfully created before its Date of Nonconformity.
+
+**Nonconforming Structure:**
+A structure that does not meet one or more dimensional or form standards of this Code, including setback, height, lot coverage, footprint, building type, massing, or component standards, but which is allowed solely because it was in lawful existence on its Date of Nonconformity.
+
+**Nonconforming Use:**
+A use of a building, structure, premises, or land that is not allowed in the district in which it is located, but which is allowed to remain solely because it was in lawful existence on its Date of Nonconformity.
 
 **Office:**
 The transaction of general business, including administrative, professional, and clerical activities, but excluding retail. All office uses, definitions, and standards may be found in Article 7 Use Standards.
@@ -546,9 +564,6 @@ The portion of a Thoroughfare's right-of-way located between the curb (or edge o
 
 **Platform:**
 An elevated flat structure meant to support the weight of people at or above the plane of the ground.
-
-**Nonconforming Conditions:**
-Any use, structure, building lot, site characteristics, or sign that was lawfully established prior to the adoption of this Ordinance and has been made nonconforming in result of the adoption of this Ordinance or subsequent amendments, may continue so long as the nonconformity remains otherwise lawful and complies with this section.
 
 **Primary Building:**
 See Building, Primary.
@@ -706,8 +721,8 @@ The paved section of a right-of-way dedicated exclusively to pedestrian activity
 **Sign:**
 Any permanent or temporary name, identification, description, emblem, logo, structure, or device, that is illuminated or non-illuminated; visible or intended to be visible from any public place; and directs attention to a person, product, place, activity, institution, business, organization, activity, or service including any letter, numeral, character, figure, emblem, painting, illustration, banner, pennant, placard, or temporary sign designed to advertise, identify, solicit, or convey information. Signs include devices designed to attract the eye by intermittent or repeated motion and any permanently installed or situated merchandise, including any banner, pennant, placard, or temporary sign, with the exception of window displays.
 
-**Significant Street Tree:**
-A tree at least 6 inches in caliper that possesses a healthy and full canopy and has incurred no damage that would undermine its long-term vitality, whether or not it was planted as a Street Tree, where any portion of the tree's Critical Root Zone or canopy lies within the right-of-way of a Street. For this purpose, the extent of a tree's canopy is the area enclosed by the vertical projection of the outermost edge of the canopy onto the ground (the canopy dripline). Caliper is measured as provided in the definition of Caliper. The standards for the preservation of Significant Street Trees are in Article 3 Section 3.G.
+**Significant Tree:**
+A tree at least 6 inches in caliper that possesses a healthy and full canopy and has incurred no damage that would undermine its long-term vitality. The extent of a tree's canopy is the area enclosed by the vertical projection of the outermost edge of the canopy onto the ground (the canopy dripline). Caliper is measured as provided in the definition of Caliper. Where Article 3 Section 3.G applies, work within its Critical Root Zone is reviewed by a Certified Arborist. A Significant Tree any portion of whose Critical Root Zone or canopy lies within the right-of-way of a Street is preserved under Article 3 Section 3.G, and the Critical Root Zone of any Significant Tree is a protected feature under Article 8 Section 25.
 
 **Single Unit Commercial Building**
 A building occupied soley by a commercial use and no other.
@@ -821,6 +836,9 @@ A group of uses collapsed into a category of similar types for the purpose of si
 **Utility Equipment:**
 Utility equipment includes vents, exhaust, and utility boxes.
 
+**Vacant Building:**
+A building, commercial unit, or property that has been vacant and unoccupied for one year or more.
+
 **Variance:**
 A departure from the strict terms or expressed standards of this Code, where such departure is authorized in accordance with Section 10 of Chapter 40A of the Maine General Laws.
 
@@ -829,6 +847,9 @@ A flat surface perpendicular to the ground or horizontal plane.
 
 **Village Street (S2):**
 A Street Type providing mixed-use frontages in village centers, with sidewalks both sides, optional on-street parking, and a design speed appropriate to pedestrian-prioritized neighborhood streets. Defined in Article 3 Section 2 (Type S2).
+
+**Voluntary Demolition:**
+The removal or replacement, chosen by the owner, of more than half of the building's exterior walls, measured by length; or, for a structure other than a building, a component of a building, or a site feature, more than half of its length for a fence or wall, and otherwise more than half of its surface area. Removal and replacement are counted together over any 20-year period. Work below that threshold is repair or alteration.
 
 **Waiver:**
 A predetermined type of deviation, within specific limitations, from the block, lot, and/or road standards of a specific district in this Code.

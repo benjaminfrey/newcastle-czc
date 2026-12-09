@@ -19,8 +19,7 @@ footer-date: "Adopted: November 3, 2020"
 ### b. APPLICABILITY
 
 1. Design Standards shall apply to the construction of new buildings or additions to existing buildings.
-2. Renovations or reconstruction, including general maintenance, to existing non-conforming structures or components does not require compliance with these Design Standards.
-3. Non-conforming structures or components shall be grandfathered for a period of 12 months from the date of their removal, after which replacement structures or components shall comply with these Design Standards.
+2. Existing nonconforming structures and components are governed by Article 8 Section 25.
 
 TABLE 6.1 DESIGN STANDARDS BY DISTRICT
 
@@ -72,15 +71,7 @@ M = Massing Components are allowable in the specified location and shall meet ap
 1. In District D6 Town Center, Components may encroach their entire width and/or depth into all setbacks.
 2. in District D6 Town Center, Components may be allowed to encroach into the public right-of-way by special permit.
 
-### f. NONCONFORMING COMPONENTS
-
-1. Routine repair and maintenance of nonconforming components is permitted.
-2. Nonconforming components may be altered to eliminate or reduce a nonconformity or to create a conforming component that meets the standards of this Code.
-3. The dimensions of a nonconforming component may be expanded within the allowed setbacks of the district and to the extent permitted by the assigned component type.
-4. When a nonconforming component is destroyed and requires total replacement, the component must be rebuilt to meet with the standards of this Code.
-5. When any portion of a nonconforming component is damaged and does not require a total reconstruction, it may be repaired and rebuilt to its previous condition.
-
-### g. EXTERIOR FIRE ESCAPES
+### f. EXTERIOR FIRE ESCAPES
 
 1. Exterior fire escapes shall not be permitted on new buildings.
 2. Exterior fire escapes may be added to existing buildings when other means of providing egress is not feasible.
@@ -507,13 +498,6 @@ TABLE 6.21 ROOF DECK DIMENSIONS
 5. Pitched roofs, if provided, must be clad with wood shingles, asphalt shingles, slate tile, metal, or have the appearance of natural materials.
 6. Where Gable or Gambrel roofs are permitted, the ridge beam must be continuous front to back, or side to side.
 
-### d. NONCONFORMING ROOFS
-
-1. Routine repair and maintenance of nonconforming roofs is permitted.
-2. Nonconforming roofs may be altered to eliminate or reduce a nonconformity or to create a conforming roof that meets the standards of this Code.
-3. When a nonconforming roof is damaged or destroyed, it may be repaired or rebuilt to its previous condition.
-4. Accessory buildings and components added to nonconforming buildings may use a roof that takes the form and pitch of the nonconforming primary building.
-
 ## 6. WINDOW & DOOR
 
 ### a. PURPOSE
@@ -538,12 +522,6 @@ TABLE 6.21 ROOF DECK DIMENSIONS
     b. On accessory buildings.
 6. Window and door openings must correspond to interior space and may not vertically span more than one story, including floor structures or mechanical systems.
 7. Openings to basements may not be located within the frontage zone in District D6 Town Center.
-
-### d. NONCONFORMING WINDOWS & DOORS
-
-1. Routine repair, maintenance, and replacement of nonconforming windows and doors is permitted.
-2. Nonconforming windows and doors may be altered to eliminate or reduce a nonconformity or to create conforming windows and doors that meet the standards of this Code.
-3. Accessory buildings and components added to nonconforming buildings may use windows and doors that take the form and rhythm of the nonconforming primary building.
 
 ## 7. BUILDING ORIENTATION
 
