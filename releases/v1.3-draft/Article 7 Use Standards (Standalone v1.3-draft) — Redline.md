@@ -107,8 +107,10 @@ This Article changed in substance: its wording and its headings.
 
 ### c. GENERAL
 
-1. Where designated on a Use Table, in Atricle 2 District Standards, a required Expanded Use Permit shall be permitable in a Small Rural Compound or a Large Rural Compound Building Group.
-    a. Building Groups are defined in Atricle 4 Section 17 Building Groups.
+1. ~~Where designated on a Use Table, in Atricle 2 District Standards, a required Expanded Use Permit shall be permitable in a Small Rural Compound or a Large Rural Compound Building Group.~~
+    a. ~~Building Groups are defined in Atricle 4 Section 17 Building Groups.~~
+1. ⊕ **Where designated on a Use Table, in Article 2 District Standards, a required Expanded Use Permit shall be permitable in a Small Rural Compound or a Large Rural Compound Building Group.**
+    a. ⊕ **Building Groups are defined in Article 5 Section 17 Building Groups.**
 
 ## 3. RIGHT TO FARM
 

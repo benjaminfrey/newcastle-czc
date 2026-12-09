@@ -67,15 +67,18 @@ thoroughfares.
   The Board's only discretion is to move the new building closer to conformity.
 
 The same two rules now apply to fences, parking, roads and every other element. For a fence or
-wall, voluntary demolition means taking down more than half its length; for a parking lot or other
-site feature, more than half its surface. Restoring a road after a washout or other loss is not
+wall, voluntary demolition means taking down more than half its length; for a porch, deck, parking
+lot or other feature, more than half its surface. Work done in stages adds up over any 20 years, so
+a building cannot be replaced a little at a time to avoid the rule. Restoring a road after a washout or other loss is not
 reconstruction. The one exception is a replaced light fixture, which must always meet the Code.
 
 ### No discretionary waivers
 
 The old Code allowed waivers of several standards for nonconforming buildings, such as floor
 heights. Those waivers are gone. What they allowed is now either allowed by right, under a
-stated rule, or not allowed.
+stated rule, or not allowed. If the Code Enforcement Officer sends a complex case to the Planning
+Board for a public hearing, the Board applies the same rules: it must approve what Section 25
+allows, and its conditions may only move the project toward conformity.
 
 ### Older buildings keep their character
 
@@ -113,7 +116,9 @@ unit is allowed on a nonconforming lot as State law requires.
 
 The rule now speaks of **discontinuance** rather than abandonment. A nonconforming use stopped for
 **12 months in a row** may not start again; that was 6 months before. The Planning
-Board may extend the period once, by up to a year, for good cause.
+Board may extend the period once, by up to a year, for good cause. The clock does not run while a
+building is being restored after a loss, or rebuilt under a Planning Board Special Permit; it
+restarts when the building can be occupied.
 
 **Homes are protected.** A house may return to its lawful number of units if it was lived in, or
 kept up, at some time in the last three years. Kept up means three things held throughout:
@@ -129,7 +134,9 @@ the heat on and the roof sound. It may return as three units.
 
 Article 3's rules for nonconforming roads move into Section 25 with their substance kept, except
 that rebuilding a road now follows the same voluntary-demolition rule as a building. The old
-exceptions carry over: where the right-of-way is too narrow, and the easements at a dead end. Small
+exceptions carry over, with one change: where the right-of-way is too narrow for the road's full
+standard, the Board must now approve the most complete design that fits, rather than deciding case
+by case. The easements at a dead end also carry over. Small
 shared driveways serving three or four homes may continue as they are until they are rebuilt or
 serve more homes.
 
@@ -170,6 +177,8 @@ Every reference to these sections has been updated, including Right to Farm's.
   Building Assembly. They now point to Article 8 Section 25.
 - Article 3 pointed to Section 14.B for reclassifying a road. The petition is in Section 5.E, and it
   now points there.
+- Article 7 said Building Groups are defined in "Atricle 4 Section 17." They are in Article 5
+  Section 17, and it now says so.
 
 ## What the redline cannot show
 

@@ -850,7 +850,7 @@ A flat surface perpendicular to the ground or horizontal plane.
 A Street Type providing mixed-use frontages in village centers, with sidewalks both sides, optional on-street parking, and a design speed appropriate to pedestrian-prioritized neighborhood streets. Defined in Article 3 Section 2 (Type S2).
 
 **Voluntary Demolition:**
-The removal or replacement, chosen by the owner, of more than half of the building's exterior walls, measured by length; or, for a structure other than a building or a site feature, more than half of its length for a fence or wall, and otherwise more than half of its surface area. Work below that threshold is repair or alteration.
+The removal or replacement, chosen by the owner, of more than half of the building's exterior walls, measured by length; or, for a structure other than a building, a component of a building, or a site feature, more than half of its length for a fence or wall, and otherwise more than half of its surface area. Removal and replacement are counted together over any 20-year period. Work below that threshold is repair or alteration.
 
 **Waiver:**
 A predetermined type of deviation, within specific limitations, from the block, lot, and/or road standards of a specific district in this Code.

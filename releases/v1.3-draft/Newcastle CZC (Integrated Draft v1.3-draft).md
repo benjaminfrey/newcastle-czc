@@ -4865,8 +4865,8 @@ footer-date: "Adopted: November 3, 2020"
 
 ### c. GENERAL
 
-1. Where designated on a Use Table, in Atricle 2 District Standards, a required Expanded Use Permit shall be permitable in a Small Rural Compound or a Large Rural Compound Building Group.
-    a. Building Groups are defined in Atricle 4 Section 17 Building Groups.
+1. Where designated on a Use Table, in Article 2 District Standards, a required Expanded Use Permit shall be permitable in a Small Rural Compound or a Large Rural Compound Building Group.
+    a. Building Groups are defined in Article 5 Section 17 Building Groups.
 
 ## 3. RIGHT TO FARM
 
@@ -5926,7 +5926,7 @@ TABLE 8.1 NOTICES & PUBLIC HEARINGS
 
 1. The Code Enforcement Officer administratively reviews applications for all Small Project Plan applications.
 2. Upon approval of a Small Project Plan, the Code Enforcement Officer issues a Zoning Permit to the applicant.
-3. The Code Enforcement Officer may, upon consideration of the complexity of the application, forward the application to the Planning Board for review and approval at a public hearing.
+3. The Code Enforcement Officer may, upon consideration of the complexity of the application, forward the application to the Planning Board for review and approval at a public hearing, subject to Article 8 Section 25.e.5.
 
 ### d. PROCEDURE
 
@@ -5979,7 +5979,7 @@ TABLE 8.1 NOTICES & PUBLIC HEARINGS
 
 1. The Code Enforcement Officer reviews and approves applications that require Large Project Plan approval.
 2. Upon approval of a Large Project Plan, the Code Enforcement Officer issues a Zoning Permit to the applicant.
-3. The Code Enforcement Officer may, upon consideration of the complexity of the application, forward the application to the Planning Board for review and approval at a public hearing.
+3. The Code Enforcement Officer may, upon consideration of the complexity of the application, forward the application to the Planning Board for review and approval at a public hearing, subject to Article 8 Section 25.e.5.
 
 ### d. PROCEDURE
 
@@ -6537,7 +6537,7 @@ TABLE 8.1 NOTICES & PUBLIC HEARINGS
 2. Within the shoreland zone the Shoreland Zoning Ordinance governs, and nothing in this Section permits what it prohibits.
 3. Nothing in this Section permits a demolition that Article 8 Section 22 does not allow.
 4. Article 7 Section 3.e.8 and Article 7 Section 3.i govern existing agriculture.
-5. Table 8.2 and the figure in Subsection c summarize this Section; their letters and numbers point to its items, and the text governs (Article 1 Section 2.c.1).
+5. Table 8.2, the figure in Subsection c, and the example column of Table 8.3 summarize this Section. They are illustrations under Article 1 Section 2.c.1, notwithstanding Article 1 Section 2.c.2; their letters and numbers point to this Section's items, and the text and the district standards govern. The steps of Table 8.3 govern.
 
 ### c. HOW THE TYPES RELATE
 
@@ -6558,7 +6558,7 @@ TABLE 8.2 NONCONFORMITY AT A GLANCE
 | **Lot** | Continues; no merger. CEO · f.1 | Add land, adjust lines. CEO · f.2 | Setbacks reduced by Table 8.3. CEO · f.4 | — | — | Stays a buildable lot. CEO · f.1 |
 | **Building (dimensions)** | By right. CEO · d.1 | By right; cannot go back. CEO · d.2 | No closer than the existing building. CEO · d.3, g.2 | Restore as it was within 12 months. CEO · d.4, d.5 | Keep the placement only by Special Permit first. PB · d.6, d.7 | Continues. CEO · d.1 |
 | **Building (form)** | Deemed conforming. CEO · g.1 | By right. CEO · d.2 | Within the assigned building type. CEO · g.2 | Restore as it was. CEO · d.4 | New building meets the form standards. Code · d.6.c | Vacant Building rules in D5, D6, SD. Code · g.4 |
-| **Use** | Continues. CEO · d.1 | A part made conforming stays so. CEO · d.2 | Within a permitted building. CEO · h.1 | Returns with the building. CEO · c.3, h.4 | Must resume within 12 months. CEO · h.2 | Ends after 12 months; extension, PB · h.2; homes, three years · h.3 |
+| **Use** | Continues. CEO · d.1 | A part made conforming stays so. CEO · d.2 | Within a permitted building. CEO · h.1 | Returns with the building. CEO · c.3, h.4 | Clock paused while the Special Permit is valid. CEO · h.4 | Ends after 12 months; extension, PB · h.2; homes, three years · h.3 |
 | **Site features** | By right; new bulbs meet the Code. CEO · d.1, i.3 | By right. CEO · d.2 | No increase. CEO · d.3 | Restore as it was; a fixture meets the Code. CEO · d.4, d.8 | Keep only by Special Permit first. PB · d.6 | Vacant Building lighting. Code · g.4 |
 | **Thoroughfares** | General maintenance. CEO · j.1 | Improvement meets the Type; or reclassify by petition. Code · j.3, j.5 | Substantial reconstruction meets the Type. Code · j.3 | Restore as it was. CEO · d.4 | Meets the Type unless Special Permit first. PB · j.3 | Continues. CEO · j.1 |
 
@@ -6572,7 +6572,7 @@ TABLE 8.2 NONCONFORMITY AT A GLANCE
 6. **Voluntary Demolition.** A replacement for anything removed by Voluntary Demolition must meet this Code, unless a Special Permit under Article 8 Section 18, obtained before demolition, lets it keep the existing nonconforming placement and dimensions.
     a. Any review under Article 8 Section 22 is completed first.
     b. The right belongs to the condition, not the building: a different or smaller building may use the existing placement.
-    c. A replacement building must meet the form standards of this Code.
+    c. A replacement building or component must meet the form standards of this Code.
 7. **The Special Permit standard.** Notwithstanding Article 8 Section 18.b.3 and Section 18.e, the Planning Board must grant a Special Permit under item 6, but must require the most conforming placement that disturbs no protected feature; where none exists, the existing placement stands. The review is of placement only, and conditions may only bring the replacement closer to conformity. The protected features are:
     a. the Critical Root Zone of a Significant Tree;
     b. slopes of 20% or more;
@@ -6587,6 +6587,7 @@ TABLE 8.2 NONCONFORMITY AT A GLANCE
 2. **Evidence.** Any credible evidence counts, including assessor records, aerial photography, tax or utility records, dated photographs, recorded instruments, prior permits, and sworn statements.
 3. **Determinations.** The Code Enforcement Officer determines whether a Nonconforming Condition exists and, for a building, assigns its building type, components, roof type, and other features, in writing as a Written Interpretation under Article 8 Section 7. The determination states the district, the assigned features, the standards that apply, and the evidence relied on; explains each assignment by the building's massing, height, frontage placement, roof form, and street relationship; and is delivered to the owner. The appeal period under Article 8 Section 23 runs from delivery.
 4. **Register.** The Code Enforcement Officer keeps a public register of every determination, approval, and extension under this Section, and reports an annual summary to the Planning Board and the Board of Selectmen.
+5. **Forwarded applications.** Where the Code Enforcement Officer forwards an application under this Section to the Planning Board under Article 8 Section 10.c.3 or Section 11.c.3, the Board applies this Section as the Code Enforcement Officer would: it must approve what this Section allows, and may impose conditions only to bring the project closer to conformity.
 
 ### f. LOTS
 
@@ -6624,7 +6625,7 @@ TABLE 8.3 REDUCED SETBACKS ON A NONCONFORMING LOT
     e. A building or component encroaching into a setback may be expanded vertically if the addition otherwise meets this Code.
     f. A nonconforming component may be enlarged within the setbacks and its assigned component type.
     g. A nonconforming shopfront may be extended along a frontage only if the primary entrance, door and window, and building type standards are met.
-3. **Moving.** A nonconforming building may be moved only to a location where it conforms to the district's standards.
+3. **Moving.** A nonconforming building may be moved, in whole or in part, only to a location where it conforms to the district's standards.
 4. **Vacant Buildings.** In D5, D6, and every special district, a Vacant Building must meet the standards for primary entrances and shopfronts, and its lighting must meet this Code, before any new permit or approval is issued.
 
 ### h. USES
@@ -6635,7 +6636,7 @@ TABLE 8.3 REDUCED SETBACKS ON A NONCONFORMING LOT
     a. it was weathertight, with its roof, exterior walls, windows, and doors intact;
     b. no order condemning it as unsafe or uninhabitable was in effect; and
     c. its heating, plumbing, and electrical systems were kept in service or professionally winterized, so they can return to service without replacement.
-4. **After a loss.** The period in item 2 does not run while a right to restore under Subsection d.4 lasts, and it restarts when the restored building can be occupied.
+4. **After a loss or a permitted rebuild.** The period in item 2 does not run while a right to restore under Subsection d.4 lasts, or while a Special Permit under Subsection d.6 remains valid, and it restarts when the restored or replacement building can be occupied.
 
 ### i. SITE FEATURES
 
@@ -6648,7 +6649,7 @@ TABLE 8.3 REDUCED SETBACKS ON A NONCONFORMING LOT
 1. **Continuation.** A Thoroughfare that does not meet its assigned Type under Article 3 Section 5 may continue as it is. General maintenance, such as patching, resealing, restriping, shoulder reshaping, and culvert replacement, is repair under Subsection d.1.
 2. **Small access ways.** An access way that served three or four dwelling units when Article 3 took effect, over the Driveway threshold of Article 3 Section 7.C, may continue as it is until substantially reconstructed or until the dwelling units it serves increase (Article 3 Section 7.F.1).
 3. **Substantial reconstruction** is Voluntary Demolition of a Thoroughfare, including improvement toward conformity. It must meet the assigned Type unless a Special Permit is obtained first under Subsection d.6. Restoring a Thoroughfare after an Involuntary Loss under Subsection d.4 is not substantial reconstruction. In addition:
-    a. where the existing right-of-way prevents a Type standard from being met without more land, the Permitting Authority may modify that standard only as far as needed to fit the right-of-way;
+    a. where the existing right-of-way prevents a Type standard from being met without more land, the Permitting Authority must approve the most conforming design that fits within the existing right-of-way, and may require changes only to bring it closer to the Type;
     b. the Code Enforcement Officer or Planning Board may require a 20 ft wide easement at the end of a dead-end road, in line with it, for pedestrians or utilities; and
     c. the Permitting Authority may require a 50 ft wide easement there for the road's continuation.
 4. **Meaning.** Substantial reconstruction is improvement beyond general maintenance, including extending length or width, replacing sub-surface road materials for a length or section, adding or wholly rebuilding sidewalks, or changing the permanent surface (dirt to asphalt, asphalt to concrete, or asphalt to dirt).
@@ -7622,7 +7623,7 @@ A flat surface perpendicular to the ground or horizontal plane.
 A Street Type providing mixed-use frontages in village centers, with sidewalks both sides, optional on-street parking, and a design speed appropriate to pedestrian-prioritized neighborhood streets. Defined in Article 3 Section 2 (Type S2).
 
 **Voluntary Demolition:**
-The removal or replacement, chosen by the owner, of more than half of the building's exterior walls, measured by length; or, for a structure other than a building or a site feature, more than half of its length for a fence or wall, and otherwise more than half of its surface area. Work below that threshold is repair or alteration.
+The removal or replacement, chosen by the owner, of more than half of the building's exterior walls, measured by length; or, for a structure other than a building, a component of a building, or a site feature, more than half of its length for a fence or wall, and otherwise more than half of its surface area. Removal and replacement are counted together over any 20-year period. Work below that threshold is repair or alteration.
 
 **Waiver:**
 A predetermined type of deviation, within specific limitations, from the block, lot, and/or road standards of a specific district in this Code.
