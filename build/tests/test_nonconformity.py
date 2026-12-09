@@ -124,8 +124,9 @@ def test_caliper_over_12_inches():                                             #
 
 # --- Task 2: Article 8 Section 25, head and general rules ----------------------
 
-S25_HEADINGS = ["### a. PURPOSE", "### b. APPLICABILITY", "### c. HOW THE TYPES RELATE",
-                "### d. GENERAL RULES", "### e. PROOF, DETERMINATIONS AND THE REGISTER"]
+S25_HEADINGS = ["### a. PURPOSE", "### b. APPLICABILITY", "### c. RELATIONSHIP OF THE TYPES",
+                "### d. GENERAL", "### e. INVOLUNTARY LOSS", "### f. VOLUNTARY DEMOLITION",
+                "### g. ADMINISTRATION"]
 
 
 def _s25() -> str:
@@ -137,6 +138,12 @@ def _sub(letter: str) -> str:
     m = re.search(rf"^### {letter}\. .*?(?=^### [a-z]\. |\Z)", _s25(), flags=re.M | re.S)
     assert m, f"Section 25 has no subsection {letter}"
     return _flat(m.group(0))
+
+
+def _rules() -> str:
+    """The general rules: Subsections d (general), e (involuntary loss) and
+    f (voluntary demolition), which were one subsection before 2026-12-09."""
+    return " ".join(_sub(x) for x in "def")
 
 
 def test_section_25_keeps_its_number_and_title():
@@ -162,13 +169,13 @@ def test_scope_defers_to_shoreland_section_22_and_right_to_farm():            # 
 
 def test_the_three_relationship_rules_are_stated():                           # N23, N7
     c = _sub("c").lower()
-    for s in ("never exceed", "one loss", "more nonconforming than it lawfully was"):
+    for s in ("never exceed", "after an involuntary loss of a building, its use and site features return with it", "more nonconforming than it lawfully was"):
         assert s in c, s
     assert "TABLE 8.2 NONCONFORMITY AT A GLANCE" in _s25()
 
 
 def test_loss_periods_and_extension():                                        # N3, N4
-    d = _sub("d")
+    d = _rules()
     assert "Zoning Permit" in d and "within 12 months" in d
     assert "one extension of up to 12 months" in d
     assert "in writing before" in d
@@ -176,14 +183,14 @@ def test_loss_periods_and_extension():                                        # 
 
 
 def test_voluntary_demolition_is_a_special_permit_before_demolition():        # N5, N28
-    d = _sub("d")
+    d = _rules()
     assert "Special Permit under Article 8 Section 18" in d
     assert "before demolition" in d
     assert "Article 8 Section 22" in d and "completed first" in d
 
 
 def test_the_ratchet_names_every_protected_feature():                         # N15, N27
-    d = _sub("d")
+    d = _rules()
     for s in ("Critical Root Zone", "Significant Tree", "20%", "wetland", "Resource Protection",
               "Article 8 Section 22", "subsurface wastewater", "well", "Article 3",
               "most conforming"):
@@ -191,7 +198,7 @@ def test_the_ratchet_names_every_protected_feature():                         # 
 
 
 def test_lighting_exception_is_stated_once_in_the_general_rules():           # N26
-    d = _sub("d")
+    d = _rules()
     assert "lighting fixture" in d and "must meet this Code" in d
 
 
@@ -200,14 +207,14 @@ def test_no_waiver_language_in_section_25():                                  # 
 
 
 def test_proof_burden_flips():                                                # N19
-    e = _sub("e")
+    e = _sub("g")
     assert "burden" in e and "owner" in e and "Town" in e
     for s in ("assessor", "aerial", "photograph", "sworn"):
         assert s in e, s
 
 
 def test_determinations_are_delivered_and_registered():                       # N17, N18
-    e = _sub("e")
+    e = _sub("g")
     for s in ("in writing", "delivered", "Article 8 Section 23", "register", "annual",
               "Planning Board", "Board of Selectmen"):
         assert s in e, s
@@ -272,12 +279,12 @@ def test_worked_examples_match_the_district_tables():
     rh_front = reduced_setback(_lv(rh, "LOT DIMENSIONS", "Width"), 300,
                                _lv(rh, "PRIMARY BUILDING PLACEMENT", "Primary Front Setback"), 5)
     assert (d4_side, rh_front) == (6.5, 60)
-    f = _sub("f")
+    f = _sub("h")
     assert "6.5 ft" in f and "60 ft" in f
 
 
 def test_worksheet_has_seven_steps_and_the_cap():
-    f = _s25().split("### f. ", 1)[1].split("\n### g. ", 1)[0]
+    f = _s25().split("### h. ", 1)[1].split("\n### i. ", 1)[0]
     assert "TABLE 8.3 REDUCED SETBACKS ON A NONCONFORMING LOT" in f
     table = f.split("TABLE 8.3", 1)[1]
     steps = re.findall(r"^\| ([1-7]) \|", table, flags=re.M)
@@ -288,18 +295,18 @@ def test_worksheet_has_seven_steps_and_the_cap():
 
 
 def test_reduction_covers_additional_structures_and_attached_components():     # N31
-    f = _sub("f")
+    f = _sub("h")
     for s in ("Additional Structure", "4 ft", "attached", "three Additional Structures",
               "Article 7 Section 3.g.5", "3.g.6"):
         assert s in f, s
 
 
 def test_maximum_setbacks_do_not_change():                                    # N14
-    assert "Maximum setbacks are not reduced" in _sub("f")
+    assert "Maximum setbacks are not reduced" in _sub("h")
 
 
 def test_lots_no_merger_and_adu():                                             # N10
-    f = _sub("f")
+    f = _sub("h")
     assert "does not merge" in f
     assert ("An accessory dwelling unit must be allowed on a lot that does not conform to the "
             "municipal zoning ordinance if the accessory dwelling unit does not further increase "
@@ -308,31 +315,31 @@ def test_lots_no_merger_and_adu():                                             #
 
 
 def test_buildings_deemed_conforming_as_to_form():                            # N9
-    g = _sub("g")
+    g = _sub("i")
     assert "deemed conforming as to form" in g
     assert "dimensional nonconformities" in g and "remain nonconforming" in g
 
 
 def test_vacant_building_rule():                                              # N20
-    g = _sub("g")
+    g = _sub("i")
     assert "Vacant Building" in g and "D5, D6" in g
     assert "abandon" not in _s25().lower()
 
 
 def test_uses_discontinuance_and_carve_out():                                 # N11, N12, N30
-    h = _sub("h")
+    h = _sub("j")
     for s in ("discontinued", "12 consecutive months", "one year", "Good Cause",
               "preceding three years", "weathertight", "condemn", "winteriz", "can be occupied"):
         assert s in h, s
 
 
 def test_lighting_fixture_always_meets_code():                                # N26
-    i = _sub("i")
+    i = _sub("k")
     assert "lighting fixture" in i and "must meet this Code" in i
 
 
 def test_thoroughfares_carry_reclassification_and_acceptance():               # N22
-    j = _sub("j")
+    j = _sub("l")
     for s in ("Article 3 Section 5.E", "Town Way", "Annual Town Meeting",
               "three or four dwelling units", "Special Permit"):
         assert s in j, s
@@ -372,7 +379,7 @@ def test_every_glance_cell_points_to_an_item_that_exists():
         for col, cell in zip(GLANCE_COLS, r[1:]):
             if cell == "—":
                 continue
-            ptrs = re.findall(r"\b([c-j])\.(\d+)(?:\.([a-f]))?\b", cell)
+            ptrs = re.findall(r"\b([c-l])\.(\d+)(?:\.([a-f]))?\b", cell)
             assert ptrs, f"{r[0]} / {col}: no pointer in {cell!r}"
             for letter, item, sub in ptrs:
                 assert _item_exists(letter, item, sub or None), f"{r[0]} / {col}: {letter}.{item}"
@@ -552,28 +559,28 @@ def test_a_thoroughfare_lost_involuntarily_is_restored_not_reconstructed():
     """Review finding 1: j.3 made every sub-base replacement Voluntary
     Demolition, so a washed-out road could not be restored as the chart and
     spec §7.2 / N26 say."""
-    j = _flat(_sub("j"))
-    assert re.search(r"Restoring a Thoroughfare after an Involuntary Loss under Subsection d\.4 is not substantial reconstruction", j)
+    j = _flat(_sub("l"))
+    assert re.search(r"Restoring a Thoroughfare after an Involuntary Loss under Subsection e\.1 is not substantial reconstruction", j)
 
 
 def test_thoroughfare_toward_conformity_cell_matches_the_text():
     """Review finding 2: reclassification is not a CEO decision, and improving
     a road toward its Type is substantial reconstruction (j.3)."""
     cell = _glance_row("Thoroughfares")[1]
-    assert "CEO" not in cell and "j.3" in cell and "j.5" in cell
+    assert "CEO" not in cell and "l.3" in cell and "l.5" in cell
 
 
 def test_a_vacant_building_keeps_its_dimensional_nonconformity_in_the_chart():
     """Review finding 3: the Building (dimensions) / Stops cell sent readers to
     the Vacant Building form rules."""
     cell = _glance_row("Building (dimensions)")[5]
-    assert "g.4" not in cell and "d.1" in cell
+    assert "i.4" not in cell and "d.1" in cell
 
 
 def test_the_special_permit_standard_overrides_section_18_discretion():
     """Review finding 5: 'must grant' needs to say it prevails over §18's
     discretion and harmony considerations."""
-    d7 = re.search(r"\*\*The Special Permit standard\.\*\*.*?protected features are", _sub("d")).group(0)
+    d7 = re.search(r"Notwithstanding Article 8 Section 18.*?protected features are", _sub("f")).group(0)
     assert "Notwithstanding Article 8 Section 18.b.3 and Section 18.e" in d7
 
 
@@ -610,15 +617,15 @@ def test_article_3_scope_note_allows_the_special_permit_route():
     substantial reconstruction with no word of §25.j.3's Special Permit."""
     a3 = _article(3)
     item = re.search(r"^5\. The adoption of this Article does not require[^\n]*", a3, flags=re.M).group(0)
-    assert "unless a Special Permit is obtained first under Article 8 Section 25.j.3" in item
+    assert "unless a Special Permit is obtained first under Article 8 Section 25.l.3" in item
 
 
 def test_the_ceo_extension_is_only_for_the_restoration_period():
     """Review minor (Ben, fix): d.5 spoke of 'the periods in this Section',
     which could be read to give the CEO the h.2 use extension."""
-    d5 = re.search(r"\*\*Extension\.\*\*.*?(?= 6\. )", _sub("d")).group(0)
+    d5 = _sub("e")
     assert "periods in this Section" not in d5
-    assert "the period in item 4" in d5
+    assert "the period in item 1" in d5
 
 
 # --- Ben's interview on the deferred review items (2026-12-09) --------------
@@ -626,10 +633,10 @@ def test_the_ceo_extension_is_only_for_the_restoration_period():
 def test_a_permitted_rebuild_pauses_the_use_clock():
     """Q1: a use's 12-month clock does not run while a d.6 Special Permit is
     valid, as after a fire, and the chart says so."""
-    h4 = re.search(r"\*\*After a loss[^*]*\*\*.*?(?=$| ### )", _sub("h")).group(0)
-    assert "while a Special Permit under Subsection d.6 remains valid" in h4
+    h4 = re.search(r"The period in item 2 does not run.*", _sub("j")).group(0)
+    assert "while a Special Permit under Subsection f.1 remains valid" in h4
     cell = _glance_row("Use")[4]
-    assert "h.4" in cell and "12 months" not in cell
+    assert "j.4" in cell and "12 months" not in cell
 
 
 def test_voluntary_demolition_counts_over_twenty_years():
@@ -641,22 +648,22 @@ def test_a_component_is_measured_like_a_site_feature():
     """Q3: more than half of a porch, deck or other component is Voluntary
     Demolition of it; its replacement meets the form standards."""
     assert "a component of a building" in _def("Voluntary Demolition")
-    assert "A replacement building or component must meet the form standards" in _flat(_sub("d"))
+    assert "A replacement building or component must meet the form standards" in _flat(_rules())
 
 
 def test_a_forwarded_application_gets_no_added_discretion():
     """Q4: §10.c.3 / §11.c.3 forwarding keeps the hearing, not discretion."""
-    e = _flat(_sub("e"))
-    assert re.search(r"Forwarded applications\.\*\* Where the Code Enforcement Officer forwards an application under this Section .*Article 8 Section 10\.c\.3 or Section 11\.c\.3", e)
+    e = _flat(_sub("g"))
+    assert re.search(r"Where the Code Enforcement Officer forwards an application under this Section .*Article 8 Section 10\.c\.3 or Section 11\.c\.3", e)
     assert "must approve what this Section allows" in e
     a8 = _article(8)
-    assert a8.count("forward the application to the Planning Board for review and approval at a public hearing, subject to Article 8 Section 25.e.5") == 2
+    assert a8.count("forward the application to the Planning Board for review and approval at a public hearing, subject to Article 8 Section 25.g.5") == 2
 
 
 def test_the_right_of_way_exception_is_a_required_ratchet():
     """Q5: the narrow right-of-way rule is 'must approve the most conforming
     design', not 'may modify'."""
-    j = _flat(_sub("j"))
+    j = _flat(_sub("l"))
     assert "may modify that standard" not in j
     assert "must approve the most conforming design that fits within the existing right-of-way" in j
 
@@ -670,7 +677,7 @@ def test_spec_n25_matches_more_than_half():
 
 def test_moving_covers_part_of_a_building():
     """Q7: 'in whole or in part' is restored."""
-    assert "may be moved, in whole or in part, only to a location where it conforms" in _flat(_sub("g"))
+    assert "may be moved, in whole or in part, only to a location where it conforms" in _flat(_sub("i"))
 
 
 def test_which_parts_of_the_tables_govern():
@@ -692,7 +699,32 @@ def test_article_7_building_groups_typo_is_fixed():
 def test_table_8_3_states_the_rules_the_helper_computes():
     """Review minor: tie reduced_setback()'s rounding, floors and cap to the
     Code's own words in Table 8.3, so the helper tests exercise the text."""
-    table = _flat(_sub("f")).split("TABLE 8.3", 1)[1]
+    table = _flat(_sub("h")).split("TABLE 8.3", 1)[1]
     assert "rounded up to the next half foot" in table
     assert "Floor: 5 ft primary; 4 ft accessory or Additional Structure" in table
     assert "never more than 4" in table
+
+
+# --- Formatting to the 2020 Code's pattern (Ben, 2026-12-09) ----------------
+
+S25_SUBSECTIONS = ["a. PURPOSE", "b. APPLICABILITY", "c. RELATIONSHIP OF THE TYPES",
+                   "d. GENERAL", "e. INVOLUNTARY LOSS", "f. VOLUNTARY DEMOLITION",
+                   "g. ADMINISTRATION", "h. LOTS", "i. BUILDINGS", "j. USES",
+                   "k. SITE FEATURES", "l. THOROUGHFARES"]
+
+
+def test_section_25_has_no_run_in_bold_labels():
+    """The 2020 Code never opens a standard with a bold label; §25 follows it."""
+    assert not re.findall(r"^\s*(?:\d+|[a-z])\. \*\*", _s25(), flags=re.M)
+
+
+def test_section_25_subsections_follow_the_code_pattern():
+    assert re.findall(r"^### (.+)$", _s25(), flags=re.M) == S25_SUBSECTIONS
+
+
+def test_references_into_section_25_use_the_new_letters():
+    a3 = _article(3)
+    assert "Article 8 Section 25.j" not in a3 and a3.count("Article 8 Section 25.l") >= 8
+    data = Path(REPO, "source/article-02-data.json").read_text(encoding="utf-8")
+    assert data.count("see Article 8 Section 25.i.") == 2
+    assert _article(8).count("subject to Article 8 Section 25.g.5") == 2

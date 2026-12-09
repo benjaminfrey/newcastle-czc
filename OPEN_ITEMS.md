@@ -37,8 +37,8 @@ instructions. Update it when an item opens or closes; move closed items to `HIST
 - **Permit-review app** (`build/permit-review/`) — paused; W5 blocked on decision D-0025 (may
   application content go to a third-party API?). Read `build/permit-review/BUILD-STATE.md` first.
   Nonconformity (v1.3-draft, branch `nonconformity`) moves two rules the app cites by number:
-  `ruleset_build/build_clocks.py` cites Article 3 `§14` / `§14.d.1` (now Article 8 §25.j.3), and
-  `ruleset_build/verify_citations.py` cites `Article 2, Section 2.D` (now Article 8 §25.f). Both
+  `ruleset_build/build_clocks.py` cites Article 3 `§14` / `§14.d.1` (now Article 8 §25.l.3), and
+  `ruleset_build/verify_citations.py` cites `Article 2, Section 2.D` (now Article 8 §25.h). Both
   break when a ruleset is built from v1.3-draft or later; left for the app's own session.
 - **Applicant Portal** (`portal/`; roadmap `plans/2026-10-14-applicant-portal-roadmap.md`) — M1–M3
   merged; the chair ruled on the screener's nine questions on 2026-10-18 and approved every screener
