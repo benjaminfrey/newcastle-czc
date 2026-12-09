@@ -21,7 +21,10 @@ not a table a resident can read. This converts the ONE measured shape:
     ```
 
 into a caption paragraph and a pipe table, the form the Code's markdown tables
-already take (Article 4's TABLE 4.1). Anything else -- another argument, a
+already take (Article 4's TABLE 4.1). The same shape wrapped in a full-width float,
+``#place(top, float: true, scope: "parent")[#block(breakable: false, height: …)[``
+… ``]]``, converts identically (Article 8's TABLE 8.2, printed on a page of
+its own). Anything else -- another argument, a
 table.cell, a span, Typst code or markup (# $ \\ ~ @ <) in a cell or the
 caption, a header line after a data row, a short row -- returns None, and the
 caller writes a note naming the table instead. Garbled output is never right; a
@@ -37,6 +40,7 @@ _ALIGN = re.compile(r"align\s*:\s*left\s*,?")
 _HEADER = re.compile(r"table\.header\((.*)\)\s*,?")
 _ROW = re.compile(r"(?:\[[^\[\]]*\]\s*,\s*)*\[[^\[\]]*\]\s*,?")
 _CELL = re.compile(r"\[([^\[\]]*)\]")
+_FULL_PAGE = re.compile(r'#place\(top, float: true, scope: "parent"\)\[#block\(breakable: false(?:, height: [\d.]+(?:pt|%))?\)\[')
 _BOLD = re.compile(r"(?<![*\w])\*([^*\n]+)\*(?![*\w])")
 
 
@@ -53,6 +57,10 @@ def to_markdown(block: str) -> str | None:
         return None
     body = [ln.strip() for ln in lines[1:-1]]
     body = [ln for ln in body if ln and not ln.startswith("//")]
+    if body and _FULL_PAGE.fullmatch(body[0]) and body[-1] == "]]":
+        # the same shape inside a full-width float (Article 8's TABLE 8.2): the
+        # wrapper places it in the PDF and has no meaning in markdown
+        body = ["#block(breakable: false)[", *body[1:-1], "]"]
     if len(body) < 6 or body[0] != "#block(breakable: false)[" or body[-1] != "]":
         return None
     m = _CAPTION.fullmatch(body[1])

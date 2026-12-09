@@ -904,7 +904,7 @@ TABLE 8.1 NOTICES & PUBLIC HEARINGS
 2. This Section does not apply within the shoreland zone, where the Shoreland Zoning Ordinance governs nonconformity, and nothing in this Section permits what that Ordinance prohibits.
 3. Nothing in this Section permits the demolition of a historic asset except as Article 8 Section 22 allows.
 4. Article 7 Section 3.i (existing agriculture) and Article 7 Section 3.e.8 (a later dwelling does not make animal housing nonconforming) govern agriculture as they provide.
-5. Table 8.2 and the figure in Subsection c summarize this Section. Where they differ from the text, the text governs, as provided in Article 1 Section 2.c.1.
+5. Table 8.2 and the figure in Subsection c summarize this Section. The letters and numbers in Table 8.2 point to the items of this Section. Where the table or figure differs from the text, the text governs, as provided in Article 1 Section 2.c.1.
 
 ### c. HOW THE TYPES RELATE
 
@@ -918,16 +918,26 @@ TABLE 8.1 NOTICES & PUBLIC HEARINGS
 3. **One loss, one answer.** After an Involuntary Loss of a building, its use and site features return with it, under the building's restoration period in Subsection d.4. The discontinuance period for the use in Subsection h does not run while that right lasts, and it restarts when the restored building can be occupied.
 4. **Never more nonconforming.** No permit, approval, or rule in this Section may make a lot, structure, use, or condition more nonconforming than it lawfully was. Whether a change increases a nonconformity is measured by its linear extent, as defined in Article 9 (Increase in Nonconformity).
 
-TABLE 8.2 NONCONFORMITY AT A GLANCE
+```{=typst}
+// TABLE 8.2 printed full width on a page of its own: the measured
+// block(breakable: false) table shape inside a parent-scoped float, which spans
+// both body columns. build/typst_tables.py converts it for the .md edition.
+#place(top, float: true, scope: "parent")[#block(breakable: false, height: 100%)[
+  TABLE 8.2 NONCONFORMITY AT A GLANCE
 
-| | Repair & maintain | Change toward conformity | Expand | Involuntary loss | Voluntary demolition | Stops or unused |
-|---|---|---|---|---|---|---|
-| Lot | | | | | | |
-| Building (dimensions) | | | | | | |
-| Building (form) | | | | | | |
-| Use | | | | | | |
-| Site features | | | | | | |
-| Thoroughfares | | | | | | |
+  #table(
+    columns: (1.1fr, 1fr, 1fr, 1fr, 1fr, 1fr, 1fr),
+    align: left,
+    table.header([CEO: by right, Code Enforcement Officer. PB: Planning Board. Code: must meet this Code.], [Repair & maintain], [Change toward conformity], [Expand], [Involuntary loss], [Voluntary demolition], [Stops or unused]),
+    [*Lot*], [Continues; no merger. CEO · f.1], [Add land, adjust lines. CEO · f.2], [Setbacks reduced by Table 8.3. CEO · f.4], [—], [—], [Stays a buildable lot. CEO · f.1],
+    [*Building (dimensions)*], [By right. CEO · d.1], [By right; cannot go back. CEO · d.2], [No closer than the existing building. CEO · d.3, g.2], [Restore as it was; permit within 12 months, one extension. CEO · d.4, d.5], [Keep the placement only by Special Permit before demolition. PB · d.6, d.7], [Vacant Building rules in D5, D6, SD. Code · g.4],
+    [*Building (form)*], [Deemed conforming. CEO · g.1], [By right. CEO · d.2], [Within the assigned building type. CEO · g.2], [Restore as it was. CEO · d.4], [New building meets the form standards. Code · d.6.c], [Vacant Building rules in D5, D6, SD. Code · g.4],
+    [*Use*], [Continues. CEO · d.1], [A part made conforming stays so. CEO · d.2], [Within a permitted building. CEO · h.1], [Returns with the building. CEO · c.3, h.4], [Must resume within 12 months. CEO · h.2], [Ends after 12 months; extension, PB · h.2; homes, three years · h.3],
+    [*Site features*], [By right; new bulbs meet the Code. CEO · d.1, i.3], [By right. CEO · d.2], [No increase. CEO · d.3], [Restore as it was; a fixture meets the Code. CEO · d.4, d.8], [Keep only by Special Permit first. PB · d.6], [Vacant Building lighting. Code · g.4],
+    [*Thoroughfares*], [General maintenance. CEO · j.1], [By right, or reclassify. CEO · d.2, j.5], [Substantial reconstruction meets the Type. Code · j.3], [Restore as it was. CEO · d.4], [Meets the Type unless Special Permit first. PB · j.3], [Continues. CEO · j.1],
+  )
+]]
+```
 
 ### d. GENERAL RULES
 
@@ -960,6 +970,74 @@ TABLE 8.2 NONCONFORMITY AT A GLANCE
     d. be delivered to the owner.
 4. **Appeal.** The appeal period under Article 8 Section 23 runs from the date the determination is delivered to the owner.
 5. **Register.** The Code Enforcement Officer keeps a public register of every determination, approval, and extension under this Section, and reports an annual summary to the Planning Board and the Board of Selectmen.
+
+### f. LOTS
+
+1. **No merger.** A lawful lot of record does not merge with any other lot, whether or not it is a Nonconforming Lot or adjoins land in the same ownership, and it may be built on as this Code allows. A Nonconforming Lot may not be further divided. Where the State Minimum Lot Size Law, 12 M.R.S. §§4807-A through 4807-D, requires lots to be combined, that law governs.
+2. **Adding land.** Land may be added to a Nonconforming Lot, and lot lines may be adjusted, if no lot becomes more nonconforming.
+3. **Accessory dwelling units.** As required by 30-A M.R.S. §4364-B: "An accessory dwelling unit must be allowed on a lot that does not conform to the municipal zoning ordinance if the accessory dwelling unit does not further increase the nonconformity."
+4. **Reduced setbacks.** On a lot made nonconforming by this Code or an amendment to it, the minimum front, secondary front, side, and rear setbacks are reduced by right in proportion to the lot's shortfall, using Table 8.3. Maximum setbacks are not reduced. The Code Enforcement Officer files the completed Table 8.3 with the Zoning Permit.
+5. **What the reduction covers.**
+    a. A primary building uses the district's Primary Building Placement setbacks, with a floor of 5 ft.
+    b. An accessory building or Additional Structure uses the district's Accessory Building Placement setbacks, with a floor of 4 ft. No more than three Additional Structures on a lot may stand within the unreduced setback.
+    c. A component attached to a building, such as a porch or deck, takes that building's reduced setback and nothing more. Encroachments permitted in D6 by Article 6 are unchanged.
+    d. Structures under Article 7 Section 3.g.5 and 3.g.6 are governed by Article 7; they are not reduced by this item and do not count toward the three Additional Structures.
+6. **Examples.** In D4 (lot width 50 ft min; accessory side setback 8 ft min), a 40 ft wide lot is 20% short, so a garage's side setback is 8 ft × 80% = 6.4 ft, rounded up to 6.5 ft. In SD-Rural Highway (lot width 1000 ft min; primary front setback 200 ft min), a 300 ft wide lot is 70% short, so the front setback is 200 ft × 30% = 60 ft.
+
+TABLE 8.3 REDUCED SETBACKS ON A NONCONFORMING LOT
+
+| Step | Calculation | D4 example |
+|:--|:-----------------------------|:-------|
+| 1 | Required lot width, frontage, or area for the district | 50 ft |
+| 2 | The lot's actual width, frontage, or area | 40 ft |
+| 3 | Shortfall = (1 − 2) ÷ 1; where more than one falls short, use the largest | 20% |
+| 4 | Required minimum setback for the building and side | 8 ft |
+| 5 | Reduced setback = 4 × (100% − 3), rounded up to the next half foot | 6.5 ft |
+| 6 | Floor: 5 ft for a primary building; 4 ft for an accessory building or Additional Structure | 4 ft |
+| 7 | Setback that applies: the larger of 5 and 6, but never more than 4 | 6.5 ft |
+
+### g. BUILDINGS
+
+1. **Form.** A building lawfully existing on its Date of Nonconformity is deemed conforming as to form: building type, massing, components, roof, windows and doors, and shopfronts. Its dimensional nonconformities, such as setback, height, and lot coverage, remain nonconforming.
+2. **Expansion.** Expansion is measured against the building type assigned under Subsection e.3, and is never an Increase in Nonconformity.
+    a. The Main Building Mass may be widened or lengthened within the district's setbacks and the assigned building type.
+    b. Height may be increased to the limit of the assigned building type, unless the existing floor-to-ceiling heights already exceed those of that type.
+    c. Components meeting this Code may be added. Where the Main Building Mass already exceeds the square footage of the assigned building type, the whole building may not exceed the sum permitted for the Main Building Mass, rear wing, and side wing.
+    d. Added massing components may match the existing floor heights.
+    e. Additions, accessory buildings, and components may take the form and rhythm of the existing building's windows and doors and the form and pitch of its roof.
+    f. Where a building or component encroaches into a setback, it may be expanded vertically if the addition otherwise meets this Code.
+    g. A nonconforming component may be enlarged within the district's setbacks and its assigned component type.
+    h. A nonconforming shopfront may be extended along a frontage only if the primary entrance, door and window, and building type standards are met.
+3. **Moving.** A nonconforming building may not be moved, in whole or in part, unless it conforms to the standards of the district it is moved to.
+4. **Vacant Buildings.** In D5, D6, and every special district, a Vacant Building must meet the standards for primary entrances and shopfronts, and its lighting must meet this Code, before any new permit or approval is issued for it.
+
+### h. USES
+
+1. **Expansion.** A nonconforming use may be expanded in floor area within a permitted building.
+2. **Discontinuance.** A nonconforming use discontinued for any reason for 12 consecutive months may not resume, and any later use must conform. The Planning Board may extend the period once, by up to one year, for Good Cause.
+3. **Homes.** Item 2 does not bar resuming a nonconforming residential use of a building designed for residential use, at no more than its lawful number of dwelling units, if the building was lived in or maintained at some time in the preceding three years. A building is maintained only if, throughout the vacancy:
+    a. its roof, exterior walls, windows, and doors were weathertight, intact and closed to the weather;
+    b. no order condemning it as unsafe or uninhabitable was in effect; and
+    c. its heating, plumbing, and electrical systems were kept in service or professionally winterized, so that they can be returned to service without replacement.
+4. **After a loss.** The period in item 2 does not run while a right to restore the building under Subsection d.4 lasts, and it restarts when the restored building can be occupied.
+
+### i. SITE FEATURES
+
+1. Parking areas, fences, walls, and lighting follow Subsection d.
+2. New or modified entrance drives serving a nonconforming parking area must meet this Code.
+3. When nonconforming lighting is repaired, any change of bulb or lighting intensity must meet this Code, and a replaced lighting fixture must meet this Code, whatever the cause of the loss.
+
+### j. THOROUGHFARES
+
+1. **Continuation.** A Thoroughfare classified under Article 3 Section 5 that does not meet one or more standards of its assigned Type may continue in its existing condition. General maintenance, including patching, resealing, restriping, shoulder reshaping, and culvert replacement, is repair and maintenance under Subsection d.1.
+2. **Small access ways.** An access way that served three or four dwelling units on the effective date of Article 3, and so exceeds the Driveway threshold of Article 3 Section 7.C without meeting its assigned Type, is a nonconforming Thoroughfare. It may continue in its existing condition, and improvement is required only upon substantial reconstruction or an increase in the number of dwelling units it serves (Article 3 Section 7.F.1).
+3. **Substantial reconstruction.** Substantial reconstruction is Voluntary Demolition of a Thoroughfare. It must meet the standards of the assigned Type unless a Special Permit under Subsection d.6 is obtained first, except that:
+    a. where the existing right-of-way prevents a Type standard from being met without taking more land, the Permitting Authority may modify that standard only as far as needed to fit the existing right-of-way;
+    b. the Code Enforcement Officer or Planning Board may require a 20 ft wide easement at the end of a dead-end road, in line with the road, for pedestrian traffic or utilities; and
+    c. the Permitting Authority may require a 50 ft wide easement at the end of a dead-end road, in line with the road, for its continuation.
+4. **Meaning of substantial reconstruction.** Improvements to a previously constructed Thoroughfare beyond general maintenance, including extending its length or width; ripping up and replacing sub-surface road materials for a length or section; adding sidewalks or wholly rebuilding existing ones; or changing from one permanent surface to another, such as dirt to asphalt, asphalt to concrete, or asphalt to dirt.
+5. **Reclassification.** Where a nonconforming Thoroughfare cannot reasonably be brought into conformity with its assigned Type, a reclassification petition may be filed under Article 3 Section 5.E.
+6. **Acceptance as a Town Way.** A Private Road that does not meet the construction standards of Article 3 Section 11 for its assigned Type may not be accepted as a Town Way until it is reconstructed to meet them, at no cost to the Town, and no road is accepted as a Town Way without a vote to accept it at Annual Town Meeting.
 
 ## 26. CODE ENFORCEMENT OFFICER
 

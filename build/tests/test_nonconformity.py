@@ -212,3 +212,167 @@ def test_determinations_are_delivered_and_registered():                       # 
               "Planning Board", "Board of Selectmen"):
         assert s in e, s
     assert "Article 8.A.6" not in _s25()
+
+
+# --- Task 3: Section 25 by type, the worksheet and the chart -------------------
+
+import json
+import math
+import sys
+
+sys.path.insert(0, str(REPO / "build"))
+import typst_tables  # noqa: E402
+
+GLANCE_ROWS = ["Lot", "Building (dimensions)", "Building (form)", "Use", "Site features",
+               "Thoroughfares"]
+GLANCE_COLS = ["Repair & maintain", "Change toward conformity", "Expand", "Involuntary loss",
+               "Voluntary demolition", "Stops or unused"]
+
+
+def reduced_setback(required_dim: float, actual_dim: float, required_setback: float,
+                    floor: float) -> float:
+    """Spec §7.4, stated independently of the Code's own table: the shortfall,
+    the proportional reduction rounded UP to the next half foot, the floor,
+    and the cap (step 7 never exceeds step 4)."""
+    shortfall = (required_dim - actual_dim) / required_dim
+    reduced = math.ceil(round(required_setback * (1 - shortfall) * 2, 9)) / 2
+    return min(required_setback, max(floor, reduced))
+
+
+def _district(name_prefix: str) -> dict:
+    data = json.loads((SRC / "article-02-data.json").read_text(encoding="utf-8"))
+    (d,) = [x for x in data if f"{x['code']} {x['name']}".startswith(name_prefix)]
+    return d
+
+
+def _lv(district: dict, block_title: str, label: str) -> float:
+    (blk,) = [b for b in district["left"] if b["title"] == block_title]
+    (val,) = [v for k, v in blk["body"] if k == label]
+    return float(re.match(r"([\d,]+) ft min", val).group(1).replace(",", ""))
+
+
+def test_reduced_setback_never_exceeds_the_requirement():
+    assert reduced_setback(50, 40, 0, 5) == 0
+
+
+def test_rounding_is_up_to_the_half_foot():
+    assert reduced_setback(50, 40, 8, 4) == 6.5
+
+
+def test_floor_applies():
+    assert reduced_setback(100, 20, 10, 5) == 5
+    assert reduced_setback(100, 20, 10, 4) == 4
+
+
+def test_worked_examples_match_the_district_tables():
+    d4 = _district("D4 ")
+    d4_side = reduced_setback(_lv(d4, "LOT DIMENSIONS", "Width"), 40,
+                              _lv(d4, "ACCESSORY BUILDING PLACEMENT", "Side Setback"), 4)
+    rh = _district("SD RURAL HIGHWAY")
+    rh_front = reduced_setback(_lv(rh, "LOT DIMENSIONS", "Width"), 300,
+                               _lv(rh, "PRIMARY BUILDING PLACEMENT", "Primary Front Setback"), 5)
+    assert (d4_side, rh_front) == (6.5, 60)
+    f = _sub("f")
+    assert "6.5 ft" in f and "60 ft" in f
+
+
+def test_worksheet_has_seven_steps_and_the_cap():
+    f = _s25().split("### f. ", 1)[1].split("\n### g. ", 1)[0]
+    assert "TABLE 8.3 REDUCED SETBACKS ON A NONCONFORMING LOT" in f
+    table = f.split("TABLE 8.3", 1)[1]
+    steps = re.findall(r"^\| ([1-7]) \|", table, flags=re.M)
+    assert steps == list("1234567")
+    flat = _flat(table)
+    for s in ("5 ft", "4 ft", "next half foot", "never more than"):
+        assert s in flat, s
+
+
+def test_reduction_covers_additional_structures_and_attached_components():     # N31
+    f = _sub("f")
+    for s in ("Additional Structure", "4 ft", "attached", "three Additional Structures",
+              "Article 7 Section 3.g.5", "3.g.6"):
+        assert s in f, s
+
+
+def test_maximum_setbacks_do_not_change():                                    # N14
+    assert "Maximum setbacks are not reduced" in _sub("f")
+
+
+def test_lots_no_merger_and_adu():                                             # N10
+    f = _sub("f")
+    assert "does not merge" in f
+    assert ("An accessory dwelling unit must be allowed on a lot that does not conform to the "
+            "municipal zoning ordinance if the accessory dwelling unit does not further increase "
+            "the nonconformity") in f
+    assert "30-A M.R.S. §4364-B" in f and "12 M.R.S. §§4807-A" in f
+
+
+def test_buildings_deemed_conforming_as_to_form():                            # N9
+    g = _sub("g")
+    assert "deemed conforming as to form" in g
+    assert "dimensional nonconformities" in g and "remain nonconforming" in g
+
+
+def test_vacant_building_rule():                                              # N20
+    g = _sub("g")
+    assert "Vacant Building" in g and "D5, D6" in g
+    assert "abandon" not in _s25().lower()
+
+
+def test_uses_discontinuance_and_carve_out():                                 # N11, N12, N30
+    h = _sub("h")
+    for s in ("discontinued", "12 consecutive months", "one year", "Good Cause",
+              "preceding three years", "weathertight", "condemn", "winteriz", "can be occupied"):
+        assert s in h, s
+
+
+def test_lighting_fixture_always_meets_code():                                # N26
+    i = _sub("i")
+    assert "lighting fixture" in i and "must meet this Code" in i
+
+
+def test_thoroughfares_carry_reclassification_and_acceptance():               # N22
+    j = _sub("j")
+    for s in ("Article 3 Section 5.E", "Town Way", "Annual Town Meeting",
+              "three or four dwelling units", "Special Permit"):
+        assert s in j, s
+
+
+def _glance_block() -> str:
+    m = re.search(r"```\{=typst\}\n(?:(?!```).)*?TABLE 8\.2 NONCONFORMITY AT A GLANCE.*?\n```",
+                  _s25(), flags=re.S)
+    assert m, "TABLE 8.2 is not a raw-Typst block"
+    return m.group(0)
+
+
+def test_the_glance_table_is_a_full_page_float():
+    block = _glance_block()
+    assert 'scope: "parent"' in block and "float: true" in block
+    assert typst_tables.to_markdown(block) is not None     # the .md edition gets a real table
+
+
+def _item_exists(letter: str, item: str, sub: str | None) -> bool:
+    m = re.search(rf"^### {letter}\. .*?(?=^### [a-z]\. |\Z)", _s25(), flags=re.M | re.S)
+    if not m:
+        return False
+    it = re.search(rf"^{item}\. .*?(?=^\d+\. |\Z)", m.group(0), flags=re.M | re.S)
+    if not it:
+        return False
+    return sub is None or re.search(rf"^    {sub}\. ", it.group(0), flags=re.M) is not None
+
+
+def test_every_glance_cell_points_to_an_item_that_exists():
+    md = typst_tables.to_markdown(_glance_block())
+    rows = [[c.strip() for c in ln.strip("|").split(" | ")] for ln in md.split("\n")
+            if ln.startswith("| ") and ":---" not in ln]
+    header, body = rows[0], rows[1:]
+    assert header[0].startswith("CEO: by right") and header[1:] == GLANCE_COLS
+    assert [r[0].strip("*") for r in body] == GLANCE_ROWS
+    for r in body:
+        for col, cell in zip(GLANCE_COLS, r[1:]):
+            if cell == "—":
+                continue
+            ptrs = re.findall(r"\b([c-j])\.(\d+)(?:\.([a-f]))?\b", cell)
+            assert ptrs, f"{r[0]} / {col}: no pointer in {cell!r}"
+            for letter, item, sub in ptrs:
+                assert _item_exists(letter, item, sub or None), f"{r[0]} / {col}: {letter}.{item}"
