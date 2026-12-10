@@ -13,7 +13,9 @@ instructions. Update it when an item opens or closes; move closed items to `HIST
 - **Next major amendments, in this order** (Ben, 2026-10-26; order swapped 2026-12-09):
   **Nonconformity** — cut as **v1.3-draft** and merged on 2026-12-09 (PR #30, merge `a185911`;
   tag `v1.3-draft` on `c74fc69`; spec `specs/2026-12-08-nonconformity-design.md`, N1–N40;
-  whole-branch review done and its fixes in). Still open: counsel's questions (spec §9: cite-check, 30-A
+  whole-branch review done and its fixes in); revised as **v1.3.1-draft**, compared against
+  v1.2-draft, and merged on 2026-12-10 (PR #31, merge `bbbe9e9`; tag `v1.3.1-draft` on `e25d0be`).
+  The Board has not yet reviewed either draft. Still open: counsel's questions (spec §9: cite-check, 30-A
   §4353(4-C) for by-right reduced setbacks, 12 M.R.S. §§4807-A–D, the current §4364-B, owner
   negligence as involuntary loss, the Art 8 §19.d.4.f shoreland bar); and **Town Meeting
   separability** — v1.3-draft renumbers sections Right to Farm cites (Nuisance §1.h→1.g, lighting

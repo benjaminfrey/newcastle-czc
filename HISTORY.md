@@ -111,8 +111,8 @@ instructions; open items are listed in `OPEN_ITEMS.md`.
 
 ## Status log as of 2026-10-12
 
-- **✅ v1.3.1-draft CUT (2026-12-10) — Nonconformity, revised** (branch `nonconformity-revisions`;
-  `--old-ver=v1.2-draft` under the new incremental-draft rule, so redlines and Summary cover the
+- **✅ v1.3.1-draft CUT (2026-12-10) — Nonconformity, revised** (PR #31, merge `bbbe9e9`; tag
+  `v1.3.1-draft` on `e25d0be`; `--old-ver=v1.2-draft` under the new incremental-draft rule, so redlines and Summary cover the
   whole amendment). Table 8.2 becomes a drawn decision chart; Table 8.3 leaves the Code: h.3 states
   the reduction and names the Nonconformity Setback Worksheet, a Town form in `forms/` (blank and
   example). Ben's §25 and Article 9 revisions; k.1 yields to k.3 on lighting; the chart gives both
