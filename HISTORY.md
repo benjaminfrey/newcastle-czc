@@ -111,6 +111,15 @@ instructions; open items are listed in `OPEN_ITEMS.md`.
 
 ## Status log as of 2026-10-12
 
+- **✅ v1.3.1-draft CUT (2026-12-10) — Nonconformity, revised** (branch `nonconformity-revisions`;
+  `--old-ver=v1.2-draft` under the new incremental-draft rule, so redlines and Summary cover the
+  whole amendment). Table 8.2 becomes a drawn decision chart; Table 8.3 leaves the Code: h.3 states
+  the reduction and names the Nonconformity Setback Worksheet, a Town form in `forms/` (blank and
+  example). Ben's §25 and Article 9 revisions; k.1 yields to k.3 on lighting; the chart gives both
+  halves of f.2; b.5's notwithstanding clause restored; the Board's three setback questions
+  answered (no depth in h.2; shortfall by width or frontage only; the Frontage Zone Setback is
+  reduced). Substantive: Articles 1–9. 118 pp integrated Code, 124 pp redline. Suite 849/849.
+  Open: counsel on half-foot rounding.
 - **✅ v1.3-draft CUT (2026-12-09) — Nonconformity** (PR #30, merge `a185911`; tag `v1.3-draft`
   on `c74fc69`; spec `specs/2026-12-08-nonconformity-design.md`, decisions N1–N40;
   plan `plans/2026-12-09-nonconformity.md`). Every non-shoreland nonconformity rule moves into the
