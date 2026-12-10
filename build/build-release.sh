@@ -30,8 +30,11 @@
 #   6. build every planned artifact INTO STAGING, names taken from the plan:
 #      integrated, integrated redline (pdf+md), each standalone, each standalone
 #      redline, the Use Table Changes memo (md+pdf), the Summary skeleton
-#   7. release_gate.py plan staging -- refuses a missing, empty, unplanned or
-#      mis-paginated file, so a leaf that exits 0 having written nothing is caught
+#   7. release_layout.py arranges staging into its folders (Ben, 2026-12-10):
+#      markdown/, pdf/, records/, with the Summary and the Use Table Changes memo
+#      at the top; then release_gate.py plan staging -- refuses a missing, empty,
+#      unplanned, misplaced or mis-paginated file, so a leaf that exits 0 having
+#      written nothing is caught
 #   8. move into place; pdf_recap (exits 1 on an unreadable or empty PDF); "Release <v>: N file(s) -> <dir>"
 #
 # Test seams (default: the real scripts; a test seam only, like ADOPTION_MAP):
@@ -286,14 +289,19 @@ else
     || refuse "summary_skeleton.py refused."
 fi
 
-# --- 7. gate ---------------------------------------------------------------------------
+# --- 7. arrange, then gate -------------------------------------------------------------
+python3 "$BUILD/release_layout.py" arrange "$PLAN" "$STAGING" >&2 \
+  || refuse "could not arrange the release into its folders."
+PLAN="$STAGING/records/release-plan.json"
 python3 "$BUILD/release_gate.py" "$PLAN" "$STAGING" >&2 \
   || refuse "the release gate refused; nothing was released."
 
 # --- 8. place ---------------------------------------------------------------------------
 # mktemp/mkstemp made staging 0700 and its files 0600; a release is read by others.
 chmod 755 "$STAGING" || refuse "could not set permissions on staging."
-find "$STAGING" -mindepth 1 -maxdepth 1 -type f -exec chmod 644 {} + \
+find "$STAGING" -mindepth 1 -type d -exec chmod 755 {} + \
+  || refuse "could not set permissions on staged folders."
+find "$STAGING" -mindepth 1 -type f -exec chmod 644 {} + \
   || refuse "could not set permissions on staged files."
 if [ -d "$RELEASE_DIR" ]; then
   # Existing (Summary-only or empty) release dir: move in everything but the Summary
@@ -314,11 +322,11 @@ else
   STAGING=""
 fi
 
-COUNT=$(find "$RELEASE_DIR" -mindepth 1 -maxdepth 1 ! -name '.*' | wc -l | tr -d ' ')
+COUNT=$(find "$RELEASE_DIR" -mindepth 1 -type f ! -name '.*' | wc -l | tr -d ' ')
 RECAP=()
 while IFS= read -r p; do
   [ -n "$p" ] || continue
   RECAP+=("$(basename "$p")=$p")
-done < <(find "$RELEASE_DIR" -mindepth 1 -maxdepth 1 -name '*.pdf' | sort)
+done < <(find "$RELEASE_DIR" -mindepth 1 -type f -name '*.pdf' | sort)
 [ "${#RECAP[@]}" -eq 0 ] || python3 "$BUILD/pdf_recap.py" "${RECAP[@]}" >&2
 echo "Release $VERSION: $COUNT file(s) -> $RELEASE_DIR"

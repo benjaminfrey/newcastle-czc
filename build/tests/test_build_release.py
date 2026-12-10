@@ -43,11 +43,21 @@ def drive(args, tree, env_extra=None, version=VER, date=DATE, old="v1.0", unset=
 
 
 def listing(d):
-    return sorted(p.name for p in d.iterdir())
+    """Every file's name, at the top or in a layout folder (Ben, 2026-12-10)."""
+    return sorted(p.name for p in d.rglob("*") if p.is_file())
+
+
+def path(release_dir, name):
+    """Where a released file lives: the top, markdown/, pdf/ or records/."""
+    for sub in ("", "markdown", "pdf", "records"):
+        p = release_dir / sub / name if sub else release_dir / name
+        if p.exists():
+            return p
+    raise FileNotFoundError(f"{name} not in {release_dir}")
 
 
 def plan_files(release_dir, *kinds):
-    plan = json.loads((release_dir / "release-plan.json").read_text())
+    plan = json.loads(path(release_dir, "release-plan.json").read_text())
     return sorted(f for a in plan["artifacts"] if a["kind"] in kinds for f in a["files"])
 
 
@@ -150,7 +160,7 @@ def test_c_district_data_edit_ships_article_2_and_the_use_table_memo(c):
     assert sorted(n for n in extra if n not in a2) == [
         f"Use Table Changes {VER}.md", f"Use Table Changes {VER}.pdf"]
     redline_md = next(n for n in a2 if "Redline" in n and n.endswith(".md"))
-    assert "the thirteen district pages" in (rel / redline_md).read_text()
+    assert "the thirteen district pages" in path(rel, redline_md).read_text()
 
 
 def test_d_layout_unit_edit_without_a_reason_is_refused_and_leaves_nothing(tmp_path):
@@ -198,7 +208,7 @@ def copy_stubs(tmp_path, src_rel, skip=(), sub="stubs"):
     s = str(src_rel)
 
     def cp_each(names, dest):
-        return "".join(f'cp "{s}/{n}" "{dest}"\n' for n in names)
+        return "".join(f'cp "{path(src_rel, n)}" "{dest}"\n' for n in names)
 
     integ = [n for n in plan_files(src_rel, "integrated")]
     rl = plan_files(src_rel, "integrated-redline")
@@ -207,7 +217,7 @@ def copy_stubs(tmp_path, src_rel, skip=(), sub="stubs"):
     env = {}
     env["CZC_LEAF_FULL"] = str(write_stub(d / "full.sh", cp_each(integ, '$OUT_DIR/')))
     env["CZC_LEAF_REDLINE_FULL"] = str(write_stub(
-        d / "rfull.sh", f'cp "{s}/{rl_pdf}" "$REDLINE_OUT"\ncp "{s}/{rl_md}" "$REDLINE_MD_OUT"\n'))
+        d / "rfull.sh", f'cp "{path(src_rel, rl_pdf)}" "$REDLINE_OUT"\ncp "{path(src_rel, rl_md)}" "$REDLINE_MD_OUT"\n'))
     sa = plan_files(src_rel, "standalone")
     env["CZC_LEAF_STANDALONE"] = str(write_stub(d / "sa.sh", cp_each(sa, '$OUT_DIR/')))
     sr = plan_files(src_rel, "standalone-redline")
@@ -396,18 +406,18 @@ def test_meeting_release_passes_the_gate_and_never_claims_adoption(meeting):
     r, rel, _ = meeting
     assert r.returncode == 0, r.stderr[-3000:]
     names = listing(rel)
-    plan = json.loads((rel / "release-plan.json").read_text())
+    plan = json.loads(path(rel, "release-plan.json").read_text())
     assert plan["mode"] == "meeting" and plan["event_date"] == EVENT
     assert sorted(n for n in names) == sorted(f for a in plan["artifacts"] for f in a["files"])
     assert any("Standalone Town Meeting Edition" in n for n in names)
     for n in names:
         assert "Adopted" not in n and "Draft" not in n, n
         if n.endswith(".md"):
-            body = (rel / n).read_text()
+            body = path(rel, n).read_text()
             assert "Adopted v9.0" not in body and "ADOPTED" not in body.replace("NOT YET ADOPTED", ""), n
     edition = next(n for n in names if n.startswith("Newcastle CZC (Town Meeting Edition")
                    and n.endswith(".pdf") and "Redline" not in n)
-    cover = " ".join(pymupdf.open(rel / edition)[0].get_text().split())
+    cover = " ".join(pymupdf.open(path(rel, edition))[0].get_text().split())
     assert "TOWN MEETING EDITION \u2014 NOT YET ADOPTED" in cover, cover
     summary = (rel / f"Summary of Changes {MEETING_VER}.md").read_text()
     assert f"**For adoption at Town Meeting, {EVENT}.**" in summary
@@ -488,7 +498,34 @@ def test_an_existing_release_dir_with_a_hidden_file_is_refused_untouched(tmp_pat
 def test_placed_release_is_world_readable(a):
     _, rel, _, _ = a
     assert (rel.stat().st_mode & 0o777) == 0o755
-    assert {(p.stat().st_mode & 0o777) for p in rel.iterdir()} == {0o644}
+    files = [p for p in rel.rglob("*") if p.is_file()]
+    dirs = [p for p in rel.rglob("*") if p.is_dir()]
+    assert {(p.stat().st_mode & 0o777) for p in files} == {0o644}
+    assert dirs and {(p.stat().st_mode & 0o777) for p in dirs} == {0o755}
+
+
+def test_a_release_is_laid_out_in_folders(a):
+    """Ben, 2026-12-10: Markdown in markdown/, PDFs in pdf/, records in records/;
+    the Summary at the top."""
+    _, rel, _, _ = a
+    assert sorted(p.name for p in rel.iterdir()) == sorted(
+        [f"Summary of Changes {VER}.md", "markdown", "pdf", "records"])
+    assert all(p.suffix == ".md" for p in (rel / "markdown").iterdir())
+    assert all(p.suffix == ".pdf" for p in (rel / "pdf").iterdir())
+    assert sorted(p.name for p in (rel / "records").iterdir()) == ["release-plan.json", "ships.json"]
+
+
+def test_a_kept_summary_sits_beside_the_folders(a, tmp_path):
+    _, a_rel, _, _ = a
+    tree = fx.copy_full_source(tmp_path / "src")
+    rel = tmp_path / "rel"
+    rel.mkdir()
+    (rel / f"Summary of Changes {VER}.md").write_text("Hand written.\n")
+    r = drive(["--out-dir", str(rel)], tree, env_extra=copy_stubs(tmp_path, a_rel))
+    assert r.returncode == 0, r.stderr[-2000:]
+    assert (rel / f"Summary of Changes {VER}.md").read_text() == "Hand written.\n"
+    assert {"markdown", "pdf", "records"} <= {p.name for p in rel.iterdir()}
+    assert not [p for p in tmp_path.iterdir() if p.name.startswith(".staging-")]
 
 
 @pytest.mark.parametrize("var", ["OUT_DIR", "OUT_NAME_OVERRIDE", "STANDALONE_FRONT_NOTE",
