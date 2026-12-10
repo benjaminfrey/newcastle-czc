@@ -67,3 +67,6 @@ portal/web/node_modules/
 portal/web/dist/
 portal/web/public/basemap/
 portal/deploy/.env
+
+# Town forms outside the Code (build/build-form.sh); built on demand
+forms/*.pdf
