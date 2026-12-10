@@ -324,3 +324,14 @@ def test_the_md_legend_carries_the_notes_second_sentence():
     legend = md.split("**Use table legend**", 1)[1].split("\n### ", 1)[0]
     assert ('- Uses marked "No Permit Required" require no permit but must meet the '
             'standards of Article 7 Section 3.') in legend
+
+
+def test_a_drawn_chart_prints_its_outline_not_a_pointer(tmp_path):
+    """Article 8's TABLE 8.2 is a drawn decision chart: the .md edition prints
+    its text outline, not the 'shown in the PDF edition' pointer. (The chart is
+    newer than v1.0, so this reads the working tree's source.)"""
+    tree = Path(shutil.copytree(REPO / "source", tmp_path / "source"))
+    out = md(tree, 8)
+    assert "**TABLE 8.2 NONCONFORMITY AT A GLANCE**" in out
+    assert "TABLE 8.2 NONCONFORMITY AT A GLANCE — shown in the PDF edition" not in out
+    assert "// md:" not in out and "#place(" not in out

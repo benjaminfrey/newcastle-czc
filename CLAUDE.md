@@ -33,6 +33,12 @@ Ben has asked for each of these; most exist because a mistake here is public or 
    by renumbering or cross-reference updates are named in the Summary of Changes instead.
    Adoption releases ship the frozen packet, plus a Use Table Changes memo when district tables
    moved. Standalones are extracts and do not govern.
+   **Version numbers:** major.minor.incremental. A major (`v2.0`) is an adoption; a minor
+   (`v1.3-draft`) carries a new amendment; an incremental (`v1.3.1-draft`) revises that minor's
+   amendment. An incremental draft is compared against the **previous minor** (`--old-ver=v1.2-draft`
+   for every `v1.3.x`), so its redlines and its Summary of Changes cover the whole minor line, not
+   one round (Ben, 2026-12-10: most informative for a Board that may not have seen the earlier
+   increments). Its Summary opens with what changed since the last draft in that line.
 4. **Match the baseline CZC's formatting and typography** — measured in `style/style-analysis.md`.
 5. **Nothing may claim adoption before the vote.** See the version-state gotcha below.
 6. **Never guess a legal value** (a statute, a use status, a standard). Write it down as an open
@@ -51,6 +57,8 @@ Ben has asked for each of these; most exist because a mistake here is public or 
   permit-review app in `build/permit-review/`.
 - `releases/<version>/` — shipped deliverables. Release PDFs are gitignored (rebuild from tags).
 - `memos/` — justification and analysis memos, rendered with `build/build-memo.sh`.
+- `forms/` — Town forms outside the Code (the Nonconformity Setback Worksheet), built by
+  `build/build-form.sh`; not release deliverables, PDFs gitignored.
 - `plans/` — implementation plans; `build/ADOPTION-SPEC.md` — the adoption design (authoritative).
 - `docs/` — the baseline (see rule 2).
 

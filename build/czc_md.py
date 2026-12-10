@@ -174,6 +174,8 @@ def _walk_body(body: str, entry: dict, units: list) -> tuple[str, set]:
             if info == "{=typst}":
                 block = "\n".join(block_lines)
                 table = typst_tables.to_markdown(block) if j < len(lines) else None
+                if table is None and j < len(lines):
+                    table = typst_tables.md_outline(block)     # a drawn chart's text
                 if table is None:
                     cap = structure_text.block_caption(block)
                     out.append(f"*[{cap} — shown in the PDF edition; "

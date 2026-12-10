@@ -392,6 +392,36 @@ def _marked(o: list[str], n: list[str]) -> int:
 marked_lines = _marked
 
 
+_FENCE = re.compile(r"^[ \t]*(`{3,}|~{3,})")
+
+
+def _mask_fenced(lines: list[str]) -> list[str]:
+    """Each fenced block (a raw-Typst table or chart, code) as ONE content-hashed
+    line -- the rule build/redline-text.py mask_blocks() renders by, so a changed
+    block counts as one marked item, as the packet shows it, not as its source
+    lines (a drawn chart is hundreds of lines of Typst a reader never sees)."""
+    import hashlib
+
+    out, i, n = [], 0, len(lines)
+    while i < n:
+        m = _FENCE.match(lines[i])
+        if not m:
+            out.append(lines[i])
+            i += 1
+            continue
+        ch, k = m.group(1)[0], len(m.group(1))
+        close = re.compile(r"^[ \t]*" + re.escape(ch) + "{" + str(k) + r",}[ \t]*$")
+        block = [lines[i]]
+        i += 1
+        while i < n:
+            block.append(lines[i])
+            i += 1
+            if close.match(block[-1]):
+                break
+        out.append("\ue000BLOCK " + hashlib.sha1("\n".join(block).encode("utf-8")).hexdigest())
+    return out
+
+
 def changed_line_count(old: str, new: str, *, amap, smap=None) -> int:
     """How many lines the redline will MARK for this article pair.
 
@@ -412,8 +442,8 @@ def changed_line_count(old: str, new: str, *, amap, smap=None) -> int:
     build/tests/test_normalize_for_diff.py for the test that pins the
     agreement.
     """
-    o = normalize_old_side(old, amap=amap, smap=smap).splitlines()
-    n = new.splitlines()
+    o = _mask_fenced(normalize_old_side(old, amap=amap, smap=smap).splitlines())
+    n = _mask_fenced(new.splitlines())
     return _marked(o, n)
 
 
