@@ -275,20 +275,28 @@ def test_worked_examples_match_the_district_tables():
     rh_front = reduced_setback(_lv(rh, "LOT DIMENSIONS", "Width"), 300,
                                _lv(rh, "PRIMARY BUILDING PLACEMENT", "Primary Front Setback"), 5)
     assert rh_front == 60
-    assert "200 ft × 30% = 60 ft" in _sub("h")
     # Ben, 2026-12-09 (round 2): Table 8.3 carries no example data.
     assert "D4 garage" not in _sub("h") and "6.5 ft" not in _sub("h")
 
-def test_worksheet_has_seven_steps_and_the_cap():
-    f = _s25().split("### h. ", 1)[1].split("\n### i. ", 1)[0]
-    assert "TABLE 8.3 REDUCED SETBACKS ON A NONCONFORMING LOT" in f
-    table = f.split("TABLE 8.3", 1)[1]
-    steps = re.findall(r"^\| ([1-7]) \|", table, flags=re.M)
-    assert steps == list("1234567")
-    flat = _flat(table)
-    for s in ("5 ft", "4 ft", "next half foot", "never more than"):
-        assert s in flat, s
+def test_h3_states_the_reduction_in_its_own_words():
+    """Ben, 2026-12-10: the worksheet leaves the Code, so h.3 states the rule
+    itself -- shortfall, rounding, floor, cap -- and names the worksheet."""
+    h = _flat(_sub("h"))
+    for s in ("reduced by right in proportion to how far the lot falls short",
+              "as a share of the requirement; if more than one falls short, the largest is used",
+              "multiplied by 100% minus the shortfall and rounded up to the next half foot",
+              "The reduced setback is the larger of that figure and the floor in item 4.a, but never more than the required setback",
+              "Maximum setbacks are not reduced",
+              "records the calculation on the Nonconformity Setback Worksheet and files it with the Zoning Permit"):
+        assert s in h, s
 
+
+def test_table_8_3_is_gone_and_h_has_no_example():
+    """Ben, 2026-12-10: no Table 8.3, and no example in the Code."""
+    a8 = _article(8)
+    assert "TABLE 8.3" not in a8 and "Table 8.3" not in a8
+    h = _flat(_sub("h"))
+    assert "For example" not in h and "× 30%" not in h and "SD-Rural Highway" not in h
 
 def test_reduction_covers_additional_structures_and_attached_components():     # N31
     f = _sub("h")
@@ -298,7 +306,7 @@ def test_reduction_covers_additional_structures_and_attached_components():     #
 
 
 def test_maximum_setbacks_do_not_change():                                    # N14
-    assert "Maximum setbacks may not be reduced." in _sub("h")
+    assert "d. Maximum setbacks are not reduced." in _flat(_sub("h"))
 
 def test_lots_no_merger_and_adu():                                             # N10
     """Ben, 2026-12-09 (round 2): h.1 drops the merger sentence; the ADU rule
@@ -696,8 +704,7 @@ def test_moving_covers_part_of_a_building():
 
 
 def test_which_parts_of_the_tables_govern():
-    """Ben, 2026-12-09 (round 2): one plain sentence; Table 8.3 has no example
-    column, so its steps govern as any table does (Article 1 Section 2.c.2)."""
+    """Ben, 2026-12-09 (round 2): one plain sentence on the summaries."""
     b = _flat(_sub("b"))
     assert "Table 8.2 and the figure in Subsection c summarize this Section. Where they differ from its text, the text governs." in b
     assert "notwithstanding" not in b.lower()
@@ -707,15 +714,6 @@ def test_article_7_building_groups_typo_is_fixed():
     a7 = _article(7)
     assert "Atricle" not in a7
     assert "Building Groups are defined in Article 5 Section 17 Building Groups." in a7
-
-
-def test_table_8_3_states_the_rules_the_helper_computes():
-    """Review minor: tie reduced_setback()'s rounding, floors and cap to the
-    Code's own words in Table 8.3, so the helper tests exercise the text."""
-    table = _flat(_sub("h")).split("TABLE 8.3", 1)[1]
-    assert "rounded up to the next half foot" in table
-    assert "Floor: 5 ft primary; 4 ft accessory or Additional Structure" in table
-    assert "never more than 4" in table
 
 
 # --- Formatting to the 2020 Code's pattern (Ben, 2026-12-09) ----------------
@@ -767,11 +765,11 @@ def test_round_two_clarity():
 def test_the_chart_states_its_exceptions_in_the_texts_words():
     """Design critique (2026-12-09): each note on the chart matches the rule it
     summarizes -- maintained as j.3 defines it, the Board's one extension (j.2),
-    Table 8.3 only on a lot this Code made too small (h.3), and a Special
+    reduced setbacks only on a lot this Code made too small (h.3), and a Special
     Permit the Board must grant, on placement only (f.2)."""
     b = _glance_block()
     assert "Except a home lived in or maintained (j.3) in the last 3 years. The Board may extend once (j.2)." in b
-    assert "On a lot this Code made too small, setbacks shrink by Table 8.3 (h.3)." in b
+    assert "On a lot this Code made too small, setbacks shrink by h.3." in b
     assert "The Board must grant it, reviewing placement only." in b
     assert "Figure 8.3" not in b and "kept up" not in b
     assert "The Planning Board may extend the period once" in _flat(_sub("j"))

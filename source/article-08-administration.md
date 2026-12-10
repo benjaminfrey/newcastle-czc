@@ -942,7 +942,7 @@ TABLE 8.1 NOTICES & PUBLIC HEARINGS
 // md:
 // md: **Change it**: add, alter, or rearrange:
 // md:
-// md: - **Improve** or **expand** a building or use, add an accessory dwelling unit, add land, or build on a small lot. Go ahead, by right: If it meets this Code. (d.3–d.5, h.2–h.3, i.2, j.1) On a lot this Code made too small, setbacks shrink by Table 8.3 (h.3).
+// md: - **Improve** or **expand** a building or use, add an accessory dwelling unit, add land, or build on a small lot. Go ahead, by right: If it meets this Code. (d.3–d.5, h.2–h.3, i.2, j.1) On a lot this Code made too small, setbacks shrink by h.3.
 // md: - **Split** a lot into more lots. Not allowed: A nonconforming lot may not be divided. (h.1)
 // md: - **Move** a building. Build to the Code: Only to a place where it conforms. (i.3)
 // md:
@@ -1016,7 +1016,7 @@ TABLE 8.1 NOTICES & PUBLIC HEARINGS
       (title: "Change it", sub: "add, alter, or rearrange", rows: (
         (act: [*Improve* or *expand* a building or use, add an accessory dwelling unit, add land, or build on a small lot],
          out: o("right", [If it meets this Code.], "d.3–d.5, h.2–h.3, i.2, j.1",
-                note: [On a lot this Code made too small, setbacks shrink by Table 8.3 (h.3).])),
+                note: [On a lot this Code made too small, setbacks shrink by h.3.])),
         (act: [*Split* a lot into more lots],
          out: o("no", [A nonconforming lot may not be divided.], "h.1")),
         (act: [*Move* a building],
@@ -1338,24 +1338,18 @@ TABLE 8.1 NOTICES & PUBLIC HEARINGS
 
 1. A Nonconforming Lot may be built on as this Code allows, but may not be further divided. Where 12 M.R.S. §§4807-A through 4807-D require lots to be combined, that law governs.
 2. Land may be added to a Nonconforming Lot, or a lot line between it and an abutting lot adjusted, if neither lot becomes more nonconforming in width, depth, frontage, or area, and no building on either lot becomes more nonconforming in its setbacks.
-3. On a lot made nonconforming by this Code or an amendment to it, the minimum front, secondary front, side, and rear setbacks are reduced by right using Table 8.3, which the Code Enforcement Officer files with the Zoning Permit. Maximum setbacks may not be reduced. For example, in SD-Rural Highway (lot width 1000 ft; front setback 200 ft), a lot 300 ft wide is 70% short of the required width, so its front setback is reduced to 200 ft × 30% = 60 ft.
+3. On a lot made nonconforming by this Code or an amendment to it, the minimum front, secondary front, side, and rear setbacks are reduced by right in proportion to how far the lot falls short:
+    a. The shortfall is how far the lot falls short of the required lot width, frontage, or area, as a share of the requirement; if more than one falls short, the largest is used.
+    b. Each required minimum setback is multiplied by 100% minus the shortfall and rounded up to the next half foot.
+    c. The reduced setback is the larger of that figure and the floor in item 4.a, but never more than the required setback.
+    d. Maximum setbacks are not reduced.
+    e. The Code Enforcement Officer records the calculation on the Nonconformity Setback Worksheet and files it with the Zoning Permit.
 4. Setbacks reduced under item 3 apply to the buildings and structures on the lot as follows:
     a. A primary building uses the Primary Building Placement setbacks, with a 5 ft floor; an accessory building or Additional Structure uses the Accessory Building Placement setbacks, with a 4 ft floor.
     b. No more than three Additional Structures on a lot may stand within the unreduced setback.
     c. A component attached to a building, such as a porch or deck, takes that building's reduced setback. D6 encroachments under Article 6 are unchanged.
     d. Structures under Article 7 Section 3.g.5 and 3.g.6 are neither reduced nor counted toward the three.
 
-TABLE 8.3 REDUCED SETBACKS ON A NONCONFORMING LOT
-
-| Step | Calculation |
-|:--|:-----------------------------|
-| 1 | Required lot width, frontage, or area |
-| 2 | Actual lot width, frontage, or area |
-| 3 | Shortfall = (1 − 2) ÷ 1; the largest, if several |
-| 4 | Required minimum setback for the building and side |
-| 5 | 4 × (100% − 3), rounded up to the next half foot |
-| 6 | Floor: 5 ft primary; 4 ft accessory or Additional Structure |
-| 7 | Setback: the larger of 5 and 6, but never more than 4 |
 
 ### i. BUILDINGS
 
