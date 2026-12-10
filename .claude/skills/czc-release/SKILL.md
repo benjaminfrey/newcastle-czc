@@ -112,7 +112,8 @@ local only). **Nothing here changes the ordinary draft flow** — with no adopti
   `releases/vN.0/` first** (the driver refuses an existing packet). Test seams `CZC_LEAF_RELEASE`
   and `ADOPTION_MAP` are for tests only.
 - **Adopt (after the vote):** `bash build/build-adopted.sh v1.0 "<adoption date>"` →
-  `releases/v1.0-adopted/Newcastle CZC (Adopted v1.0).{pdf,md}`. It renders **from the tag, never
+  `releases/vN.0-adopted/markdown/` and `pdf/` (v1.0's own, built before the folder layout, is
+  flat: `releases/v1.0-adopted/Newcastle CZC (Adopted v1.0).{pdf,md}`). It renders **from the tag, never
   the working tree**, so the adopted document structurally cannot contain anything the voters did
   not see. Three gates: **provenance** (the tag's `source/` **tree** must still match
   `frozen-from.json` — the *tree*, not the commit, so a legitimate re-tag of identical source still

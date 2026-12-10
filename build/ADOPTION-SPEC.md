@@ -207,6 +207,7 @@ the packet from the change determination (`czc_diff.py`, `release_plan.py`) and 
 other `.md` in `markdown/` and `.pdf` in `pdf/`. The adopted edition goes in
 `releases/vN.0-adopted/markdown/` and `pdf/`. `releases/v1.0` and `v1.0-adopted` predate this and
 stay flat.
+
 An Article touched only by renumbering or cross-references ships no standalone; the Summary names it.
 
 **The driver run directly is a proof, not a freeze.** `build-release.sh` in meeting mode has no

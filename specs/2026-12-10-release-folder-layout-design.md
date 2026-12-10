@@ -59,6 +59,7 @@ The adopted edition (`releases/<version>-adopted/`) uses `markdown/` and `pdf/` 
 - No change to leaf builders, file names, `release_plan.py`, `ships.json` or the residue and
   identity gates.
 - `build/permit-review/` is not edited. Its `build_edition.py` reads
-  `releases/<tag>/frozen-from.json`; it must look in `records/` before the next adoption. This is
-  recorded in OPEN_ITEMS.md.
+  `releases/<tag>/frozen-from.json` and `releases/<tag>-adopted/Newcastle CZC (Adopted <tag>).md`
+  at the top of each folder; before the next adoption it must look in `records/` and `markdown/`,
+  keeping the flat paths for v1.0. This is recorded in OPEN_ITEMS.md.
 - No freeze is pending, so changing the generators is allowed.
