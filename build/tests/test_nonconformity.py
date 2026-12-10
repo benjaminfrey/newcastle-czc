@@ -283,7 +283,7 @@ def test_h3_states_the_reduction_in_its_own_words():
     itself -- shortfall, rounding, floor, cap -- and names the worksheet."""
     h = _flat(_sub("h"))
     for s in ("reduced by right in proportion to how far the lot falls short",
-              "as a share of the requirement; if more than one falls short, the largest is used",
+              "as a share of the requirement; if both fall short, the larger is used",
               "multiplied by 100% minus the shortfall and rounded up to the next half foot",
               "The reduced setback is the larger of that figure and the floor in item 4.a, but never more than the required setback",
               "Maximum setbacks are not reduced",
@@ -758,7 +758,7 @@ def test_round_two_clarity():
     assert "say in one place" not in a
     assert re.search(r"lawful; the Town then bears .* a\. The owner may rely on any credible evidence", g)
     assert "The 30-day appeal period under Article 8 Section 23 runs from the date of that delivery." in g
-    assert "Land may be added to a Nonconforming Lot, or a lot line between it and an abutting lot adjusted, if neither lot becomes more nonconforming in width, depth, frontage, or area" in h
+    assert "Land may be added to a Nonconforming Lot, or a lot line between it and an abutting lot adjusted, if neither lot becomes more nonconforming in width, frontage, or area" in h
     assert "Setbacks reduced under item 3 apply to the buildings and structures on the lot as follows:" in h
     assert "lot coverage" not in i and "building width and depth, floor area, number of stories, and floor heights" in i
     assert "The expansion of a nonconforming building is measured against the building type assigned to it under Subsection g.2" in i
@@ -796,3 +796,18 @@ def test_the_chart_gives_both_halves_of_f2():
     b = _glance_block()
     assert b.count("Keep the old placement, or the most conforming one the Board finds.") == 2  # chart + md outline
     assert "Keep the old placement." not in b
+
+
+def test_board_answers_on_reduced_setbacks():
+    """Ben, 2026-12-10, the three Board questions. No district sets a lot
+    depth or a lot area: h.2 drops depth, and the shortfall is measured by
+    width and frontage only. The Frontage Zone Setback is reduced like the
+    other minimums."""
+    h = _flat(_sub("h"))
+    h2 = h.split(" 2. ", 1)[1].split(" 3. ", 1)[0]
+    h3 = h.split(" 3. ", 1)[1].split(" 4. ", 1)[0]
+    assert "depth" not in h2
+    assert ("the minimum front, secondary front, side, and rear setbacks and the Frontage Zone "
+            "Setback are reduced by right") in h3
+    assert "The shortfall is how far the lot falls short of the required lot width or frontage" in h3
+    assert "area" not in h3

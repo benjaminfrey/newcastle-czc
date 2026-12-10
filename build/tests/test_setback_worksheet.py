@@ -55,6 +55,15 @@ def test_the_worksheet_carries_the_texts_rules():
         assert s in h, s
 
 
+def test_the_worksheet_follows_the_boards_answers():
+    """Ben, 2026-12-10: shortfall by width and frontage only; the Frontage
+    Zone Setback is reduced (primary building only: the accessory tables set
+    none)."""
+    f = _flat(FORM.read_text(encoding="utf-8"))
+    assert "Lot area" not in f
+    assert "Frontage Zone" in f
+
+
 def test_both_copies_build(built):
     for name in (BLANK, EXAMPLE):
         pdf = built / name

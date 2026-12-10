@@ -1337,9 +1337,9 @@ TABLE 8.1 NOTICES & PUBLIC HEARINGS
 ### h. LOTS
 
 1. A Nonconforming Lot may be built on as this Code allows, but may not be further divided. Where 12 M.R.S. §§4807-A through 4807-D require lots to be combined, that law governs.
-2. Land may be added to a Nonconforming Lot, or a lot line between it and an abutting lot adjusted, if neither lot becomes more nonconforming in width, depth, frontage, or area, and no building on either lot becomes more nonconforming in its setbacks.
-3. On a lot made nonconforming by this Code or an amendment to it, the minimum front, secondary front, side, and rear setbacks are reduced by right in proportion to how far the lot falls short:
-    a. The shortfall is how far the lot falls short of the required lot width, frontage, or area, as a share of the requirement; if more than one falls short, the largest is used.
+2. Land may be added to a Nonconforming Lot, or a lot line between it and an abutting lot adjusted, if neither lot becomes more nonconforming in width, frontage, or area, and no building on either lot becomes more nonconforming in its setbacks.
+3. On a lot made nonconforming by this Code or an amendment to it, the minimum front, secondary front, side, and rear setbacks and the Frontage Zone Setback are reduced by right in proportion to how far the lot falls short:
+    a. The shortfall is how far the lot falls short of the required lot width or frontage, as a share of the requirement; if both fall short, the larger is used.
     b. Each required minimum setback is multiplied by 100% minus the shortfall and rounded up to the next half foot.
     c. The reduced setback is the larger of that figure and the floor in item 4.a, but never more than the required setback.
     d. Maximum setbacks are not reduced.

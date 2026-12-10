@@ -93,16 +93,15 @@
   [], colhead[Required], colhead[Actual], [#colhead[Short by] \ #text(size: 7.5pt, fill: gray)[1 − actual ÷ required]],
   text(weight: "medium")[Lot width], blank(v: [80 ft]), blank(v: [60 ft]), blank(v: [25%]),
   text(weight: "medium")[Lot frontage], blank(), blank(), blank(),
-  text(weight: "medium")[Lot area], blank(), blank(), blank(),
 )
 #v(3pt)
 #grid(columns: (1fr, 1fr), column-gutter: 22pt,
   grid(columns: (auto, 1fr), column-gutter: 6pt, align: bottom,
-    [*Shortfall* = the largest], blank(v: [25%], ans: true)),
+    [*Shortfall* = the larger], blank(v: [25%], ans: true)),
   grid(columns: (auto, 1fr), column-gutter: 6pt, align: bottom,
     [*Remaining* = 100% − shortfall], blank(v: [75%], ans: true)))
 #v(2pt)
-#text(size: 8pt, fill: gray)[Leave a row blank if the lot meets that standard or the district sets none. If no row is short, setbacks are not reduced.]
+#text(size: 8pt, fill: gray)[Leave a row blank if the lot meets that standard or the district sets none. If neither row is short, setbacks are not reduced.]
 
 // ---- STEP 3 ----
 #step(3, [Each minimum setback], [From the Primary and Accessory Building Placement tables])
@@ -123,9 +122,11 @@
   ..row([Secondary front], ([20 ft], [15 ft]), ([20 ft], [15 ft], [15 ft])),
   ..row([Side], ([12 ft], [9 ft]), ([5 ft], [4 ft], [4 ft])),
   ..row([Rear], ([10 ft], [7.5 ft]), ([5 ft], [4 ft], [4 ft])),
+  text(weight: "medium")[Frontage Zone], blank(), blank(), blank(ans: true), [],
+  table.cell(colspan: 3, align: left + bottom, text(size: 8pt, fill: gray)[Primary building only]),
 )
 #v(3pt)
-*Setback* = the larger of the rounded figure and the floor, but never more than the required setback. Maximum setbacks are not reduced.
+*Setback* = the larger of the rounded figure and the floor, but never more than the required setback. Leave a row blank if the district sets none. Maximum setbacks are not reduced.
 #v(2pt)
 #grid(columns: (auto, 44pt, auto), column-gutter: 6pt, align: bottom,
   [Additional Structures standing within the unreduced setback, counting this one],
