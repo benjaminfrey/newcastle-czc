@@ -67,6 +67,15 @@ and the gotchas that apply to all work.
   everything since the previous minor, correcting the earlier increment's text where it changed,
   and opens with a short "What changed since vX.Y[.Z-1]-draft" section. Never copy an earlier
   Summary verbatim; check each claim against the current source.
+- **Release folders (Ben, 2026-12-10; from v1.3.1-draft on).** `build/release_layout.py` decides
+  where each file goes. The Summary and the Use Table Changes memo sit at the top of
+  `releases/<ver>/`; every other `.md` goes in `markdown/`, every other `.pdf` in `pdf/`, and
+  `release-plan.json`, `ships.json` and `frozen-from.json` in `records/`. The gate refuses a file
+  in the wrong folder, a stray anywhere, and any other folder. The adopted edition uses `markdown/`
+  and `pdf/`. Releases before v1.3.1-draft, and v1.0/v1.0-adopted, stay flat as tagged.
+- **⚠ PDFs don't travel through a merge.** Release PDFs (and `forms/*.pdf`) are gitignored, so a
+  release built in a worktree reaches `main` as Markdown only. Build releases in the main
+  checkout, or copy `pdf/` (and the Summary and memo PDFs) across after merging.
 - **Summary (md + PDF):** hand-write `releases/vX.Y-draft/Summary of Changes vX.Y-draft.md`
   in **plain, human-readable** language — list changes by §/Table/Type/road name; **no file,
   path, or script references**. Render to PDF with `bash build/build-memo.sh "<…Summary….md>"
