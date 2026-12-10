@@ -952,7 +952,7 @@ TABLE 8.1 NOTICES & PUBLIC HEARINGS
 // md:     - Yes, Go ahead, by right: Restore it as it was. (e.1)
 // md:     - No, Right ends: Rebuild to this Code. (e.2) The CEO may extend it once, if asked in time.
 // md: - **Tear it down** and replace it, or **rebuild** or **improve** a road. Will you get a Special Permit before you demolish? (f.1, l.3)
-// md:     - Yes, Ask the Board first, Special Permit: Keep the old placement. (f.2) The Board must grant it, reviewing placement only.
+// md:     - Yes, Ask the Board first, Special Permit: Keep the old placement, or the most conforming one the Board finds. (f.2) The Board must grant it, reviewing placement only.
 // md:     - No, Build to the Code: The new work meets this Code. (f.1)
 // md:
 // md: “Go ahead” and “Build to the Code”: the Code Enforcement Officer, by right, no hearing. “Ask the Board first”: a Planning Board Special Permit, before any work. This table summarizes Section 25; the text governs (b.5). Not for the shoreland zone or agriculture under Article 7 Section 3 (b.2, b.4).
@@ -1030,7 +1030,7 @@ TABLE 8.1 NOTICES & PUBLIC HEARINGS
                note: [The CEO may extend it once, if asked in time.])),
         (act: [*Tear it down* and replace it, or *rebuild* or *improve* a road],
          q: [Will you get a Special Permit *before* you demolish?], qref: "f.1, l.3",
-         yes: o("sp", [Keep the old placement.], "f.2",
+         yes: o("sp", [Keep the old placement, or the most conforming one the Board finds.], "f.2",
                 note: [The Board must grant it, reviewing placement only.]),
          no: o("code", [The new work meets this Code.], "f.1")),
       )),
@@ -1377,7 +1377,7 @@ TABLE 8.1 NOTICES & PUBLIC HEARINGS
 
 ### k. SITE FEATURES
 
-1. A nonconforming parking area, fence, wall, or lighting installation may continue and be repaired (Subsection d); may be restored as it was after an Involuntary Loss (Subsection e); and, after Voluntary Demolition, must be replaced to meet this Code unless a Special Permit is obtained first (Subsection f).
+1. Except as item 3 provides, a nonconforming parking area, fence, wall, or lighting installation may continue and be repaired (Subsection d); may be restored as it was after an Involuntary Loss (Subsection e); and, after Voluntary Demolition, must be replaced to meet this Code unless a Special Permit is obtained first (Subsection f).
 2. New or modified entrance drives serving a nonconforming parking area must meet this Code.
 3. A change of bulb or lighting intensity, and a replaced lighting fixture, must meet this Code, even after an Involuntary Loss.
 

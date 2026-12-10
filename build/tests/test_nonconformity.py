@@ -776,3 +776,19 @@ def test_the_chart_states_its_exceptions_in_the_texts_words():
     assert "On a lot made nonconforming by this Code or an amendment to it" in _flat(_sub("h"))
     assert "the Planning Board must grant a Special Permit under item 1" in _flat(_sub("f"))
     assert "The review is of placement only" in _flat(_sub("f"))
+
+
+def test_site_lighting_follows_item_3_even_after_a_loss():
+    """Final review (2026-12-10), Ben: k.1's restore and Special Permit
+    clauses yield to k.3, so a replaced fixture always meets this Code."""
+    k = _flat(_sub("k"))
+    assert "1. Except as item 3 provides, a nonconforming parking area, fence, wall, or lighting installation may continue" in k
+    assert "a replaced lighting fixture, must meet this Code, even after an Involuntary Loss" in k
+
+
+def test_the_chart_gives_both_halves_of_f2():
+    """Final review (2026-12-10), Ben: the Board must require the most
+    conforming placement; the old one stands only when there is none."""
+    b = _glance_block()
+    assert b.count("Keep the old placement, or the most conforming one the Board finds.") == 2  # chart + md outline
+    assert "Keep the old placement." not in b
