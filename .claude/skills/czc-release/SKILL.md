@@ -60,6 +60,13 @@ and the gotchas that apply to all work.
 - **Redline (plain text — legacy):** `bash build/build-redline.sh <new-ver> <old-ver>`
   (`redline-text.py --full`) — single-column TEXT-only report, no chrome/figures; superseded by
   the formatted redline above, kept for quick wording-only reads.
+- **Incremental drafts (`vX.Y.Z-draft`) — Ben, 2026-12-10.** `--old-ver` is the **previous
+  minor** draft, never the last increment: every `v1.3.x` is cut with `--old-ver=v1.2-draft`, so the
+  redlines and extracts cover the whole minor line (for v1.3.1 that is all nine Articles and the Use
+  Table Changes memo, the same as v1.3). The hand-written Summary is cumulative: it re-summarizes
+  everything since the previous minor, correcting the earlier increment's text where it changed,
+  and opens with a short "What changed since vX.Y[.Z-1]-draft" section. Never copy an earlier
+  Summary verbatim; check each claim against the current source.
 - **Summary (md + PDF):** hand-write `releases/vX.Y-draft/Summary of Changes vX.Y-draft.md`
   in **plain, human-readable** language — list changes by §/Table/Type/road name; **no file,
   path, or script references**. Render to PDF with `bash build/build-memo.sh "<…Summary….md>"
