@@ -904,7 +904,7 @@ TABLE 8.1 NOTICES & PUBLIC HEARINGS
 2. Within the shoreland zone the Shoreland Zoning Ordinance governs, and nothing in this Section permits what it prohibits.
 3. Nothing in this Section permits a demolition that Article 8 Section 22 does not allow.
 4. An agricultural activity lawfully conducted when Article 7 Section 3 took effect is not a nonconforming use, and may continue at its existing scale and location without a permit (Article 7 Section 3.i). Animal housing or Manure Storage does not become nonconforming when a dwelling is later built near it (Article 7 Section 3.e.8).
-5. Table 8.2 and the figure in Subsection c summarize this Section. Where they differ from its text, the text governs.
+5. Table 8.2 and the figure in Subsection c summarize this Section. They are illustrations under Article 1 Section 2.c.1, notwithstanding Article 1 Section 2.c.2; where they differ from its text, the text governs.
 
 ### c. HIERARCHY OF NONCONFORMITIES
 

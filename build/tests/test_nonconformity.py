@@ -704,10 +704,14 @@ def test_moving_covers_part_of_a_building():
 
 
 def test_which_parts_of_the_tables_govern():
-    """Ben, 2026-12-09 (round 2): one plain sentence on the summaries."""
+    """Ben, 2026-12-10 (final review): the notwithstanding clause is back.
+    Article 1 Section 2.c.2 makes metrics in tables govern, and Table 8.2
+    prints "12 months" and "3 years"; without the clause, a chart that drifted
+    from the text would govern over it."""
     b = _flat(_sub("b"))
-    assert "Table 8.2 and the figure in Subsection c summarize this Section. Where they differ from its text, the text governs." in b
-    assert "notwithstanding" not in b.lower()
+    assert ("5. Table 8.2 and the figure in Subsection c summarize this Section. They are "
+            "illustrations under Article 1 Section 2.c.1, notwithstanding Article 1 Section 2.c.2; "
+            "where they differ from its text, the text governs.") in b
 
 def test_article_7_building_groups_typo_is_fixed():
     """Q9: 'Atricle 4 Section 17' becomes Article 5 Section 17."""
