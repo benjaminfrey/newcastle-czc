@@ -99,3 +99,16 @@ def to_markdown(block: str) -> str | None:
            "| " + " | ".join(":---" for _ in range(ncols)) + " |"]
     out += ["| " + " | ".join(r) + " |" for r in cells[1:]]
     return "\n".join(out)
+
+
+_MD_LINE = re.compile(r"^\s*// md:(?: (.*))?$")
+
+
+def md_outline(block: str) -> str | None:
+    """The markdown edition of a raw block that draws something a pipe table
+    cannot hold (Article 8's TABLE 8.2 decision chart): its `// md:` comment
+    lines, in order, with the marker removed. `// md:` alone is a blank line.
+    None when the block carries no outline."""
+    lines = [m.group(1) or "" for m in map(_MD_LINE.match, block.split("\n")) if m]
+    text = "\n".join(lines).strip("\n")
+    return text or None

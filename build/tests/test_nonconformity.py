@@ -161,11 +161,13 @@ def test_section_25_subsections_in_order():
 
 
 def test_scope_defers_to_shoreland_section_22_and_right_to_farm():            # N24
-    b = _sub("b")
+    b = _flat(_sub("b"))
     for s in ("Shoreland Zoning Ordinance", "Article 8 Section 22", "Article 7 Section 3.e.8",
-              "Article 7 Section 3.i", "Article 1 Section 2.c.1"):
+              "Article 7 Section 3.i"):
         assert s in b, s
-
+    # Ben, 2026-12-09 (round 2): say what the agriculture rules do, not only where they are.
+    assert "is not a nonconforming use, and may continue at its existing scale and location" in b
+    assert "does not become nonconforming when a dwelling is later built near it" in b
 
 def test_the_three_relationship_rules_are_stated():                           # N23, N7
     c = _sub("c").lower()
@@ -198,9 +200,10 @@ def test_the_ratchet_names_every_protected_feature():                         # 
 
 
 def test_lighting_exception_is_stated_once_in_the_general_rules():           # N26
-    d = _rules()
-    assert "lighting fixture" in d and "must meet this Code" in d
-
+    """Ben, 2026-12-09 (round 2): the fixture rule was in d.5 and k.3; it lives
+    once, in k.3, and still applies after an Involuntary Loss."""
+    assert "lighting fixture" not in _rules()
+    assert "a replaced lighting fixture, must meet this Code, even after an Involuntary Loss" in _sub("k")
 
 def test_no_waiver_language_in_section_25():                                  # N13
     assert not re.search(r"\bwaive", _s25(), flags=re.I)
@@ -230,10 +233,6 @@ import sys
 sys.path.insert(0, str(REPO / "build"))
 import typst_tables  # noqa: E402
 
-GLANCE_ROWS = ["Lot", "Building (dimensions)", "Building (form)", "Use", "Site features",
-               "Thoroughfares"]
-GLANCE_COLS = ["Repair & maintain", "Change toward conformity", "Expand", "Involuntary loss",
-               "Voluntary demolition", "Stops or unused"]
 
 
 def reduced_setback(required_dim: float, actual_dim: float, required_setback: float,
@@ -272,16 +271,13 @@ def test_floor_applies():
 
 
 def test_worked_examples_match_the_district_tables():
-    d4 = _district("D4 ")
-    d4_side = reduced_setback(_lv(d4, "LOT DIMENSIONS", "Width"), 40,
-                              _lv(d4, "ACCESSORY BUILDING PLACEMENT", "Side Setback"), 4)
     rh = _district("SD RURAL HIGHWAY")
     rh_front = reduced_setback(_lv(rh, "LOT DIMENSIONS", "Width"), 300,
                                _lv(rh, "PRIMARY BUILDING PLACEMENT", "Primary Front Setback"), 5)
-    assert (d4_side, rh_front) == (6.5, 60)
-    f = _sub("h")
-    assert "6.5 ft" in f and "60 ft" in f
-
+    assert rh_front == 60
+    assert "200 ft × 30% = 60 ft" in _sub("h")
+    # Ben, 2026-12-09 (round 2): Table 8.3 carries no example data.
+    assert "D4 garage" not in _sub("h") and "6.5 ft" not in _sub("h")
 
 def test_worksheet_has_seven_steps_and_the_cap():
     f = _s25().split("### h. ", 1)[1].split("\n### i. ", 1)[0]
@@ -302,17 +298,20 @@ def test_reduction_covers_additional_structures_and_attached_components():     #
 
 
 def test_maximum_setbacks_do_not_change():                                    # N14
-    assert "Maximum setbacks are not reduced" in _sub("h")
-
+    assert "Maximum setbacks may not be reduced." in _sub("h")
 
 def test_lots_no_merger_and_adu():                                             # N10
-    f = _sub("h")
-    assert "does not merge" in f
+    """Ben, 2026-12-09 (round 2): h.1 drops the merger sentence; the ADU rule
+    is general, so it moves to d."""
+    f = _flat(_sub("h"))
+    assert "does not merge" not in f
+    assert "A Nonconforming Lot may be built on as this Code allows, but may not be further divided." in f
+    assert "12 M.R.S. §§4807-A" in f
+    d = _flat(_sub("d"))
     assert ("An accessory dwelling unit must be allowed on a lot that does not conform to the "
             "municipal zoning ordinance if the accessory dwelling unit does not further increase "
-            "the nonconformity") in f
-    assert "30-A M.R.S. §4364-B" in f and "12 M.R.S. §§4807-A" in f
-
+            "the nonconformity") in d and "30-A M.R.S. §4364-B" in d
+    assert "4364-B" not in f
 
 def test_buildings_deemed_conforming_as_to_form():                            # N9
     g = _sub("i")
@@ -355,7 +354,32 @@ def _glance_block() -> str:
 def test_the_glance_table_is_a_full_page_float():
     block = _glance_block()
     assert 'scope: "parent"' in block and "float: true" in block
-    assert typst_tables.to_markdown(block) is not None     # the .md edition gets a real table
+    out = typst_tables.md_outline(block)                    # the .md edition gets the chart's text
+    assert out is not None and out.startswith("**TABLE 8.2 NONCONFORMITY AT A GLANCE**")
+
+
+def _chart_outcomes() -> list[tuple[str, str]]:
+    """(answer, reference) for every outcome the chart draws: o(kind, [answer], "ref")."""
+    return re.findall(r'\bo\("\w+", \[([^\]]*)\], "([^"]*)"', _glance_block())
+
+
+def _chart_refs() -> list[str]:
+    """Every reference the chart prints: outcomes, and each question's qref / ref."""
+    b = _glance_block()
+    refs = [r for _, r in _chart_outcomes()]
+    refs += re.findall(r'\b(?:qref|ref): "([^"]*)"', b)
+    return refs
+
+
+def test_the_md_outline_says_everything_the_chart_draws():
+    """Drift guard: the .md edition is written by hand beside the chart, so every
+    outcome the chart draws, and its reference, must appear in the outline."""
+    out = typst_tables.md_outline(_glance_block())
+    assert len(_chart_outcomes()) == 12     # 2 under the top questions, 10 in the grid
+    for answer, ref in _chart_outcomes():
+        plain = answer.replace("*", "")
+        assert plain in out.replace("*", ""), plain
+        assert ref in out, (plain, ref)
 
 
 def _item_exists(letter: str, item: str, sub: str | None) -> bool:
@@ -368,21 +392,14 @@ def _item_exists(letter: str, item: str, sub: str | None) -> bool:
     return sub is None or re.search(rf"^    {sub}\. ", it.group(0), flags=re.M) is not None
 
 
-def test_every_glance_cell_points_to_an_item_that_exists():
-    md = typst_tables.to_markdown(_glance_block())
-    rows = [[c.strip() for c in ln.strip("|").split(" | ")] for ln in md.split("\n")
-            if ln.startswith("| ") and ":---" not in ln]
-    header, body = rows[0], rows[1:]
-    assert header[0].startswith("CEO: by right") and header[1:] == GLANCE_COLS
-    assert [r[0].strip("*") for r in body] == GLANCE_ROWS
-    for r in body:
-        for col, cell in zip(GLANCE_COLS, r[1:]):
-            if cell == "—":
-                continue
-            ptrs = re.findall(r"\b([c-l])\.(\d+)(?:\.([a-f]))?\b", cell)
-            assert ptrs, f"{r[0]} / {col}: no pointer in {cell!r}"
-            for letter, item, sub in ptrs:
-                assert _item_exists(letter, item, sub or None), f"{r[0]} / {col}: {letter}.{item}"
+def test_every_chart_reference_points_to_an_item_that_exists():
+    refs = _chart_refs()
+    assert refs
+    for ref in refs:
+        ptrs = re.findall(r"\b([a-l])\.(\d+)(?:\.([a-f]))?\b", ref)
+        assert ptrs, f"no pointer in {ref!r}"
+        for letter, item, sub in ptrs:
+            assert _item_exists(letter, item, sub or None), f"{ref}: {letter}.{item}"
 
 
 # --- Task 4: the old homes are gone, numbering is consecutive, references resolve
@@ -548,13 +565,6 @@ def test_section_25_is_shorter_than_what_it_replaces():
 
 # --- Final whole-branch review fixes (2026-12-09) ---------------------------
 
-def _glance_row(label: str) -> list[str]:
-    for line in _glance_block().splitlines():
-        if line.strip().startswith(f"[*{label}*]"):
-            return re.findall(r"\[([^\[\]]*)\]", line)[1:]
-    raise AssertionError(f"no chart row {label!r}")
-
-
 def test_a_thoroughfare_lost_involuntarily_is_restored_not_reconstructed():
     """Review finding 1: j.3 made every sub-base replacement Voluntary
     Demolition, so a washed-out road could not be restored as the chart and
@@ -563,18 +573,26 @@ def test_a_thoroughfare_lost_involuntarily_is_restored_not_reconstructed():
     assert re.search(r"Restoring a Thoroughfare after an Involuntary Loss under Subsection e\.1 is not substantial reconstruction", j)
 
 
-def test_thoroughfare_toward_conformity_cell_matches_the_text():
-    """Review finding 2: reclassification is not a CEO decision, and improving
-    a road toward its Type is substantial reconstruction (j.3)."""
-    cell = _glance_row("Thoroughfares")[1]
-    assert "CEO" not in cell and "l.3" in cell and "l.5" in cell
+def test_improving_a_road_is_charted_as_replacing_it():
+    """Design critique (2026-12-09): improving a road toward its Type is
+    substantial reconstruction (l.3), so the chart sends it through the Special
+    Permit question, not to "Go ahead"."""
+    b = _glance_block()
+    # improving a road is substantial reconstruction (l.3): the Replace row, not Go ahead
+    assert "*rebuild* or *improve* a road" in b
+    assert re.search(r'improve\* a road\],\s*q: \[[^\]]*Special Permit[^\]]*\], qref: "f\.1, l\.3"', b)
+    assert "Substantial reconstruction is Voluntary Demolition of a Thoroughfare, including improvement toward conformity" in _flat(_sub("l"))
 
 
-def test_a_vacant_building_keeps_its_dimensional_nonconformity_in_the_chart():
-    """Review finding 3: the Building (dimensions) / Stops cell sent readers to
-    the Vacant Building form rules."""
-    cell = _glance_row("Building (dimensions)")[5]
-    assert "i.4" not in cell and "d.2" in cell
+def test_the_chart_says_obtained_within_12_months():
+    """Design critique (2026-12-09): the chart said "applied for"; e.1 says the
+    permit must be obtained, and e.2 allows one CEO extension."""
+    # The chart's loss question uses the text's word: the permit is obtained, not
+    # applied for, within 12 months (e.1); the CEO's one extension is shown (e.2).
+    b = _glance_block()
+    assert "Zoning Permit obtained *within 12 months*?" in b and "applied for" not in b
+    assert "under a Zoning Permit obtained within 12 months of the loss" in _flat(_sub("e"))
+    assert "The CEO may extend it once" in b
 
 
 def test_the_special_permit_standard_overrides_section_18_discretion():
@@ -592,15 +610,14 @@ def test_the_arborist_rule_in_significant_tree_is_scoped_to_article_3():
     assert "Where Article 3 Section 3.G applies, work within its Critical Root Zone is reviewed by a Certified Arborist." in d
 
 
-def test_applicability_names_the_district_page_exception():
-    """Ben, 2026-12-09 (review finding 4): the SD-Highway Commercial and
-    SD-Fabrication rules for pre-existing Single Unit Residential buildings stay
-    on the district pages, and b.1 names them so its 'one place' claim is true."""
+def test_applicability_makes_no_exclusivity_claim():
+    """Ben, 2026-12-09 (round 2): b.1 no longer claims to be the only place
+    nonconformity is regulated, so it need not list the district-page
+    exception; the SD-Highway Commercial and SD-Fabrication rules stay put."""
     b = _flat(_sub("b"))
-    assert "SD-Highway Commercial and SD-Fabrication" in b
+    assert "No other Section of this Code" not in b and "SD-Highway Commercial" not in b
     data = Path(REPO, "source/article-02-data.json").read_text(encoding="utf-8")
     assert data.count("allowed to continue until they are granted a change of use") == 2
-
 
 def test_voluntary_demolition_of_a_site_feature_is_more_than_half():
     """Ben, 2026-12-09 (review finding 6): site features and structures other
@@ -635,8 +652,6 @@ def test_a_permitted_rebuild_pauses_the_use_clock():
     valid, as after a fire, and the chart says so."""
     h4 = re.search(r"The period in item 2 does not run.*", _sub("j")).group(0)
     assert "while a Special Permit under Subsection f.1 remains valid" in h4
-    cell = _glance_row("Use")[4]
-    assert "j.4" in cell and "12 months" not in cell
 
 
 def test_voluntary_demolition_counts_over_twenty_years():
@@ -657,7 +672,7 @@ def test_a_forwarded_application_gets_no_added_discretion():
     assert re.search(r"Where the Code Enforcement Officer forwards an application under this Section .*Article 8 Section 10\.c\.3 or Section 11\.c\.3", e)
     assert "must approve what this Section allows" in e
     a8 = _article(8)
-    assert a8.count("forward the application to the Planning Board for review and approval at a public hearing, subject to Article 8 Section 25.g.5") == 2
+    assert a8.count("forward the application to the Planning Board for review and approval at a public hearing, subject to Article 8 Section 25.g.4") == 2
 
 
 def test_the_right_of_way_exception_is_a_required_ratchet():
@@ -681,13 +696,11 @@ def test_moving_covers_part_of_a_building():
 
 
 def test_which_parts_of_the_tables_govern():
-    """Q8: Table 8.2 and Table 8.3's example column are illustrations, not
-    governing table metrics; Table 8.3's steps govern."""
+    """Ben, 2026-12-09 (round 2): one plain sentence; Table 8.3 has no example
+    column, so its steps govern as any table does (Article 1 Section 2.c.2)."""
     b = _flat(_sub("b"))
-    assert "notwithstanding Article 1 Section 2.c.2" in b
-    assert "the example column of Table 8.3" in b
-    assert "The steps of Table 8.3 govern." in b
-
+    assert "Table 8.2 and the figure in Subsection c summarize this Section. Where they differ from its text, the text governs." in b
+    assert "notwithstanding" not in b.lower()
 
 def test_article_7_building_groups_typo_is_fixed():
     """Q9: 'Atricle 4 Section 17' becomes Article 5 Section 17."""
@@ -727,7 +740,7 @@ def test_references_into_section_25_use_the_new_letters():
     assert "Article 8 Section 25.j" not in a3 and a3.count("Article 8 Section 25.l") >= 8
     data = Path(REPO, "source/article-02-data.json").read_text(encoding="utf-8")
     assert data.count("see Article 8 Section 25.i.") == 2
-    assert _article(8).count("subject to Article 8 Section 25.g.5") == 2
+    assert _article(8).count("subject to Article 8 Section 25.g.4") == 2
 
 
 def test_never_more_nonconforming_is_the_first_general_standard():
@@ -735,3 +748,33 @@ def test_never_more_nonconforming_is_the_first_general_standard():
     everything, so it opens d. GENERAL."""
     assert "more nonconforming than it lawfully was" not in _sub("c")
     assert re.search(r"### d\. GENERAL 1\. No permit, approval, or rule in this Section may make anything more nonconforming than it lawfully was", _sub("d"))
+
+
+def test_round_two_clarity():
+    """Ben, 2026-12-09 (round 2): standards say what they are about."""
+    a = _flat(_sub("a")); g = _flat(_sub("g")); h = _flat(_sub("h")); i = _flat(_sub("i")); k = _flat(_sub("k"))
+    assert "say in one place" not in a
+    assert re.search(r"lawful; the Town then bears .* a\. The owner may rely on any credible evidence", g)
+    assert "The 30-day appeal period under Article 8 Section 23 runs from the date of that delivery." in g
+    assert "Land may be added to a Nonconforming Lot, or a lot line between it and an abutting lot adjusted, if neither lot becomes more nonconforming in width, depth, frontage, or area" in h
+    assert "Setbacks reduced under item 3 apply to the buildings and structures on the lot as follows:" in h
+    assert "lot coverage" not in i and "building width and depth, floor area, number of stories, and floor heights" in i
+    assert "The expansion of a nonconforming building is measured against the building type assigned to it under Subsection g.2" in i
+    assert "follow Subsections d through f" not in k
+    assert "lot coverage" not in Path(REPO, "source/article-09-definitions.md").read_text(encoding="utf-8").split("**Nonconforming Structure")[1][:400]
+
+
+def test_the_chart_states_its_exceptions_in_the_texts_words():
+    """Design critique (2026-12-09): each note on the chart matches the rule it
+    summarizes -- maintained as j.3 defines it, the Board's one extension (j.2),
+    Table 8.3 only on a lot this Code made too small (h.3), and a Special
+    Permit the Board must grant, on placement only (f.2)."""
+    b = _glance_block()
+    assert "Except a home lived in or maintained (j.3) in the last 3 years. The Board may extend once (j.2)." in b
+    assert "On a lot this Code made too small, setbacks shrink by Table 8.3 (h.3)." in b
+    assert "The Board must grant it, reviewing placement only." in b
+    assert "Figure 8.3" not in b and "kept up" not in b
+    assert "The Planning Board may extend the period once" in _flat(_sub("j"))
+    assert "On a lot made nonconforming by this Code or an amendment to it" in _flat(_sub("h"))
+    assert "the Planning Board must grant a Special Permit under item 1" in _flat(_sub("f"))
+    assert "The review is of placement only" in _flat(_sub("f"))

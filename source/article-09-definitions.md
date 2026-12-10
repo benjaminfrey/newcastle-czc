@@ -512,7 +512,7 @@ Any nonconforming lot, structure, or use, and any component, roof, window, door,
 A lot of record that does not meet the area, frontage, or width requirements of the district in which it is located, but which is allowed solely because it was lawfully created before its Date of Nonconformity.
 
 **Nonconforming Structure:**
-A structure that does not meet one or more dimensional or form standards of this Code, including setback, height, lot coverage, footprint, building type, massing, or component standards, but which is allowed solely because it was in lawful existence on its Date of Nonconformity.
+A structure that does not meet one or more dimensional or form standards of this Code, including setback, building width or depth, floor area, height, building type, massing, or component standards, but which is allowed solely because it was in lawful existence on its Date of Nonconformity.
 
 **Nonconforming Use:**
 A use of a building, structure, premises, or land that is not allowed in the district in which it is located, but which is allowed to remain solely because it was in lawful existence on its Date of Nonconformity.

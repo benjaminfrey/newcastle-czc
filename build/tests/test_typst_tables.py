@@ -95,3 +95,17 @@ def test_a_full_page_float_wrapper_converts_like_the_plain_block():
     assert wrapped != sight
     assert tt.to_markdown(wrapped) == tt.to_markdown(sight)
     assert tt.to_markdown(wrapped.replace("]]\n```", "]\n```")) is None     # unbalanced
+
+
+def test_a_drawn_chart_prints_its_md_outline():
+    """A raw block that draws a chart (Article 8's TABLE 8.2) cannot become a pipe
+    table; its `// md:` comment lines are its markdown edition, in order."""
+    block = ("```{=typst}\n// a note for maintainers\n// md: **TABLE 9.9 A CHART**\n// md:\n"
+             "// md: - First: one (a.1)\n#box[TABLE 9.9 A CHART]\n```")
+    assert tt.to_markdown(block) is None
+    assert tt.md_outline(block) == "**TABLE 9.9 A CHART**\n\n- First: one (a.1)"
+
+
+def test_a_block_without_an_outline_has_none():
+    sight = next(b for b in _blocks() if "TABLE 3.2" in b)
+    assert tt.md_outline(sight) is None

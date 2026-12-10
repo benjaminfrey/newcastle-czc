@@ -293,7 +293,7 @@ TABLE 8.1 NOTICES & PUBLIC HEARINGS
 
 1. The Code Enforcement Officer administratively reviews applications for all Small Project Plan applications.
 2. Upon approval of a Small Project Plan, the Code Enforcement Officer issues a Zoning Permit to the applicant.
-3. The Code Enforcement Officer may, upon consideration of the complexity of the application, forward the application to the Planning Board for review and approval at a public hearing, subject to Article 8 Section 25.g.5.
+3. The Code Enforcement Officer may, upon consideration of the complexity of the application, forward the application to the Planning Board for review and approval at a public hearing, subject to Article 8 Section 25.g.4.
 
 ### d. PROCEDURE
 
@@ -346,7 +346,7 @@ TABLE 8.1 NOTICES & PUBLIC HEARINGS
 
 1. The Code Enforcement Officer reviews and approves applications that require Large Project Plan approval.
 2. Upon approval of a Large Project Plan, the Code Enforcement Officer issues a Zoning Permit to the applicant.
-3. The Code Enforcement Officer may, upon consideration of the complexity of the application, forward the application to the Planning Board for review and approval at a public hearing, subject to Article 8 Section 25.g.5.
+3. The Code Enforcement Officer may, upon consideration of the complexity of the application, forward the application to the Planning Board for review and approval at a public hearing, subject to Article 8 Section 25.g.4.
 
 ### d. PROCEDURE
 
@@ -895,16 +895,16 @@ TABLE 8.1 NOTICES & PUBLIC HEARINGS
 
 ### a. PURPOSE
 
-1. To let lawfully created nonconformities continue, and to say in one place what may be done with them.
+1. To allow nonconformities that were lawfully created to continue.
 2. To bring nonconforming conditions toward conformity by objective rules, without discretionary relief.
 
 ### b. APPLICABILITY
 
-1. This Section governs every Nonconforming Condition outside the shoreland zone. No other Section of this Code contains rules for nonconformity, except as items 3 and 4 provide and except the district standards for pre-existing Single Unit Residential buildings in SD-Highway Commercial and SD-Fabrication (Article 2).
+1. This Section governs every Nonconforming Condition outside the shoreland zone.
 2. Within the shoreland zone the Shoreland Zoning Ordinance governs, and nothing in this Section permits what it prohibits.
 3. Nothing in this Section permits a demolition that Article 8 Section 22 does not allow.
-4. Article 7 Section 3.e.8 and Article 7 Section 3.i govern existing agriculture.
-5. Table 8.2, the figure in Subsection c, and the example column of Table 8.3 summarize this Section. They are illustrations under Article 1 Section 2.c.1, notwithstanding Article 1 Section 2.c.2; their letters and numbers point to this Section's items, and the text and the district standards govern. The steps of Table 8.3 govern.
+4. An agricultural activity lawfully conducted when Article 7 Section 3 took effect is not a nonconforming use, and may continue at its existing scale and location without a permit (Article 7 Section 3.i). Animal housing or Manure Storage does not become nonconforming when a dwelling is later built near it (Article 7 Section 3.e.8).
+5. Table 8.2 and the figure in Subsection c summarize this Section. Where they differ from its text, the text governs.
 
 ### c. HIERARCHY OF NONCONFORMITIES
 
@@ -918,24 +918,386 @@ TABLE 8.1 NOTICES & PUBLIC HEARINGS
 3. After an Involuntary Loss of a building, its use and site features return with it under Subsection e.1, and the use's discontinuance period (Subsection j.2) restarts when the restored building can be occupied.
 
 ```{=typst}
-// TABLE 8.2 printed full width on a page of its own: the measured
-// block(breakable: false) table shape inside a parent-scoped float, which spans
-// both body columns. build/typst_tables.py converts it for the .md edition.
-#place(top, float: true, scope: "parent")[#block(breakable: false, height: 100%)[
-  TABLE 8.2 NONCONFORMITY AT A GLANCE
+// TABLE 8.2 printed full width on a page of its own: a decision chart drawn in
+// Typst inside a parent-scoped float, which spans both body columns. The chart's
+// words are the data in `chart`; the layout is measured, so a wording change
+// re-flows it. Its markdown edition is the `// md:` lines below, which
+// build/czc_md.py prints in place of the chart: change both together
+// (test_the_md_outline_says_everything_the_chart_draws checks every outcome).
+// style/fonts has no italic face, so italic words are slanted with `skew`.
+// md: **TABLE 8.2 NONCONFORMITY AT A GLANCE**
+// md:
+// md: Start: your lot, building, use, site feature, or road does not meet this Code.
+// md:
+// md: 1. Was it built or begun **lawfully**, before this Code changed? (g.1) If no, Build to the Code. Not protected here. (a.1)
+// md: 2. Would your plan take it **further from** what this Code requires? (d.1) If yes: Not allowed. (d.1)
+// md: 3. If not, find your situation below.
+// md:
+// md: **Keep it**, as it is:
+// md:
+// md: - **Keep**, **repair**, or **maintain** it, including patching a road. Go ahead, by right: It may continue. (d.2, l.1)
+// md: - **Start using it again** after it sat unused. Unused for 12 months in a row? (j.2)
+// md:     - Yes, Right ends: The use may not resume. (j.2) Except a home lived in or maintained (j.3) in the last 3 years. The Board may extend once (j.2).
+// md:     - No, Continues: The use may resume. (j.2)
+// md:
+// md: **Change it**: add, alter, or rearrange:
+// md:
+// md: - **Improve** or **expand** a building or use, add an accessory dwelling unit, add land, or build on a small lot. Go ahead, by right: If it meets this Code. (d.3–d.5, h.2–h.3, i.2, j.1) On a lot this Code made too small, setbacks shrink by Table 8.3 (h.3).
+// md: - **Split** a lot into more lots. Not allowed: A nonconforming lot may not be divided. (h.1)
+// md: - **Move** a building. Build to the Code: Only to a place where it conforms. (i.3)
+// md:
+// md: **Replace it**, after it is lost or removed:
+// md:
+// md: - **Rebuild** after fire, storm, or accident. Zoning Permit obtained within 12 months? (e.1)
+// md:     - Yes, Go ahead, by right: Restore it as it was. (e.1)
+// md:     - No, Right ends: Rebuild to this Code. (e.2) The CEO may extend it once, if asked in time.
+// md: - **Tear it down** and replace it, or **rebuild** or **improve** a road. Will you get a Special Permit before you demolish? (f.1, l.3)
+// md:     - Yes, Ask the Board first, Special Permit: Keep the old placement. (f.2) The Board must grant it, reviewing placement only.
+// md:     - No, Build to the Code: The new work meets this Code. (f.1)
+// md:
+// md: “Go ahead” and “Build to the Code”: the Code Enforcement Officer, by right, no hearing. “Ask the Board first”: a Planning Board Special Permit, before any work. This table summarizes Section 25; the text governs (b.5). Not for the shoreland zone or agriculture under Article 7 Section 3 (b.2, b.4).
+#place(top, float: true, scope: "parent")[#block(breakable: false, height: 100%)[#{
+  let ink   = rgb("#231F20")
+  let gray  = rgb("#7C766F")
+  let blue  = rgb("#367AAC")
+  let amber = rgb("#B7791F")
+  let line-gray = rgb("#9A948C")
+  let band-a = rgb("#F4F1EC")
+  let band-b = rgb("#FFFFFF")
+  let act-fill = rgb("#E9E5DF")
+  let fam-sub = rgb("#D9D5CF")
 
-  #table(
-    columns: (1.1fr, 1fr, 1fr, 1fr, 1fr, 1fr, 1fr),
-    align: left,
-    table.header([CEO: by right, Code Enforcement Officer. PB: Planning Board. Code: must meet this Code.], [Repair & maintain], [Change toward conformity], [Expand], [Involuntary loss], [Voluntary demolition], [Stops or unused]),
-    [*Lot*], [Continues; no merger. CEO · h.1], [Add land, adjust lines. CEO · h.2], [Setbacks reduced by Table 8.3. CEO · h.4], [—], [—], [Stays a buildable lot. CEO · h.1],
-    [*Building (dimensions)*], [By right. CEO · d.2], [By right; cannot go back. CEO · d.3], [No closer than the existing building. CEO · d.4, i.2], [Restore as it was within 12 months. CEO · e.1, e.2], [Keep the placement only by Special Permit first. PB · f.1, f.2], [Continues. CEO · d.2],
-    [*Building (form)*], [Deemed conforming. CEO · i.1], [By right. CEO · d.3], [Within the assigned building type. CEO · i.2], [Restore as it was. CEO · e.1], [New building meets the form standards. Code · f.1.c], [Vacant Building rules in D5, D6, SD. Code · i.4],
-    [*Use*], [Continues. CEO · d.2], [A part made conforming stays so. CEO · d.3], [Within a permitted building. CEO · j.1], [Returns with the building. CEO · c.3, j.4], [Clock paused while the Special Permit is valid. CEO · j.4], [Ends after 12 months; extension, PB · j.2; homes, three years · j.3],
-    [*Site features*], [By right; new bulbs meet the Code. CEO · d.2, k.3], [By right. CEO · d.3], [No increase. CEO · d.4], [Restore as it was; a fixture meets the Code. CEO · e.1, d.5], [Keep only by Special Permit first. PB · f.1], [Vacant Building lighting. Code · i.4],
-    [*Thoroughfares*], [General maintenance. CEO · l.1], [Improvement meets the Type; or reclassify by petition. Code · l.3, l.5], [Substantial reconstruction meets the Type. Code · l.3], [Restore as it was. CEO · e.1], [Meets the Type unless Special Permit first. PB · l.3], [Continues. CEO · l.1],
+  // Outcome kinds: colour, label, icon, and the legal term printed beside the ref.
+  let kinds = (
+    right: (c: rgb("#3F6D5C"), label: "Go ahead", icon: "check", legal: "by right"),
+    sp:    (c: rgb("#7E5C8C"), label: "Ask the Board first", icon: "diamond", legal: "Special Permit"),
+    code:  (c: rgb("#367AAC"), label: "Build to the Code", icon: "triangle", legal: none),
+    ends:  (c: rgb("#A33C3C"), label: "Right ends", icon: "cross", legal: none),
+    no:    (c: rgb("#A33C3C"), label: "Not allowed", icon: "cross", legal: none),
+    cont:  (c: rgb("#7C766F"), label: "Continues", icon: "arrow", legal: none),
   )
-]]
+
+  // ---- geometry (pt), measured from version 81 --------------------------------
+  let W = 478pt
+  let fs = 10pt
+  let col = (
+    fam: (x: 10pt, w: 54pt),
+    act: (x: 90pt, w: 94pt),
+    q:   (x: 210pt, w: 84pt),
+    out: (x: 320pt, w: 158pt),
+  )
+  let join-x = 430pt     // where step 2's No turns down
+  let spine-x = 3pt      // the step-3 line runs down the left edge
+  let row-gap = 5pt      // between situations in a family
+  let card-gap = 0pt     // between the two answers to one question
+  let fam-gap = 4pt      // between families
+  let bend = 6pt         // answer lines turn this far right of a question
+
+  // ---- the content -------------------------------------------------------------
+  let o(kind, body, ref, note: none) = (kind: kind, body: body, ref: ref, note: note)
+
+  let chart = (
+    start: [Your lot, building, use, site feature, or road does not meet this Code.],
+    step1: (t: [Was it built or begun *lawfully*, before this Code changed?], ref: "g.1",
+            no: o("code", [Not protected here.], "a.1")),
+    step2: (t: [Would your plan take it *further from* what this Code requires?], ref: "d.1",
+            yes: o("no", [Not allowed.], "d.1")),
+    heads: ("Your situation", "Check", "What happens"),
+    families: (
+      (title: "Keep it", sub: "as it is", rows: (
+        (act: [*Keep*, *repair*, or *maintain* it, including patching a road],
+         out: o("right", [It may continue.], "d.2, l.1")),
+        (act: [*Start using it again* after it sat unused],
+         q: [Unused for *12 months* in a row?], qref: "j.2",
+         yes: o("ends", [The use may not resume.], "j.2",
+                note: [Except a home lived in or maintained (j.3) in the last 3 years. The Board may extend once (j.2).]),
+         no: o("cont", [The use may resume.], "j.2")),
+      )),
+      (title: "Change it", sub: "add, alter, or rearrange", rows: (
+        (act: [*Improve* or *expand* a building or use, add an accessory dwelling unit, add land, or build on a small lot],
+         out: o("right", [If it meets this Code.], "d.3–d.5, h.2–h.3, i.2, j.1",
+                note: [On a lot this Code made too small, setbacks shrink by Table 8.3 (h.3).])),
+        (act: [*Split* a lot into more lots],
+         out: o("no", [A nonconforming lot may not be divided.], "h.1")),
+        (act: [*Move* a building],
+         out: o("code", [Only to a place where it conforms.], "i.3")),
+      )),
+      (title: "Replace it", sub: "after it is lost or removed", rows: (
+        (act: [*Rebuild* after fire, storm, or accident],
+         q: [Zoning Permit obtained *within 12 months*?], qref: "e.1",
+         yes: o("right", [Restore it as it was.], "e.1"),
+         no: o("ends", [Rebuild to this Code.], "e.2",
+               note: [The CEO may extend it once, if asked in time.])),
+        (act: [*Tear it down* and replace it, or *rebuild* or *improve* a road],
+         q: [Will you get a Special Permit *before* you demolish?], qref: "f.1, l.3",
+         yes: o("sp", [Keep the old placement.], "f.2",
+                note: [The Board must grant it, reviewing placement only.]),
+         no: o("code", [The new work meets this Code.], "f.1")),
+      )),
+    ),
+    footnote: [“Go ahead” and “Build to the Code”: the Code Enforcement Officer, by right, no hearing. “Ask the Board first”: a Planning Board Special Permit, before any work. A dashed line is a No. This table summarizes Section 25; the text governs (b.5). Not for the shoreland zone or agriculture under Article 7 Section 3 (b.2, b.4).],
+  )
+
+  // ---- small pieces --------------------------------------------------------------
+  let T(size: fs, fill: ink, weight: "regular", ..args, body) = text(
+    font: "Barlow", stretch: 75%, size: size, fill: fill, weight: weight, ..args, body)
+  let ital(body) = box(skew(ax: -11deg, reflow: false, body))
+  let refnote(s) = T(size: 8.97pt, fill: gray)[#s]
+
+  // Lines: a polyline through `pts` (absolute), optional rounded bends.
+  let poly(pts, stroke) = place(top + left, curve(stroke: stroke,
+    curve.move(pts.first()), ..pts.slice(1).map(p => curve.line(p))))
+  let arrow-r(x, y, c: gray) = place(top + left, polygon(fill: c,
+    (x - 4.5pt, y - 3pt), (x, y), (x - 4.5pt, y + 3pt)))
+  let arrow-d(x, y, c: gray) = place(top + left, polygon(fill: c,
+    (x - 3pt, y - 4.5pt), (x, y), (x + 3pt, y - 4.5pt)))
+  let thin  = (paint: line-gray, thickness: 0.9pt)
+  let thin-no = (paint: line-gray, thickness: 0.9pt, dash: (4pt, 3pt))
+  let top-gray = (paint: gray, thickness: 1.1pt)
+  let top-no = (paint: gray, thickness: 1.1pt, dash: (4pt, 3pt))
+  let yes-ink = (paint: ink, thickness: 1.9pt, cap: "butt", join: "round")
+
+  // An answer word (Yes / No): italic, on a white halo so it reads over lines.
+  let answer(w) = {
+    let t(s) = T(size: 9.2pt, weight: "medium", ..s, w)
+    ital(box(place(t((stroke: 2.5pt + white))) + t(())))
+  }
+
+  // Chip icons, drawn so they never depend on a font's symbol glyphs.
+  let icon(name) = box(width: 6pt, height: 6pt, baseline: 0.4pt, {
+    let s = (paint: white, thickness: 1.1pt, cap: "round", join: "round")
+    if name == "check" { place(curve(stroke: s, curve.move((0.5pt, 3.2pt)), curve.line((2.3pt, 5.2pt)), curve.line((5.6pt, 0.6pt)))) }
+    else if name == "cross" { place(curve(stroke: s, curve.move((0.7pt, 0.7pt)), curve.line((5.3pt, 5.3pt)), curve.move((5.3pt, 0.7pt)), curve.line((0.7pt, 5.3pt)))) }
+    else if name == "triangle" { place(polygon(fill: white, (0pt, 5.6pt), (3pt, 0.4pt), (6pt, 5.6pt))) }
+    else if name == "diamond" { place(polygon(fill: white, (3pt, 0.8pt), (5.4pt, 3pt), (3pt, 5.2pt), (0.6pt, 3pt))) }
+    else if name == "arrow" { place(curve(stroke: s, curve.move((0.3pt, 3pt)), curve.line((5.6pt, 3pt)), curve.move((3.4pt, 0.9pt)), curve.line((5.6pt, 3pt)), curve.line((3.4pt, 5.1pt)))) }
+  })
+  let chip(kind) = {
+    let k = kinds.at(kind)
+    box(fill: k.c, radius: 1.5pt, height: 12.2pt, inset: (x: 3.5pt), align(horizon,
+      icon(k.icon) + h(2.6pt) + T(size: 7.2pt, weight: "semibold", fill: white, tracking: 0.35pt, upper(k.label))))
+  }
+
+  let body-par(body, align-to: left) = {
+    set par(leading: 4.6pt, spacing: 4.6pt, justify: false)
+    set block(spacing: 0pt)
+    align(align-to, body)
+  }
+
+  // A situation box.
+  let act-box(body) = block(width: col.act.w, fill: act-fill, radius: 4pt,
+    inset: (x: 6pt, top: 6.5pt, bottom: 7pt), body-par(T(body)))
+
+  // A question: a hexagon around centred text. `deadline` gives the amber outline.
+  let hex(body, ref, w, deadline: false) = {
+    let ind = 9pt
+    let inner = block(width: w - 2 * ind - 1pt, body-par(align-to: center,
+      T(body) + if ref != none { [ ] + refnote(ref) }))
+    context {
+      let m = measure(inner)
+      let h = m.height + 19pt
+      let (fill, st) = if deadline { (amber.transparentize(88%), 1.6pt + amber) } else { (white, 1pt + ink) }
+      box(width: w, height: h, {
+        place(polygon(fill: fill, stroke: st,
+          (ind, 0pt), (w - ind, 0pt), (w, h / 2), (w - ind, h), (ind, h), (0pt, h / 2)))
+        place(center + horizon, inner)
+      })
+    }
+  }
+
+  // An outcome card: tinted, a bar on the left, chip + reference, the answer, a note.
+  let card(x) = {
+    let k = kinds.at(x.kind)
+    let refline = {
+      if k.legal != none { ital(T(size: 8.97pt, fill: ink)[#k.legal]) + T(size: 8.97pt, fill: gray)[ · ] }
+      refnote(x.ref)
+    }
+    block(width: col.out.w, fill: k.c.transparentize(94%), radius: 4pt,
+      inset: (left: 9pt, right: 6pt, top: 3.5pt, bottom: 6pt), {
+        set block(spacing: 0pt)
+        grid(columns: (auto, 1fr), align: (left + horizon, right + horizon), chip(x.kind), refline)
+        v(3.4pt)
+        body-par(T(x.body))
+        if x.note != none {
+          v(2.6pt)
+          body-par(T(size: 8.5pt, fill: gray, x.note))
+        }
+      })
+  }
+
+  // An outcome under a top-row question: no card, label above, centred text.
+  let card-plain(x) = {
+    set align(center)
+    set block(spacing: 0pt)
+    chip(x.kind)
+    v(2.4pt)
+    body-par(align-to: center, T(x.body) + [ ] + refnote(x.ref))
+  }
+
+  let badge(n, size: 10.5pt) = circle(radius: 7pt, fill: ink, inset: 0pt,
+    align(center + horizon, T(size: size, weight: "bold", fill: white)[#n]))
+
+  // ---- the chart ---------------------------------------------------------------
+  let table-8-2(data: chart) = context {
+    let H(c) = measure(c).height
+    let out = ()      // placed things, in drawing order
+    let P(x, y, c) = place(top + left, dx: x, dy: y, c)
+    let bar(x, y, h, c) = place(top + left, dx: x, dy: y, rect(width: 3pt, height: h, fill: c, radius: 1.5pt))
+
+    // Caption and its rule.
+    out.push(P(0pt, 0pt, T(size: 10pt, weight: "bold", fill: blue, tracking: 0.4pt)[TABLE 8.2 NONCONFORMITY AT A GLANCE]))
+    out.push(place(top + left, dy: 15.5pt, line(length: W, stroke: 1pt + blue)))
+
+    // ---- top row: START, step 1, step 2 ----
+    let y0 = 26pt
+    let start = block(width: col.act.w, stroke: 1.4pt + ink, radius: 14pt, fill: white,
+      inset: (x: 6pt, top: 10pt, bottom: 9pt), body-par(align-to: center, T(data.start)))
+    let q1 = hex(data.step1.t, data.step1.ref, col.q.w)
+    let q2 = hex(data.step2.t, data.step2.ref, col.q.w)
+    let hs = (H(start), H(q1), H(q2))
+    let rowH = calc.max(..hs)
+    let ys = hs.map(h => y0 + (rowH - h) / 2)
+    let xs = (col.act.x, col.q.x, col.out.x)
+    let mid = y0 + rowH / 2
+    // lines between them
+    out.push(poly(((xs.at(0) + col.act.w, mid), (xs.at(1), mid)), top-gray)); out.push(arrow-r(xs.at(1), mid))
+    out.push(poly(((xs.at(1) + col.q.w, mid), (xs.at(2), mid)), yes-ink)); out.push(arrow-r(xs.at(2), mid))
+    let gapmid = (xs.at(1) + col.q.w + xs.at(2)) / 2
+    out.push(place(top + left, dx: gapmid - 7pt, dy: mid - 16pt, answer[Yes]))
+    out.push(poly(((xs.at(2) + col.q.w, mid), (join-x, mid)), top-no))
+    out.push(place(top + left, dx: (xs.at(2) + col.q.w + join-x) / 2 - 5pt, dy: mid - 16pt, answer[No]))
+    out.push(P(xs.at(0), ys.at(0), start))
+    out.push(P(xs.at(0) + (col.act.w - 48pt) / 2, ys.at(0) - 6pt, box(width: 48pt, height: 12.6pt, fill: ink, radius: 2pt,
+      align(center + horizon, T(size: 8.6pt, weight: "bold", fill: white, tracking: 0.8pt)[START]))))
+    out.push(P(xs.at(1), ys.at(1), q1))
+    out.push(P(xs.at(2), ys.at(2), q2))
+    out.push(P(xs.at(1) + 14pt - 7pt, ys.at(1) - 9pt, badge(1)))
+    out.push(P(xs.at(2) + 14pt - 7pt, ys.at(2) - 9pt, badge(2)))
+    // the outcomes under steps 1 and 2, on one baseline
+    let base = y0 + rowH
+    let downY = base + 22pt
+    let downs = ((xs.at(1), ys.at(1) + hs.at(1), data.step1.no, "No", top-no, gray),
+                 (xs.at(2), ys.at(2) + hs.at(2), data.step2.yes, "Yes", yes-ink, ink))
+    let downH = 0pt
+    for (x, yb, oc, w, st, ac) in downs {
+      let cx = x + col.q.w / 2
+      out.push(poly(((cx, yb), (cx, downY)), st)); out.push(arrow-d(cx, downY, c: ac))
+      out.push(place(top + left, dx: cx + 4pt, dy: (yb + downY) / 2 - 8pt, answer(w)))
+      let cw = 130pt
+      let c = block(width: cw, card-plain(oc))
+      out.push(P(cx - cw / 2, downY + 2pt, c))
+      downH = calc.max(downH, H(c))
+    }
+
+    // ---- column heads ----
+    let yh = downY + 2pt + downH + 12pt
+    let heads = (col.act.x, col.q.x, col.out.x)
+    for (i, x) in heads.enumerate() {
+      out.push(P(x, yh, T(size: 9.2pt, weight: "bold", fill: gray, tracking: 0.8pt, upper(data.heads.at(i)))))
+    }
+    out.push(P(col.act.x - 11pt - 7pt, yh - 2.2pt, badge(3)))
+    let ytree = yh + 9.2pt + 7pt + 4pt
+
+    // ---- families ----
+    let y = ytree
+    let fams = ()
+    for (fi, f) in data.families.enumerate() {
+      let fy = y
+      let rows = ()
+      for r in f.rows {
+        let a = act-box(r.act)
+        let ah = H(a)
+        if "q" in r {
+          let q = hex(r.q, r.qref, col.q.w, deadline: true)
+          let c1 = card(r.yes)
+          let c2 = card(r.no)
+          let blockH = H(c1) + card-gap + H(c2)
+          let rh = calc.max(ah, H(q), blockH)
+          rows.push((y: y, h: rh, a: a, ah: ah, q: q, qh: H(q), cards: ((c1, H(c1), "Yes", r.yes.kind), (c2, H(c2), "No", r.no.kind)), bh: blockH))
+          y += rh + row-gap
+        } else {
+          let c = card(r.out)
+          let rh = calc.max(ah, H(c))
+          rows.push((y: y, h: rh, a: a, ah: ah, q: none, cards: ((c, H(c), none, r.out.kind),), bh: H(c)))
+          y += rh + row-gap
+        }
+      }
+      let fh = y - row-gap - fy
+      fams.push((y: fy, h: fh))
+      // band and family bar
+      out.push(place(top + left, dx: col.fam.x, dy: fy, rect(width: W - col.fam.x, height: fh,
+        fill: if calc.even(fi) { band-a } else { band-b })))
+      out.push(place(top + left, dx: col.fam.x, dy: fy, rect(width: col.fam.w, height: fh, fill: gray, radius: 3pt)))
+      out.push(P(col.fam.x + 6pt, fy + 5pt, block(width: col.fam.w - 10pt, {
+        set block(spacing: 0pt)
+        body-par(T(size: 9.8pt, weight: "bold", fill: white, upper(f.title)))
+        v(3pt)
+        body-par(T(size: 9.2pt, fill: fam-sub, f.sub))
+      })))
+      // rows
+      for r in rows {
+        let ay = r.y + (r.h - r.ah) / 2
+        let amid = ay + r.ah / 2
+        out.push(poly(((col.fam.x + col.fam.w, amid), (col.act.x, amid)), thin)); out.push(arrow-r(col.act.x, amid))
+        out.push(P(col.act.x, ay, r.a))
+        let cy = r.y + (r.h - r.bh) / 2
+        if r.q == none {
+          let (c, ch, _, kd) = r.cards.first()
+          let cmid = cy + ch / 2
+          out.push(poly(((col.act.x + col.act.w, amid), (col.out.x, cmid)), thin)); out.push(arrow-r(col.out.x, cmid))
+          out.push(P(col.out.x, cy, c)); out.push(bar(col.out.x, cy, ch, kinds.at(kd).c))
+        } else {
+          let qy = r.y + (r.h - r.qh) / 2
+          let qmid = qy + r.qh / 2
+          out.push(poly(((col.act.x + col.act.w, amid), (col.q.x, qmid)), thin)); out.push(arrow-r(col.q.x, qmid))
+          let xm = col.q.x + col.q.w + bend
+          let cyy = cy
+          for (c, ch, w, kd) in r.cards {
+            let cmid = cyy + ch / 2
+            let st = if w == "Yes" { yes-ink } else { thin-no }
+            let ac = if w == "Yes" { ink } else { gray }
+            let g = if cmid < qmid { -1 } else { 1 }
+            let rr = 4pt
+            out.push(place(top + left, curve(stroke: st,
+              curve.move((col.q.x + col.q.w, qmid)), curve.line((xm - rr, qmid)),
+              curve.quad((xm, qmid), (xm, qmid + g * rr)),
+              curve.line((xm, cmid - g * rr)),
+              curve.quad((xm, cmid), (xm + rr, cmid)),
+              curve.line((col.out.x, cmid)))))
+            out.push(arrow-r(col.out.x, cmid, c: ac))
+            out.push(place(top + left, dx: xm + 3pt, dy: cmid - 14pt, answer(w)))
+            out.push(P(col.out.x, cyy, c)); out.push(bar(col.out.x, cyy, ch, kinds.at(kd).c))
+            cyy += ch + card-gap
+          }
+          out.push(P(col.q.x, qy, r.q))
+        }
+      }
+      y += fam-gap - row-gap
+    }
+    let yend = y - fam-gap
+
+    // ---- the step-3 line: step 2's No, down and into each family ----
+    let ytop = ytree - 5pt
+    out.push(place(top + left, curve(stroke: (paint: ink, thickness: 1.6pt, dash: (5pt, 3pt)),
+      curve.move((join-x, mid)), curve.line((join-x, ytop)), curve.line((spine-x + 4pt, ytop)),
+      curve.quad((spine-x, ytop), (spine-x, ytop + 4pt)),
+      curve.line((spine-x, fams.last().y + 12pt)))))
+    for f in fams {
+      out.push(poly(((spine-x, f.y + 12pt), (col.fam.x - 0.5pt, f.y + 12pt)), (paint: ink, thickness: 1.6pt)))
+      out.push(arrow-r(col.fam.x, f.y + 12pt, c: ink))
+    }
+
+    // ---- footnote ----
+    let yf = yend + 10pt
+    out.push(place(top + left, dy: yf, line(length: W, stroke: 0.5pt + ink)))
+    let fn = block(width: W, body-par(T(size: 8.5pt, fill: gray, data.footnote)))
+    out.push(P(0pt, yf + 5pt, fn))
+    let total = yf + 5pt + H(fn)
+
+    box(width: W, height: total, out.join())
+  }
+  table-8-2()
+}]]
 ```
 
 ### d. GENERAL
@@ -944,7 +1306,7 @@ TABLE 8.1 NOTICES & PUBLIC HEARINGS
 2. A Nonconforming Condition may continue, and may be repaired and maintained.
 3. A Nonconforming Condition may be altered to reduce or end a nonconformity, and may not then return to it.
 4. A Nonconforming Condition may be expanded or altered in any way that meets this Code, and as Subsections h through l allow, if the change is not an Increase in Nonconformity.
-5. A replaced lighting fixture must meet this Code, whatever the cause of the loss.
+5. As 30-A M.R.S. §4364-B requires: "An accessory dwelling unit must be allowed on a lot that does not conform to the municipal zoning ordinance if the accessory dwelling unit does not further increase the nonconformity."
 
 ### e. INVOLUNTARY LOSS
 
@@ -967,40 +1329,38 @@ TABLE 8.1 NOTICES & PUBLIC HEARINGS
 ### g. ADMINISTRATION
 
 1. The owner bears the burden of showing that a nonconformity is lawful; the Town then bears the burden of proving any later unlawful expansion or alteration.
-2. Any credible evidence counts, including assessor records, aerial photography, tax or utility records, dated photographs, recorded instruments, prior permits, and sworn statements.
-3. The Code Enforcement Officer determines whether a Nonconforming Condition exists and, for a building, assigns its building type, components, roof type, and other features, in writing as a Written Interpretation under Article 8 Section 7. The determination states the district, the assigned features, the standards that apply, and the evidence relied on; explains each assignment by the building's massing, height, frontage placement, roof form, and street relationship; and is delivered to the owner. The appeal period under Article 8 Section 23 runs from delivery.
-4. The Code Enforcement Officer keeps a public register of every determination, approval, and extension under this Section, and reports an annual summary to the Planning Board and the Board of Selectmen.
-5. Where the Code Enforcement Officer forwards an application under this Section to the Planning Board under Article 8 Section 10.c.3 or Section 11.c.3, the Board applies this Section as the Code Enforcement Officer would: it must approve what this Section allows, and may impose conditions only to bring the project closer to conformity.
+    a. The owner may rely on any credible evidence, including assessor records, aerial photography, tax or utility records, dated photographs, recorded instruments, prior permits, and sworn statements.
+2. The Code Enforcement Officer determines whether a Nonconforming Condition exists and, for a building, assigns its building type, components, roof type, and other features, in writing as a Written Interpretation under Article 8 Section 7. The determination states the district, the assigned features, the standards that apply, and the evidence relied on; explains each assignment by the building's massing, height, frontage placement, roof form, and street relationship; and is delivered to the owner in writing. The 30-day appeal period under Article 8 Section 23 runs from the date of that delivery.
+3. The Code Enforcement Officer keeps a public register of every determination, approval, and extension under this Section, and reports an annual summary to the Planning Board and the Board of Selectmen.
+4. Where the Code Enforcement Officer forwards an application under this Section to the Planning Board under Article 8 Section 10.c.3 or Section 11.c.3, the Board applies this Section as the Code Enforcement Officer would: it must approve what this Section allows, and may impose conditions only to bring the project closer to conformity.
 
 ### h. LOTS
 
-1. A lawful lot of record does not merge with another lot, even in the same ownership, and may be built on as this Code allows; a Nonconforming Lot may not be further divided. Where 12 M.R.S. §§4807-A through 4807-D require lots to be combined, that law governs.
-2. Land may be added, and lot lines adjusted, if no lot becomes more nonconforming.
-3. As 30-A M.R.S. §4364-B requires: "An accessory dwelling unit must be allowed on a lot that does not conform to the municipal zoning ordinance if the accessory dwelling unit does not further increase the nonconformity."
-4. On a lot made nonconforming by this Code or an amendment to it, the minimum front, secondary front, side, and rear setbacks are reduced by right using Table 8.3, which the Code Enforcement Officer files with the Zoning Permit. Maximum setbacks are not reduced.
-5. The reduction applies as follows:
+1. A Nonconforming Lot may be built on as this Code allows, but may not be further divided. Where 12 M.R.S. §§4807-A through 4807-D require lots to be combined, that law governs.
+2. Land may be added to a Nonconforming Lot, or a lot line between it and an abutting lot adjusted, if neither lot becomes more nonconforming in width, depth, frontage, or area, and no building on either lot becomes more nonconforming in its setbacks.
+3. On a lot made nonconforming by this Code or an amendment to it, the minimum front, secondary front, side, and rear setbacks are reduced by right using Table 8.3, which the Code Enforcement Officer files with the Zoning Permit. Maximum setbacks may not be reduced. For example, in SD-Rural Highway (lot width 1000 ft; front setback 200 ft), a lot 300 ft wide is 70% short of the required width, so its front setback is reduced to 200 ft × 30% = 60 ft.
+4. Setbacks reduced under item 3 apply to the buildings and structures on the lot as follows:
     a. A primary building uses the Primary Building Placement setbacks, with a 5 ft floor; an accessory building or Additional Structure uses the Accessory Building Placement setbacks, with a 4 ft floor.
     b. No more than three Additional Structures on a lot may stand within the unreduced setback.
     c. A component attached to a building, such as a porch or deck, takes that building's reduced setback. D6 encroachments under Article 6 are unchanged.
     d. Structures under Article 7 Section 3.g.5 and 3.g.6 are neither reduced nor counted toward the three.
-6. For example, in SD-Rural Highway (width 1000 ft; front setback 200 ft), a 300 ft wide lot is 70% short: 200 ft × 30% = 60 ft.
 
 TABLE 8.3 REDUCED SETBACKS ON A NONCONFORMING LOT
 
-| Step | Calculation | D4 garage, 40 ft lot |
-|:--|:-----------------------------|:-------|
-| 1 | Required lot width, frontage, or area | 50 ft |
-| 2 | Actual lot width, frontage, or area | 40 ft |
-| 3 | Shortfall = (1 − 2) ÷ 1; the largest, if several | 20% |
-| 4 | Required minimum setback for the building and side | 8 ft |
-| 5 | 4 × (100% − 3), rounded up to the next half foot | 6.5 ft |
-| 6 | Floor: 5 ft primary; 4 ft accessory or Additional Structure | 4 ft |
-| 7 | Setback: the larger of 5 and 6, but never more than 4 | 6.5 ft |
+| Step | Calculation |
+|:--|:-----------------------------|
+| 1 | Required lot width, frontage, or area |
+| 2 | Actual lot width, frontage, or area |
+| 3 | Shortfall = (1 − 2) ÷ 1; the largest, if several |
+| 4 | Required minimum setback for the building and side |
+| 5 | 4 × (100% − 3), rounded up to the next half foot |
+| 6 | Floor: 5 ft primary; 4 ft accessory or Additional Structure |
+| 7 | Setback: the larger of 5 and 6, but never more than 4 |
 
 ### i. BUILDINGS
 
-1. A building lawfully existing on its Date of Nonconformity is deemed conforming as to form: building type, massing, components, roof, windows and doors, and shopfronts. Its dimensional nonconformities, such as setback, height, and lot coverage, remain nonconforming.
-2. Expansion is measured against the building type assigned under Subsection g.3.
+1. A building lawfully existing on its Date of Nonconformity is deemed conforming as to form: building type, massing, components, roof, windows and doors, and shopfronts. Its dimensional nonconformities, such as setbacks, building width and depth, floor area, number of stories, and floor heights, remain nonconforming.
+2. The expansion of a nonconforming building is measured against the building type assigned to it under Subsection g.2, as follows:
     a. The Main Building Mass may be widened or lengthened within the setbacks and the assigned type.
     b. Height may rise to the assigned type's limit, unless existing floor-to-ceiling heights already exceed it.
     c. Components meeting this Code may be added. Where the Main Building Mass exceeds the assigned type's square footage, the building may not exceed the sum permitted for the Main Building Mass, rear wing, and side wing.
@@ -1023,15 +1383,15 @@ TABLE 8.3 REDUCED SETBACKS ON A NONCONFORMING LOT
 
 ### k. SITE FEATURES
 
-1. Parking areas, fences, walls, and lighting follow Subsections d through f.
+1. A nonconforming parking area, fence, wall, or lighting installation may continue and be repaired (Subsection d); may be restored as it was after an Involuntary Loss (Subsection e); and, after Voluntary Demolition, must be replaced to meet this Code unless a Special Permit is obtained first (Subsection f).
 2. New or modified entrance drives serving a nonconforming parking area must meet this Code.
-3. A change of bulb or lighting intensity, and a replaced lighting fixture, must meet this Code.
+3. A change of bulb or lighting intensity, and a replaced lighting fixture, must meet this Code, even after an Involuntary Loss.
 
 ### l. THOROUGHFARES
 
 1. A Thoroughfare that does not meet its assigned Type under Article 3 Section 5 may continue as it is. General maintenance, such as patching, resealing, restriping, shoulder reshaping, and culvert replacement, is repair under Subsection d.2.
 2. An access way that served three or four dwelling units when Article 3 took effect, over the Driveway threshold of Article 3 Section 7.C, may continue as it is until substantially reconstructed or until the dwelling units it serves increase (Article 3 Section 7.F.1).
-3. Substantial reconstruction is Voluntary Demolition of a Thoroughfare, including improvement toward conformity. It must meet the assigned Type unless a Special Permit is obtained first under Subsection f.1. Restoring a Thoroughfare after an Involuntary Loss under Subsection e.1 is not substantial reconstruction. In addition:
+3. Substantial reconstruction is Voluntary Demolition of a Thoroughfare, including improvement toward conformity. It must meet the assigned Type unless a Special Permit is obtained first under Subsection f.1. Restoring a Thoroughfare after an Involuntary Loss under Subsection e.1 is not substantial reconstruction. When a Thoroughfare is substantially reconstructed:
     a. where the existing right-of-way prevents a Type standard from being met without more land, the Permitting Authority must approve the most conforming design that fits within the existing right-of-way, and may require changes only to bring it closer to the Type;
     b. the Code Enforcement Officer or Planning Board may require a 20 ft wide easement at the end of a dead-end road, in line with it, for pedestrians or utilities; and
     c. the Permitting Authority may require a 50 ft wide easement there for the road's continuation.

@@ -293,7 +293,11 @@ def test_breakdown_and_render_paths_agree_on_the_real_corpus(monkeypatch):
     sub-clause into its parent line, so any new text with sub-items (Article 7
     Section 3.e.5's a-c) is counted once rewrapped and four times as marked.
     The two used to agree only by coincidence of the corpus. What this test
-    guards is that every OTHER normaliser treats both paths alike."""
+    guards is that every OTHER normaliser treats both paths alike.
+
+    Fenced blocks are counted as one item on both paths (2026-12-09, Table 8.2
+    as a drawn chart): that is a counting rule, the one the redline renders by,
+    not a normaliser, so the comparison masks them too."""
     import subprocess
 
     monkeypatch.setattr(nz, "_rewrap", lambda text: text)
@@ -309,8 +313,8 @@ def test_breakdown_and_render_paths_agree_on_the_real_corpus(monkeypatch):
         new = (REPO / "source" / cur).read_text()
 
         comparison = nz._marked(
-            nz.normalize(old.stdout, amap=AMAP, is_baseline_side=True).splitlines(),
-            nz.normalize(new, amap=AMAP, is_baseline_side=False).splitlines())
+            nz._mask_fenced(nz.normalize(old.stdout, amap=AMAP, is_baseline_side=True).splitlines()),
+            nz._mask_fenced(nz.normalize(new, amap=AMAP, is_baseline_side=False).splitlines()))
         render = nz.changed_line_count(old.stdout, new, amap=AMAP)
         assert comparison == render, (
             f"{cur}: the reviewed count ({comparison}) and the rendered count "
@@ -755,3 +759,17 @@ def test_report_omits_rewrap_without_a_new_side():
     """rewrap compares BOTH sides; the resolver has only the old one."""
     assert "rewrap" not in nz.report("x\n", amap=AMAP)
     assert "rewrap" in nz.report("x\n", "x\n", amap=AMAP)
+
+
+def test_a_changed_raw_block_counts_as_one_marked_item():
+    """The redline masks each fenced block to one token and marks a changed
+    block as one unit (redline-text.py mask_blocks), so the count must too: a
+    chart redrawn in 300 lines of Typst is one changed figure, like one changed
+    line (one out, one in), not 300 changed lines."""
+    old = "Intro.\n\n```{=typst}\n#box[A chart]\n```\n\nAfter.\n"
+    new = ("Intro.\n\n```{=typst}\n" + "\n".join(f"// line {i}" for i in range(300))
+           + "\n#box[The chart redrawn]\n```\n\nAfter.\n")
+    assert nz.changed_line_count(old, new, amap=AMAP) == 2
+    assert nz.changed_line_count(new, new, amap=AMAP) == 0
+    # prose around a block is still counted line by line
+    assert nz.changed_line_count(old, new.replace("After.", "Later."), amap=AMAP) == 4
