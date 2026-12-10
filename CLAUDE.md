@@ -51,6 +51,8 @@ Ben has asked for each of these; most exist because a mistake here is public or 
   permit-review app in `build/permit-review/`.
 - `releases/<version>/` — shipped deliverables. Release PDFs are gitignored (rebuild from tags).
 - `memos/` — justification and analysis memos, rendered with `build/build-memo.sh`.
+- `forms/` — Town forms outside the Code (the Nonconformity Setback Worksheet), built by
+  `build/build-form.sh`; not release deliverables, PDFs gitignored.
 - `plans/` — implementation plans; `build/ADOPTION-SPEC.md` — the adoption design (authoritative).
 - `docs/` — the baseline (see rule 2).
 

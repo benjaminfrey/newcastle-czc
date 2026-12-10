@@ -22,6 +22,15 @@ instructions. Update it when an item opens or closes; move closed items to `HIST
   separately from Right to Farm. Then **Civic Buildings, Civic Spaces and Civic Amenities** on
   branch `civic-buildings-and-spaces` (created 2026-10-06 from `main`; no commits yet). Keep both
   branches.
+- **Nonconformity v1.4 — reduced setbacks (§25.h.3–4).** Table 8.3 left the Code (Ben,
+  2026-12-10): h.3 states the rule, and the CEO records it on the Nonconformity Setback Worksheet,
+  a Town form outside the Code (`forms/`, `build/build-form.sh`; blank and example copies). For
+  counsel: does "rounded up to the next half foot" move a figure already on a half foot
+  (15.0 → 15.5)? For the Board: (a) a lot nonconforming only in depth is eligible under h.3 but has
+  no shortfall in width, frontage or area — is it reduced, and by what? (b) is the Frontage Zone
+  Setback (on the D3, D4 and SD placement tables) a "minimum front setback" that h.3 reduces?
+  (c) an area shortfall cuts each setback by the same share (25% short in area ≈ 13% short in
+  each dimension) — intended? Any answer changes both h.3 and the worksheet (a test ties them).
 - **Article 3 formatting cleanup** (Ben, 2026-12-09): Article 3 opens 38 standards with a bold
   run-in label ("**Sidewalk.** A sidewalk shall…"), which the 2020 Code never does. Fix it to the
   Code's pattern (plain numbered standards; a lettered subsection only where there is more than
