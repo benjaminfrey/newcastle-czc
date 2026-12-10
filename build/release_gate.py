@@ -11,7 +11,11 @@ staged release against its plan (Ruling 10). It refuses; it does not report.
     footer, and `printed - physical` is the SAME on every numbered page
     (logical == physical, the parity invariant that an uncounted front note or
     a missing page breaks);
-  - nothing is present that the plan does not name. Allowed extra: an existing
+  - each planned file sits in its folder by the release layout
+    (release_layout.py: markdown/, pdf/, records/, or the top for the
+    Summary and the Use Table Changes memo; Ben, 2026-12-10).
+  - nothing is present that the plan does not name, at the top or in a
+    layout folder; any other folder, or a folder inside one, is refused. Allowed extra: an existing
     `Summary of Changes <version>.pdf`. Hidden files (names starting with ".")
     are NOT exempt: a stray .DS_Store or leaf scratch file is a problem.
   - the offset must be EVEN: an odd one puts every recto on a verso.
@@ -36,6 +40,9 @@ import sys
 from pathlib import Path
 
 import pymupdf
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from release_layout import SUBDIRS, subdir  # noqa: E402
 
 FOOTER_NUMBER = re.compile(
     r"Newcastle Core Zoning Code\s*\|\s*(\d+)|(\d+)\s*\|\s*Newcastle Core Zoning Code")
@@ -82,15 +89,16 @@ def _planned(plan):
     return names, problems
 
 
-def _name_problem(dir, name):
+def _name_problem(dir, name, sub=""):
     if (not name or "/" in name or "\\" in name or name in (".", "..")
             or "\0" in name):
         return f"{name}: planned name is not a bare filename"
-    f = dir / name
+    where = dir / sub if sub else dir
+    f = where / name
     if f.is_symlink():
         return f"{name}: planned file is a symlink"
-    if f.resolve().parent != dir.resolve():
-        return f"{name}: planned file is not directly inside the release directory"
+    if f.resolve().parent != where.resolve():
+        return f"{name}: planned file is not directly inside its folder of the release directory"
     return None
 
 
@@ -98,7 +106,7 @@ def check(plan, dir):
     dir = Path(dir)
     planned, problems = _planned(plan)
     version = plan.get("version") if isinstance(plan, dict) else None
-    allowed = {n for n, _ in planned}
+    allowed = {(f"{subdir(n, k)}/{n}" if subdir(n, k) else n) for n, k in planned}
     if isinstance(version, str) and version:
         allowed.add(f"Summary of Changes {version}.pdf")
     seen = set()
@@ -107,13 +115,14 @@ def check(plan, dir):
             problems.append(f"{name}: planned twice in the plan")
             continue
         seen.add(name)
-        bad = _name_problem(dir, name)
+        sub = subdir(name, kind)
+        bad = _name_problem(dir, name, sub)
         if bad:
             problems.append(bad)
             continue
-        f = dir / name
+        f = (dir / sub / name) if sub else (dir / name)
         if not f.is_file():
-            problems.append(f"{name}: planned file is missing")
+            problems.append(f"{sub + '/' if sub else ''}{name}: planned file is missing")
             continue
         if f.stat().st_size == 0:
             problems.append(f"{name}: file is empty")
@@ -158,6 +167,17 @@ def check(plan, dir):
                         f"rectos would fall on versos")
     if dir.is_dir():
         for f in sorted(dir.iterdir()):
+            if f.is_dir() and not f.is_symlink():
+                if f.name not in SUBDIRS:
+                    problems.append(f"{f.name}: folder is not in the release layout")
+                    continue
+                for g in sorted(f.iterdir()):
+                    rel = f"{f.name}/{g.name}"
+                    if g.is_dir() and not g.is_symlink():
+                        problems.append(f"{rel}: folder is not in the release layout")
+                    elif rel not in allowed:
+                        problems.append(f"{rel}: file is not in the release plan")
+                continue
             if f.name in allowed:
                 continue
             problems.append(f"{f.name}: file is not in the release plan")

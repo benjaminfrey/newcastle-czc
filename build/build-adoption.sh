@@ -242,7 +242,9 @@ ADOPTION_MODE=meeting ADOPTION_EVENT_DATE="$MEETING_DATE" \
 [ -d "$OUT" ] || { echo "build-adoption.sh: the driver succeeded but $OUT does not exist." >&2; exit 1; }
 
 # The freeze provenance record, read and enforced by build-adopted.sh.
-PROVENANCE="$OUT/frozen-from.json"
+# records/, beside release-plan.json and ships.json (release layout, Ben 2026-12-10).
+mkdir -p "$OUT/records"
+PROVENANCE="$OUT/records/frozen-from.json"
 if ! python3 - "$PROVENANCE" "$VERSION" "$MEETING_DATE" "$FREEZE_DATE" \
          "$FROZEN_COMMIT" "$FROZEN_SOURCE_TREE" <<'PYEOF'
 import json, sys
@@ -276,7 +278,8 @@ echo "Town Meeting edition $VERSION built into releases/$VERSION/"
 echo "Frozen from commit $FROZEN_COMMIT (source tree $FROZEN_SOURCE_TREE)"
 echo
 echo "NEXT:"
-echo "  1. Write the Summary by hand in releases/$VERSION/ (replace the generated skeleton),"
+echo "  1. Write the Summary by hand in releases/$VERSION/ (replace the generated skeleton;"
+echo "     the Code is in markdown/ and pdf/, the records in records/),"
 echo "     then render it: build-adoption.sh $VERSION \"$MEETING_DATE\" --render-summary"
 echo "  (To re-freeze, first remove releases/$VERSION/ -- the driver refuses an existing packet.)"
 echo "  2. Commit releases/$VERSION/ and tag $VERSION at that commit."

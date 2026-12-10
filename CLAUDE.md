@@ -55,7 +55,9 @@ Ben has asked for each of these; most exist because a mistake here is public or 
 - `build/` — build and release scripts, `article-manifest.json` (which units and data belong to
   which Article), tests in `build/tests/`, the GIS pipeline in `build/street-types/`, the
   permit-review app in `build/permit-review/`.
-- `releases/<version>/` — shipped deliverables. Release PDFs are gitignored (rebuild from tags).
+- `releases/<version>/` — shipped deliverables: the Summary (and any Use Table Changes memo) at
+  the top, then `markdown/`, `pdf/` and `records/` (from v1.3.1-draft on). Release and form PDFs
+  are gitignored: they don't travel through a merge, so build in the main checkout or copy them.
 - `memos/` — justification and analysis memos, rendered with `build/build-memo.sh`.
 - `forms/` — Town forms outside the Code (the Nonconformity Setback Worksheet), built by
   `build/build-form.sh`; not release deliverables, PDFs gitignored.

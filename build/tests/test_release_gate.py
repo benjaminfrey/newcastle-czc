@@ -45,9 +45,10 @@ def run_cli(plan_dict, d, tmp_path):
 @pytest.fixture
 def rel(tmp_path):
     d = tmp_path / "rel"
-    d.mkdir()
-    make_pdf(d / "a.pdf", [1, 2, 3])
-    (d / "a.md").write_text("text\n")
+    (d / "pdf").mkdir(parents=True)
+    (d / "markdown").mkdir()
+    make_pdf(d / "pdf" / "a.pdf", [1, 2, 3])
+    (d / "markdown" / "a.md").write_text("text\n")
     return d
 
 
@@ -65,37 +66,37 @@ def test_missing_planned_file(rel):
 
 
 def test_zero_byte_file(rel):
-    (rel / "a.md").write_text("")
+    (rel / "markdown" / "a.md").write_text("")
     probs = release_gate.check(plan("a.pdf", "a.md"), rel)
     assert len(probs) == 1 and "a.md" in probs[0]
 
 
 def test_gap_in_numbers_is_refused(rel):
-    make_pdf(rel / "a.pdf", [1, 2, 4])
+    make_pdf(rel / "pdf" / "a.pdf", [1, 2, 4])
     probs = release_gate.check(plan("a.pdf", "a.md"), rel)
     assert len(probs) == 1 and "a.pdf" in probs[0]
 
 
 def test_unnumbered_front_matter_then_constant_offset_passes(rel):
-    make_pdf(rel / "a.pdf", [None, None, 1, 2, 3])
+    make_pdf(rel / "pdf" / "a.pdf", [None, None, 1, 2, 3])
     assert release_gate.check(plan("a.pdf", "a.md"), rel) == []
 
 
 def test_no_printed_number_is_refused(rel):
-    make_pdf(rel / "a.pdf", [None, None])
+    make_pdf(rel / "pdf" / "a.pdf", [None, None])
     probs = release_gate.check(plan("a.pdf", "a.md"), rel)
     assert len(probs) == 1 and "a.pdf" in probs[0]
 
 
 def test_reversed_footer_form_is_read(rel):
-    make_pdf(rel / "a.pdf", [1, 2], footer="{n} | Newcastle Core Zoning Code")
-    assert release_gate.footer_numbers(rel / "a.pdf") == [(1, 1), (2, 2)]
+    make_pdf(rel / "pdf" / "a.pdf", [1, 2], footer="{n} | Newcastle Core Zoning Code")
+    assert release_gate.footer_numbers(rel / "pdf" / "a.pdf") == [(1, 1), (2, 2)]
     assert release_gate.check(plan("a.pdf", "a.md"), rel) == []
 
 
 def test_body_numbers_outside_the_band_are_ignored(rel):
     # body text carries "12"; only the footer band counts
-    assert release_gate.footer_numbers(rel / "a.pdf") == [(1, 1), (2, 2), (3, 3)]
+    assert release_gate.footer_numbers(rel / "pdf" / "a.pdf") == [(1, 1), (2, 2), (3, 3)]
 
 
 def test_unplanned_file_is_refused(rel):
@@ -116,13 +117,13 @@ def test_hidden_files_are_refused(rel):
 
 
 def test_unopenable_pdf_is_a_problem_not_a_traceback(rel):
-    (rel / "a.pdf").write_bytes(b"not a pdf at all")
+    (rel / "pdf" / "a.pdf").write_bytes(b"not a pdf at all")
     probs = release_gate.check(plan("a.pdf", "a.md"), rel)
     assert len(probs) == 1 and "a.pdf" in probs[0]
 
 
 def test_cli_lists_every_problem(rel, tmp_path):
-    make_pdf(rel / "a.pdf", [1, 3])
+    make_pdf(rel / "pdf" / "a.pdf", [1, 3])
     (rel / "stray.txt").write_text("x")
     r = run_cli(plan("a.pdf", "a.md", "gone.md"), rel, tmp_path)
     assert r.returncode == 1
@@ -132,7 +133,7 @@ def test_cli_lists_every_problem(rel, tmp_path):
 
 
 def test_odd_constant_offset_is_refused(rel):
-    make_pdf(rel / "a.pdf", [None, 1, 2])  # numbered from physical page 2: offset -1
+    make_pdf(rel / "pdf" / "a.pdf", [None, 1, 2])  # numbered from physical page 2: offset -1
     probs = release_gate.check(plan("a.pdf", "a.md"), rel)
     assert len(probs) == 1 and "a.pdf" in probs[0] and "-1" in probs[0]
 
@@ -146,7 +147,7 @@ def test_planned_name_must_be_a_bare_filename(rel, tmp_path, name):
 
 def test_planned_symlink_is_refused(rel, tmp_path):
     other = make_pdf(tmp_path / "other.pdf", [1, 2])
-    (rel / "x.pdf").symlink_to(other)
+    (rel / "pdf" / "x.pdf").symlink_to(other)
     probs = release_gate.check(plan("a.pdf", "x.pdf"), rel)
     assert any("x.pdf" in p and "symlink" in p for p in probs)
 
@@ -205,6 +206,8 @@ def test_real_memo_passes_under_use_table_changes(memo):
 
 
 def test_real_memo_refused_under_a_code_kind(memo):
+    (memo / "pdf").mkdir()
+    (memo / "m.pdf").rename(memo / "pdf" / "m.pdf")
     probs = release_gate.check(kind_plan("standalone", "m.pdf"), memo)
     assert len(probs) == 1 and "m.pdf" in probs[0]
 
@@ -235,3 +238,44 @@ def test_bad_artifact_kind_is_a_refusal_not_a_traceback(rel, tmp_path, kind):
     r = run_cli(p, rel, tmp_path)
     assert r.returncode == 1 and "release_gate: " in r.stderr
     assert "Traceback" not in r.stderr
+
+
+# --- the folder layout (Ben, 2026-12-10; specs/2026-12-10-release-folder-layout-design.md)
+
+def test_planned_files_are_checked_in_their_folders(rel):
+    rec = rel / "records"
+    rec.mkdir()
+    (rec / "ships.json").write_text("{}")
+    (rel / f"Summary of Changes {VER}.md").write_text("# Summary\n")
+    p = {"version": VER, "artifacts": [
+        {"kind": "standalone", "article": 1, "files": ["a.pdf", "a.md"]},
+        {"kind": "summary", "article": None, "files": [f"Summary of Changes {VER}.md"]},
+        {"kind": "record", "article": None, "files": ["ships.json"]}]}
+    assert release_gate.check(p, rel) == []
+
+
+def test_a_file_in_the_wrong_folder_is_refused(rel):
+    (rel / "markdown" / "a.md").rename(rel / "pdf" / "a.md")
+    probs = release_gate.check(plan("a.pdf", "a.md"), rel)
+    assert "markdown/a.md: planned file is missing" in probs
+    assert "pdf/a.md: file is not in the release plan" in probs
+
+
+def test_a_stray_file_in_a_folder_is_refused(rel):
+    (rel / "pdf" / ".DS_Store").write_text("x")
+    probs = release_gate.check(plan("a.pdf", "a.md"), rel)
+    assert probs == ["pdf/.DS_Store: file is not in the release plan"]
+
+
+def test_an_unknown_folder_or_deeper_nesting_is_refused(rel):
+    (rel / "extras").mkdir()
+    (rel / "pdf" / "sub").mkdir()
+    probs = release_gate.check(plan("a.pdf", "a.md"), rel)
+    assert "extras: folder is not in the release layout" in probs
+    assert "pdf/sub: folder is not in the release layout" in probs
+
+
+def test_a_flat_code_file_is_refused(rel):
+    make_pdf(rel / "a.pdf", [1, 2, 3])
+    probs = release_gate.check(plan("a.pdf", "a.md"), rel)
+    assert probs == ["a.pdf: file is not in the release plan"]

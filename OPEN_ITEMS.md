@@ -32,6 +32,13 @@ instructions. Update it when an item opens or closes; move closed items to `HIST
   district sets a lot depth or lot area, so h.2 drops depth and h.3 measures the shortfall by width
   or frontage only; the Frontage Zone Setback is reduced like the other minimums. A future
   amendment that adds a lot-depth or lot-area minimum must decide how it reduces setbacks.
+- **Permit-review app and the release layout** (2026-12-10): Town Meeting packets now keep
+  `frozen-from.json` in `records/`, and the adopted edition's `.md` is in `markdown/`.
+  `build/permit-review/ruleset_build/build_edition.py` reads both at the top of the folder
+  (`releases/<tag>/frozen-from.json`, `releases/<tag>-adopted/Newcastle CZC (Adopted <tag>).md`).
+  Before the next adoption it must read `records/frozen-from.json` and
+  `markdown/Newcastle CZC (Adopted <tag>).md`, keeping the flat paths as a fallback for v1.0.
+  Until then it refuses (fails closed) with a message that points at the wrong fix.
 - **Article 3 formatting cleanup** (Ben, 2026-12-09): Article 3 opens 38 standards with a bold
   run-in label ("**Sidewalk.** A sidewalk shall…"), which the 2020 Code never does. Fix it to the
   Code's pattern (plain numbered standards; a lettered subsection only where there is more than
