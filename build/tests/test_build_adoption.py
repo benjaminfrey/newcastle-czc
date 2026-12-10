@@ -326,7 +326,8 @@ def test_freeze_calls_the_driver_in_meeting_mode_and_writes_provenance(tmp_path,
     assert argv[:3] == ["v9.0", "January 2, 2027", f"--old-ver={baseline}"], argv
     assert "--calls" not in argv
     assert "MODE=meeting DATE=March 15, 2027" in argv
-    prov = json.loads((wt / "releases" / "v9.0" / "frozen-from.json").read_text())
+    assert not (wt / "releases" / "v9.0" / "frozen-from.json").exists()
+    prov = json.loads((wt / "releases" / "v9.0" / "records" / "frozen-from.json").read_text())
     assert set(prov) == {"_README", "version", "meeting_date", "frozen_on",
                          "frozen_from_commit", "frozen_source_tree"}
     assert prov["version"] == "v9.0"
@@ -356,7 +357,7 @@ def test_failure_after_the_driver_placed_the_packet_says_so(tmp_path, wt):
     assert r.returncode == 1
     assert "nothing was frozen" not in r.stderr
     assert "incomplete" in r.stderr and "releases/v9.0" in r.stderr
-    assert not (wt / "releases" / "v9.0" / "frozen-from.json").exists()
+    assert not (wt / "releases" / "v9.0" / "records" / "frozen-from.json").exists()
 
 
 @pytest.mark.parametrize("var", [

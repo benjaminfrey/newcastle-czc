@@ -31,7 +31,9 @@ fi
 # build/adoption-name.sh definition, so a rename cannot leave this consumer
 # behind) rather than discovered by globbing — see the ADOPTED_MD/ADOPTED_PDF
 # comment below for why glob discovery is the wrong tool here.
-MEETING_MD="$REPO_ROOT/releases/$VERSION/$(czc_integrated_name meeting "$VERSION").md"
+# The release layout (Ben, 2026-12-10): the packet's Markdown is in markdown/
+# and its records in records/. A packet built before the layout is refused here.
+MEETING_MD="$REPO_ROOT/releases/$VERSION/markdown/$(czc_integrated_name meeting "$VERSION").md"
 
 # Fail fast, and with a legible message, before spending a build on a release
 # that has no meeting edition to verify against. Worth calling out because the
@@ -64,7 +66,7 @@ fi
 # freeze, so the tag's commit legitimately differs from the freeze commit — but
 # its source/ must be identical, byte for byte, or the voters saw something
 # else.
-PROVENANCE="$REPO_ROOT/releases/$VERSION/frozen-from.json"
+PROVENANCE="$REPO_ROOT/releases/$VERSION/records/frozen-from.json"
 if [ ! -f "$PROVENANCE" ]; then
   echo "No freeze record found:" >&2
   echo "  $PROVENANCE" >&2
@@ -185,9 +187,10 @@ fi
 
 # 5. Both gates passed. ONLY NOW place the result where it will be found and
 #    filed — see the SCRATCH_OUT comment above for why this happens last.
-mkdir -p "$FINAL_OUTDIR"
-cp "$ADOPTED_MD" "$ADOPTED_PDF" "$FINAL_OUTDIR/"
-FINAL_PDF="$FINAL_OUTDIR/$(basename "$ADOPTED_PDF")"
+mkdir -p "$FINAL_OUTDIR/markdown" "$FINAL_OUTDIR/pdf"
+cp "$ADOPTED_MD" "$FINAL_OUTDIR/markdown/"
+cp "$ADOPTED_PDF" "$FINAL_OUTDIR/pdf/"
+FINAL_PDF="$FINAL_OUTDIR/pdf/$(basename "$ADOPTED_PDF")"
 
 # --- Layout recap (ADOPTION-SPEC.md §6.5: page + blank counts per artifact). -
 echo

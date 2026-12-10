@@ -21,6 +21,16 @@ def meeting_name(version):
     return r.stdout
 
 
+def lay_out(meeting_dir):
+    """Move a flat build's .md and .pdf into markdown/ and pdf/, as the release
+    driver lays out a Town Meeting packet (Ben, 2026-12-10)."""
+    for p in list(meeting_dir.iterdir()):
+        sub = {".md": "markdown", ".pdf": "pdf"}.get(p.suffix) if p.is_file() else None
+        if sub and not p.name.startswith("Summary of Changes"):
+            (meeting_dir / sub).mkdir(exist_ok=True)
+            p.rename(meeting_dir / sub / p.name)
+
+
 def write_provenance(meeting_dir, version, tree=None):
     """Stand in for build-adoption.sh's freeze record.
 
@@ -34,7 +44,9 @@ def write_provenance(meeting_dir, version, tree=None):
             ["git", "rev-parse", f"{version}^{{commit}}:source"],
             cwd=REPO, capture_output=True, text=True, check=True).stdout.strip()
     meeting_dir.mkdir(parents=True, exist_ok=True)
-    (meeting_dir / "frozen-from.json").write_text(json.dumps({
+    lay_out(meeting_dir)
+    (meeting_dir / "records").mkdir(exist_ok=True)
+    (meeting_dir / "records" / "frozen-from.json").write_text(json.dumps({
         "version": version,
         "meeting_date": "March 1, 2099",
         "frozen_on": "March 1, 2099",
@@ -143,9 +155,9 @@ def test_identity_gate_failure_leaves_no_release_dir():
                            cwd=REPO, env=env, capture_output=True, text=True)
         assert r.returncode == 0, r.stderr
 
-        meeting_md = meeting_dir / f"{meeting_name(version)}.md"
-        assert meeting_md.exists(), r.stdout
+        assert (meeting_dir / f"{meeting_name(version)}.md").exists(), r.stdout
         write_provenance(meeting_dir, version)
+        meeting_md = meeting_dir / "markdown" / f"{meeting_name(version)}.md"
         # Simulate the tagged source having diverged from the meeting edition on
         # disk -- exactly the case the identity gate exists to catch.
         with meeting_md.open("a", encoding="utf-8") as f:
@@ -177,7 +189,10 @@ def test_adopted_artifact_filenames_carry_no_draft_chrome():
                             cwd=REPO, capture_output=True, text=True)
         assert r2.returncode == 0, r2.stderr
         assert adopted_dir.exists()
-        names = [p.name for p in adopted_dir.iterdir()]
+        assert sorted(p.name for p in adopted_dir.iterdir()) == ["markdown", "pdf"]
+        assert [p.suffix for p in (adopted_dir / "markdown").iterdir()] == [".md"]
+        assert [p.suffix for p in (adopted_dir / "pdf").iterdir()] == [".pdf"]
+        names = [p.name for p in adopted_dir.rglob("*") if p.is_file()]
         assert names, "the adopted build produced no files"
         for n in names:
             assert "draft" not in n.lower(), f"draft chrome survived in filename: {n!r}"
@@ -195,8 +210,8 @@ def test_adopted_artifact_filenames_carry_no_draft_chrome():
 def test_refuses_without_a_freeze_record():
     version = "v916.0"
     with _temp_tag(version) as (meeting_dir, adopted_dir):
-        meeting_dir.mkdir(parents=True, exist_ok=True)
-        (meeting_dir / f"{meeting_name(version)}.md").write_text("# placeholder\n")
+        (meeting_dir / "markdown").mkdir(parents=True, exist_ok=True)
+        (meeting_dir / "markdown" / f"{meeting_name(version)}.md").write_text("# placeholder\n")
         r = subprocess.run(["bash", "build/build-adopted.sh", version, "March 1, 2099"],
                            cwd=REPO, capture_output=True, text=True)
         assert r.returncode != 0
@@ -311,4 +326,18 @@ def test_the_adopted_markdown_scan_refuses_draft_chrome_the_other_gates_cannot_s
         assert r2.returncode != 0, (r2.stdout, r2.stderr)
         assert "Draft v" in r2.stderr, r2.stderr
         assert "MARKDOWN" in r2.stderr, r2.stderr
+        assert not adopted_dir.exists()
+
+
+def test_a_flat_packet_is_refused_by_name():
+    """Ben, 2026-12-10: a packet built before the folder layout (meeting edition at
+    the top) is refused before any build, naming the path that was looked for."""
+    version = "v919.0"
+    with _temp_tag(version) as (meeting_dir, adopted_dir):
+        meeting_dir.mkdir(parents=True, exist_ok=True)
+        (meeting_dir / f"{meeting_name(version)}.md").write_text("# placeholder\n")
+        r = subprocess.run(["bash", "build/build-adopted.sh", version, "March 1, 2099"],
+                           cwd=REPO, capture_output=True, text=True)
+        assert r.returncode != 0
+        assert f"releases/{version}/markdown/{meeting_name(version)}.md" in r.stderr
         assert not adopted_dir.exists()
